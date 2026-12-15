@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Dela+Gothic+One&family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&family=Hachi+Maru+Pop&family=DotGothic16&family=Kaisei+Decol:wght@700&family=Reggae+One&family=Yomogi&family=M+PLUS+Rounded+1c:wght@800&family=WDXL+Lubrifont+JP+N&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=RocknRoll+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rampart+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Train+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stick&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Potta+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darumadrop+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;600;700&family=Rajdhani:wght@700&display=swap">
 <style>
 :root{
   color-scheme: light;
@@ -25,22 +26,22 @@
   --cframe:#2b2b2b; --c-mon:#eef3f3; --c-mag:#dff2ea; --c-trap:#f5e3ee; --c-back:#07328a;
   --magic:#237a5f; --trap:#9a3a74;
   --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
-  --ui:"WDXL Lubrifont JP N","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP","Meiryo",sans-serif;
+  --ui:"M PLUS 1","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans CJK JP","Meiryo",sans-serif;
   --hand:"Klee One","Hiragino Mincho ProN","Yu Mincho",serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--frame);color:var(--ink);font-family:var(--ui);font-weight:500;font-size:15px;line-height:1.6;padding-inline:16px;padding-block:16px 40px;min-height:100%}
+body{background:var(--frame);color:var(--ink);font-family:var(--ui);font-weight:400;font-size:15px;line-height:1.6;padding-inline:16px;padding-block:16px 40px;min-height:100%}
 .sheet{max-width:1240px;margin:0 auto;background:var(--panel);border-radius:28px;padding:20px clamp(12px,3vw,32px) 32px;box-shadow:0 2px 0 var(--frame-deep)}
 header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
-h1{font-family:var(--ui);font-weight:900;font-size:clamp(24px,4.2vw,40px);line-height:1.15;margin:0;letter-spacing:.01em;text-wrap:balance}
+h1{font-family:var(--ui);font-weight:700;font-size:clamp(24px,4.2vw,40px);line-height:1.15;margin:0;letter-spacing:.01em;text-wrap:balance}
 h1 small{font-size:.55em}
-h2{font-family:var(--ui);font-weight:900;font-size:22px;margin:0 0 10px}
+h2{font-family:var(--ui);font-weight:700;font-size:22px;margin:0 0 10px}
 h3{font-size:16px;margin:0 0 8px;font-weight:700}
 nav.tabs{display:flex;flex-wrap:wrap;gap:6px}
 nav.tabs button{box-shadow:none;border-radius:999px;padding:6px 16px}
 nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
-button,.btn{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 16px;box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 16px;box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 3px 0 var(--ink)}
 button.primary{background:var(--gold)}
@@ -53,7 +54,7 @@ button.small{padding:3px 10px;font-size:13px;border-radius:9px;box-shadow:0 2px 
 input[type=text],input[type=number],select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 10px;max-width:100%}
 label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px}
 .muted{color:var(--muted)}
-.note{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);font-weight:400;line-height:1.65}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .box{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
@@ -242,7 +243,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13p
 .card .eqb{position:absolute;top:-8px;left:-6px;background:var(--magic);color:#fff;font-family:var(--ui);font-size:11px;padding:0 7px;border-radius:99px;z-index:1}
 .c-in{height:100%;background:var(--cbgBg,var(--cbg));border-radius:calc(var(--w)*.028);display:flex;flex-direction:column;overflow:hidden;position:relative}
 /* mana cards: a cost box cut into the top-left corner of the frame (club design) */
-.c-cost{position:absolute;left:0;top:0;z-index:2;box-sizing:content-box;width:calc(var(--w)*.146);height:calc(var(--w)*.15);padding:calc(var(--w)*.017) 0 0 calc(var(--w)*.013);background:var(--cbgTL,var(--cbg));border-right:var(--lw) solid var(--cframe);border-bottom:var(--lw) solid var(--cframe);border-bottom-right-radius:calc(var(--w)*.036);border-top-left-radius:calc(var(--w)*.028);box-shadow:0 calc(var(--w)*.006) calc(var(--w)*.006) rgba(0,0,0,.25);color:#1e2328;font-family:var(--en,var(--ui));font-weight:700;font-size:calc(var(--w)*.105);line-height:1;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.c-cost{position:absolute;left:0;top:0;z-index:2;box-sizing:content-box;width:calc(var(--w)*.146);height:calc(var(--w)*.15);padding:calc(var(--w)*.017) 0 0 calc(var(--w)*.013);background:var(--cbgTL,var(--cbg));border-right:var(--lw) solid var(--cframe);border-bottom:var(--lw) solid var(--cframe);border-bottom-right-radius:calc(var(--w)*.036);border-top-left-radius:calc(var(--w)*.028);box-shadow:0 calc(var(--w)*.006) calc(var(--w)*.006) rgba(0,0,0,.25);color:#1e2328;font-family:var(--number);font-weight:700;font-size:calc(var(--w)*.105);line-height:1;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .c-name{height:calc(var(--w)*.151 + var(--lw));line-height:calc(var(--w)*.151)!important;padding-top:0!important;padding-bottom:0!important}
 .card.costed .c-name{padding-left:calc(var(--w)*.2);padding-right:calc(var(--w)*.035)}
 .card.dim{filter:grayscale(.6) brightness(.92)}
@@ -304,7 +305,7 @@ ruby rt{font-size:.5em;line-height:1;font-style:normal}
 .c-text .body{flex:0 1 auto;min-height:0;display:-webkit-box;-webkit-line-clamp:var(--cl,5);-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
 .card.sm .c-text .body{-webkit-line-clamp:var(--cls,4)}
 .c-lim{position:absolute;left:calc(var(--w)*.035);bottom:calc(var(--w)*.01);font-size:calc(var(--w)*.05);color:#6c767f;font-family:var(--ui)}
-.c-atk{position:absolute;right:0;bottom:0;background:var(--cbgBR,var(--cbg));border-top:var(--lw) solid var(--cframe);border-left:var(--lw) solid var(--cframe);border-top-left-radius:calc(var(--w)*.07);padding:0 calc(var(--w)*.04) 0 calc(var(--w)*.06);font-size:calc(var(--w)*.075);line-height:1.35;font-variant-numeric:tabular-nums}
+.c-atk{font-family:var(--number);font-weight:700;position:absolute;right:0;bottom:0;background:var(--cbgBR,var(--cbg));border-top:var(--lw) solid var(--cframe);border-left:var(--lw) solid var(--cframe);border-top-left-radius:calc(var(--w)*.07);padding:0 calc(var(--w)*.04) 0 calc(var(--w)*.06);font-size:calc(var(--w)*.075);line-height:1.35;font-variant-numeric:tabular-nums}
 .c-atk .up{color:var(--good)} .c-atk .dn{color:var(--hit)}
 .card.sm{--w:112px}
 .card.xs{--w:84px}
@@ -347,7 +348,7 @@ ruby rt{font-size:.5em;line-height:1;font-style:normal}
 .card.editor:is(.dm,.mtg,.ygo,.fut,.dot) #mkEff,.card.editor:is(.dm,.mtg,.ygo,.fut,.dot) #mkFlv{flex:0 0 auto!important;height:2.7em!important;min-height:2.7em!important;margin-top:0!important;position:relative!important;inset:auto!important}
 .editor textarea{font-size:calc(14px*var(--tk,1));resize:none;height:56px;line-height:1.4;flex:none}
 .editor #mkFlv{font-style:italic;font-size:calc(12.5px*var(--tk,1));height:40px;margin-top:6px}
-.editor .c-atk input{width:5em;text-align:right;font-size:inherit;border:none;padding:0}
+.editor .c-atk input{font-family:var(--number);font-weight:700;width:5em;text-align:right;font-size:inherit;border:none;padding:0}
 .tools-col{display:flex;flex-direction:column;gap:14px;min-width:240px;flex:1}
 .swatches{display:flex;flex-wrap:wrap;gap:8px}
 .sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);padding:0;box-shadow:none}
@@ -821,6 +822,7 @@ button.chip{font-size:12px;border:1.5px solid var(--ink);border-radius:99px;padd
   --bg:#191c33; --panel:rgba(24,27,52,.82); --paper:#272c52; --ink:#e7eaff; --muted:#a3abd6; --line:#454c80;
   --gold:#4fd1c5; --accent:#4fd1c5; --accent2:#3d8bd9; --deep:#10132a; --hit:#ff6b52; --frame-deep:#4fd1c5;
   --en:"Oxanium",var(--ui);
+  --number:"Rajdhani",var(--en);
 }
 body{background:var(--bg) var(--bgimg,none) center/cover fixed;color:var(--ink)}
 .sheet{background:transparent;box-shadow:none;padding:8px clamp(4px,1.5vw,20px) 32px;max-width:1280px}
@@ -849,7 +851,12 @@ input[type=password]{font:inherit;color:var(--ink);background:#1d2143;border:2px
 .bz{border-color:rgba(79,209,197,.55)}
 .bz h2{font-family:var(--en);letter-spacing:.12em;font-weight:800;color:var(--accent)}
 .lp{background:var(--deep);border-color:var(--accent);color:var(--ink);box-shadow:0 0 0 3px rgba(79,209,197,.15),0 4px 14px rgba(0,0,0,.45);font-family:var(--en)}
-.lp b{font-weight:700}
+.lp b,.dk-total,#mkCost,#deckMeter,#deckFloatMeter,#alCount,#alHits,.cnt b,.dk-bar b,.al-settings input[type=number]{font-family:var(--number);font-weight:700;font-variant-numeric:tabular-nums}
+#abilityLibrary #absQ{font-family:var(--ui);font-weight:400}
+#abilityLibrary .al-choice{overflow-wrap:anywhere}
+#absBox .al-row b{font-weight:700}
+#mkTabs button,#makeView button,#abilityLibrary footer button{font-weight:600}
+@media(max-width:360px){#tab-make .tools-col #mkType button{font-size:12px}#mkCostWrap summary{font-size:12px}}
 .manabar{background:#15264a;border-color:var(--accent2);color:#8cc3ff}
 .blockbar{display:flex;align-items:center;gap:10px;justify-content:center;align-self:center;margin-top:6px;padding:3px 16px;border-radius:999px;border:2px solid #3a4470;background:#151a33;color:#8d96c4;font-weight:700}
 .blockbar.on{border-color:#5aa2ff;background:#123059;color:#cfe3ff}
@@ -2304,8 +2311,8 @@ body.al-lock{overflow:hidden}
 .al-choice[data-cat=eq],.al-row[data-cat=eq]{--al-color:#ffb984}
 .al-choice[data-cat=cost],.al-row[data-cat=cost]{--al-color:#f5d376}
 .al-choice[data-cat=other],.al-row[data-cat=other]{--al-color:#ceb4ff}
-.al-choice b{font-size:17px;margin:4px 0}
-.al-desc{font-size:13px;font-weight:500;color:#c2cfe2;line-height:1.55}
+.al-choice b{font-size:17px;font-weight:700;line-height:1.45;margin:4px 0}
+.al-desc{font-size:14px;font-weight:400;color:#cfdaea;line-height:1.7;letter-spacing:.01em}
 .al-mark{position:absolute;right:13px;top:14px;display:grid;place-items:center;width:28px;height:28px;border:1px solid #738caa70;color:#bcd2eb;border-radius:50%;font:18px sans-serif}
 .al-choice[aria-pressed=true] .al-mark{background:var(--oc-mint);color:#062427}
 .al-empty{grid-column:1/-1;text-align:center;color:#b5c7de}
