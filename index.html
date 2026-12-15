@@ -2287,22 +2287,22 @@ body:not(.in-battle) .logo-btn small{font-size:11px;opacity:.8}
 }
 /* Ability library */
 body.al-lock{overflow:hidden}
-#abilityLibrary{position:fixed;top:0;bottom:0;left:0;right:0;width:min(780px,94vw);height:min(760px,88vh);max-height:94vh;max-width:100%;margin:auto;padding:0;border:1px solid #405574;border-radius:24px;background:#101b2d;color:#ebf4ff;box-shadow:0 32px 120px #030712b0;overflow:hidden}
-#abilityLibrary[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-#abilityLibrary::backdrop{background:#040916bd;backdrop-filter:blur(7px)}
-#abilityLibrary header{padding:20px 24px 10px;background:linear-gradient(125deg,#193442,#131f35 68%)}
-#abilityLibrary button,#absBox button{box-shadow:none}
-.al-head,#abilityLibrary footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.studio-library{position:fixed;top:0;bottom:0;left:0;right:0;width:min(780px,94vw);height:min(760px,88vh);max-height:94vh;max-width:100%;margin:auto;padding:0;border:1px solid #405574;border-radius:24px;background:#101b2d;color:#ebf4ff;box-shadow:0 32px 120px #030712b0;overflow:hidden}
+.studio-library[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.studio-library::backdrop{background:#040916bd;backdrop-filter:blur(7px)}
+.studio-library header{padding:20px 24px 10px;background:linear-gradient(125deg,#193442,#131f35 68%)}
+.studio-library button,#absBox button{box-shadow:none}
+.al-head,.studio-library footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .al-head h2{margin:0;font-size:23px}
 .al-head button,#absBox .al-remove{height:36px;width:36px;padding:0;color:#c7daed;background:#ffffff08;border:1px solid #ffffff24;font:22px/1 sans-serif;border-radius:12px}
-#abilityLibrary #absQ{width:100%;margin:14px 0 12px;background:#091322;border:1px solid #41536b;padding:11px 14px;border-radius:12px;font-size:16px}
-#abilityLibrary #absCats{gap:6px}
-#abilityLibrary #absCats button{font-size:13px;min-height:34px;border:1px solid #ffffff20;background:#ffffff06;color:#c7d7ec;padding:4px 12px}
-#abilityLibrary #absCats button[aria-pressed=true],#abilityLibrary footer button{background:#82f3d6;color:#082c32;border-color:transparent}
+.studio-library input[type=search]{width:100%;margin:14px 0 12px;background:#091322;border:1px solid #41536b;padding:11px 14px;border-radius:12px;font-size:16px}
+.studio-library .abs-cats{gap:6px}
+.studio-library .abs-cats button{font-size:13px;min-height:34px;border:1px solid #ffffff20;background:#ffffff06;color:#c7d7ec;padding:4px 12px}
+.studio-library .abs-cats button[aria-pressed=true],.studio-library footer button{background:#82f3d6;color:#082c32;border-color:transparent}
 #alHits{font-size:12px;color:#aec2d7;margin-top:10px}
-#alResults{overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 22px 22px;scrollbar-color:#405574 transparent}
-#alResults .al-choice{background:#19273d;border:1px solid #34455f;border-radius:15px;position:relative;padding:13px 48px 14px 16px;text-align:left;color:#f3f7ff;display:flex;flex-direction:column;align-items:flex-start;line-height:1.4}
-#alResults .al-choice[aria-pressed=true]{background:#16383e;border-color:#6de6ca}
+.library-results{overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 22px 22px;scrollbar-color:#405574 transparent}
+.library-results .al-choice{background:#19273d;border:1px solid #34455f;border-radius:15px;position:relative;padding:13px 48px 14px 16px;text-align:left;color:#f3f7ff;display:flex;flex-direction:column;align-items:flex-start;line-height:1.4}
+.library-results .al-choice[aria-pressed=true]{background:#16383e;border-color:#6de6ca}
 .al-label{color:var(--al-color,#a8c5ec);font-size:11px;font-weight:700;letter-spacing:.06em}
 .al-label::before,#absBox .al-row b::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 2px 0;background:var(--al-color,#a8c5ec);transform:rotate(45deg);border-radius:2px}
 .al-choice[data-cat=atk],.al-row[data-cat=atk]{--al-color:#ff978b}
@@ -2316,47 +2316,113 @@ body.al-lock{overflow:hidden}
 .al-mark{position:absolute;right:13px;top:14px;display:grid;place-items:center;width:28px;height:28px;border:1px solid #738caa70;color:#bcd2eb;border-radius:50%;font:18px sans-serif}
 .al-choice[aria-pressed=true] .al-mark{background:var(--oc-mint);color:#062427}
 .al-empty{grid-column:1/-1;text-align:center;color:#b5c7de}
-#abilityLibrary footer{padding:14px 22px;border-top:1px solid #34455f;background:#152338}
-#abilityLibrary footer button{min-height:44px;padding:8px 23px}
+.studio-library footer{padding:14px 22px;border-top:1px solid #34455f;background:#152338}
+.studio-library footer button{min-height:44px;padding:8px 23px}
 #alCount{color:var(--oc-mint);font-weight:700}
 #absBox .abs-list{gap:6px}
 #absBox .abs-list:empty{display:none}
 #absHead{font-size:12px;color:#b1c1dc}
-#abilityLibrary button:focus-visible{outline:2px solid var(--oc-mint);outline-offset:2px}
-@supports not (aspect-ratio:1){#absCats button{margin:2px}#absBox .al-row{margin-bottom:5px}}
+.studio-library button:focus-visible{outline:2px solid var(--oc-mint);outline-offset:2px}
+@supports not (aspect-ratio:1){.abs-cats button{margin:2px}#absBox .al-row{margin-bottom:5px}}
 #absBox .al-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:8px 10px 8px 14px;background:#19283d;border:1px solid #34465e;border-radius:12px}
 #absBox .al-settings{display:flex;align-items:center;flex-wrap:wrap;gap:6px;grid-column:1/-1;color:#b9cbe4;font-size:13px}
 #absBox .al-settings input,#absBox .al-settings select{max-width:100%;min-width:0}
 #absBox .al-remove:hover{background:#522b39;color:#ffafaf}
 #absBox #openAbilities{width:100%;padding:11px;color:#90fce0;border:1px dashed #64d2c17d;background:#133139}
-@media(hover:hover){#alResults .al-choice:hover,#absBox #openAbilities:hover{border-color:var(--oc-mint)}}
+@media(hover:hover){.library-results .al-choice:hover,#absBox #openAbilities:hover{border-color:var(--oc-mint)}}
 @media(max-width:640px){
-  #abilityLibrary{width:100%;height:94vh;height:94dvh;max-height:94dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
-  #abilityLibrary header{padding:14px 15px 9px}
-  #abilityLibrary #absCats button{padding:4px 10px}
-  #alResults{grid-template-columns:minmax(0,1fr);padding:10px 14px 20px;gap:8px}
-  #abilityLibrary footer{padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+  .studio-library{width:100%;height:94vh;height:94dvh;max-height:94dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+  .studio-library header{padding:14px 15px 9px}
+  .studio-library .abs-cats button{padding:4px 10px}
+  .library-results{grid-template-columns:minmax(0,1fr);padding:10px 14px 20px;gap:8px}
+  .studio-library footer{padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
   #absBox .al-settings input,#absBox .al-settings select{font-size:16px}
 }
-@media(max-height:520px){#abilityLibrary header{max-height:40vh;overflow:auto}#abilityLibrary footer{padding-block:5px}}
+@media(max-height:520px){.studio-library header{max-height:40vh;overflow:auto}.studio-library footer{padding-block:5px}}
 @keyframes alEnter{from{opacity:0;transform:translateY(30px) scale(.98)}}
 @media(prefers-reduced-motion:no-preference){
-  #abilityLibrary[open]{animation:alEnter .25s var(--oc-ease)}
+  .studio-library[open]{animation:alEnter .25s var(--oc-ease)}
   #absBox .al-row:not([hidden]){animation:oc-rise .2s var(--oc-ease)}
+}
+
+/* Activation requirements / payments */
+#useCondRow{--cost-tone:#87dacb;--tint:#122e34}
+#payRow{--cost-tone:#ffca87;--tint:#322a25}
+#useCondRow[open],#payRow[open]{border-color:var(--cost-tone)}
+.cost-box{font-size:14px}
+#payRow .cost-box,#useCondRow .cost-box{padding:4px 12px 14px}
+.cost-box>.note{margin:0;line-height:1.6}
+.cost-box strong{color:var(--cost-tone)}
+#useCondRow .mk-st,#payRow .mk-st{display:flex;align-items:center;gap:8px}
+#useCondRow .mk-st::before,#payRow .mk-st::before{content:"";width:8px;height:8px;background:var(--cost-tone);transform:rotate(45deg);border-radius:2px}
+#useCondRow .mk-sum.on,#payRow .mk-sum.on{color:var(--cost-tone)}
+#mkUseCondAdd,#openCosts{background:var(--tint);color:var(--cost-tone);border:1px dashed currentColor;border-radius:12px;min-height:44px;font-size:14px;box-shadow:none}
+#mkUseConds:empty,.pay-inactive,.pay-empty{display:none!important}
+.uc-rule,#payRow .cost-line{background:#18263c;border:1px solid #394b63;border-radius:14px;padding:10px 12px;min-width:0}
+.uc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--cost-tone)}
+.cost-box .pay-remove,.uc-top button{width:34px;height:34px;border-radius:10px;padding:0;background:#0e192d;border:1px solid #3e5068;color:#dae8fb;box-shadow:none;font:20px/1 sans-serif}
+.cost-box .pay-remove:hover,.uc-top button:hover{background:#532836;color:#ffc3c6}
+.uc-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;color:#b7c8e0;font-size:13px}
+.uc-fields>*{display:grid;min-width:0;gap:4px}
+.uc-fields select{width:100%;min-width:0;padding:6px}
+.uc-number{display:grid;grid-template-columns:38px minmax(42px,1fr) 38px;gap:4px}
+.uc-number button{background:#233854;border:1px solid #435774;box-shadow:none;color:#98ffed;padding:0}
+#mkUseConds input{width:100%;text-align:center;appearance:textfield}
+#mkUseConds input::-webkit-inner-spin-button{appearance:none}
+.uc-preview{color:#a2eddd;font-size:13px;border-top:1px solid #adcff72b;padding-top:10px;margin-top:12px}
+.uc-and{display:flex;align-items:center;justify-content:center;gap:8px;margin:5px auto;font-size:12px;color:#99b8cf}
+.uc-and::before,.uc-and::after{content:"";width:24px;height:1px;background:#40566d}
+#payRow .cost-line{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:8px}
+#payRow .cost-k{background:transparent;text-align:left;padding:0;margin:0;font-size:15px;font-weight:700;color:#fff}
+#payRow .cost-in{grid-column:1/-1;grid-row:2;line-height:1.6}
+#payRow .pay-remove{grid-area:1/2}
+#payRow .cost-sub{padding:0}
+#payRow .cost-in .note{font-size:12px}
+#payRow .cost-gh{border:0;color:var(--cost-tone);opacity:1;padding:0}
+#payRow .cost-on{cursor:default;color:#cedaf0}
+#payRow input[type=number],#mkUseConds input[type=number]{font:700 18px var(--number);min-height:38px;padding:4px 6px}
+#payRow input[type=text],#payRow select{min-width:0;max-width:100%;flex:1 1 115px}
+#payRow input:disabled{opacity:.45}
+#payLibrary .al-choice[data-group="0"]{--al-color:#ffca87}
+#payLibrary .al-choice[data-group="1"]{--al-color:#94ebce}
+#payLibrary .al-choice[data-group="2"]{--al-color:#d0b0ff}
+#payLibrary .al-mark{font-style:normal}
+#payLibrary footer span{color:var(--oc-mint);font-weight:700}
+@media(min-width:1150px){.uc-fields{grid-template-columns:1fr 1fr 145px}}
+@media(max-width:1149px){.uc-fields>div{grid-column:1/-1}}
+@media(max-width:480px){
+  .uc-fields{grid-template-columns:minmax(0,1fr)}
+  .uc-fields label{grid-template-columns:3em minmax(0,1fr);align-items:center}
+  #useCondRow .mk-sum,#payRow .mk-sum{max-width:30%}
+  #useCondRow .mk-st,#payRow .mk-st{font-size:14px;flex:none}
+  #payRow .cost-box,#useCondRow .cost-box{padding-inline:8px}
+  #payRow .cost-line,.uc-rule{padding:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .uc-rule:last-child,#payRow .cost-line:not(.pay-inactive){animation:oc-rise .2s var(--oc-ease)}
 }
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 
-<dialog id="abilityLibrary" aria-labelledby="abilityTitle">
+<dialog class="studio-library" id="payLibrary" aria-labelledby="payTitle">
+  <header>
+    <div class="al-head"><h2 id="payTitle">使うときのコスト</h2><button type="button" data-pay-close aria-label="閉じる">×</button></div>
+    <input type="search" id="payQuery" placeholder="LP、手札、G・ゼロなど" aria-label="コストを検索" autocomplete="off">
+    <div class="abs-cats" id="payTabs" role="group" aria-label="コストの種類"></div>
+  </header>
+  <div class="library-results" id="payResults"></div>
+  <footer><span id="payCount" aria-live="polite"></span><button type="button" data-pay-close>編集に戻る</button></footer>
+</dialog>
+<dialog class="studio-library" id="abilityLibrary" aria-labelledby="abilityTitle">
   <header>
     <div class="al-head"><h2 id="abilityTitle">能力ライブラリ</h2><button type="button" data-al-close aria-label="閉じる">×</button></div>
     <input type="search" id="absQ" placeholder="能力名や効果で検索" aria-label="能力を検索" autocomplete="off">
     <div class="abs-cats" id="absCats" role="group" aria-label="能力のカテゴリ"></div>
     <div id="alHits" role="status"></div>
   </header>
-  <div id="alResults" aria-label="検索結果"></div>
+  <div class="library-results" id="alResults" aria-label="検索結果"></div>
   <footer><span id="alCount" aria-live="polite"></span><button type="button" data-al-close>編集に戻る</button></footer>
 </dialog>
 <div id="gate" class="gate" hidden>
@@ -2573,45 +2639,47 @@ body.al-lock{overflow:hidden}
         <div class="mk-pane" data-pane="fx" hidden>
           <div class="row" id="fxModeRow"><div class="seg" id="mkFxMode"><button type="button" data-m="easy" aria-pressed="true">かんたん</button><button type="button" data-m="pro" aria-pressed="false">こだわり</button></div><span class="note" id="fxModeNote"></span></div>
           <details class="mk-sec" id="useCondRow">
-            <summary><span class="mk-st">発動コスト（発動できる条件）</span><span class="mk-sum" id="sumUseCond">なし</span></summary>
+            <summary><span class="mk-st">発動コスト</span><span class="mk-sum" id="sumUseCond">なし</span></summary>
             <div class="fxform cost-box">
-              <p class="note">すべての条件を満たすと使えます。カードは消費しません。召喚・装備・発動に適用され、コスト0で使う場合も必要です。</p>
+              <p class="note"><strong>条件を確認</strong>　すべて満たすと使えます。カードは消費しません。召喚・装備・発動時はコスト0でも必要です。</p>
               <div id="mkUseConds"></div>
               <button type="button" class="small" id="mkUseCondAdd">＋ 発動条件を追加</button>
             </div>
           </details>
-          <details class="mk-sec pro-only" id="payRow">
-            <summary><span class="mk-st">使うときのコスト（追加コスト）</span><span class="mk-sum" id="sumCost"></span></summary>
+          <details class="mk-sec" id="payRow">
+            <summary><span class="mk-st">使うときのコスト</span><span class="mk-sum" id="sumCost"></span></summary>
             <div class="fxform cost-box">
-              <div class="cost-grp"><div class="cost-gh">払うもの <span class="note">（0ならなし。払えないと使えない）</span></div>
+              <p class="note"><strong>追加の支払い</strong>　払えないと使えません。コストの軽減や特殊な出し方もここで設定できます。</p>
+              <div class="cost-grp"><div class="cost-gh">支払い</div>
                 <div class="cost-line"><span class="cost-k">LP</span><div class="cost-in"><input type="number" id="mkPayLp" min="0" step="10" value="0" style="width:84px" aria-label="払うLP"><span>払う</span></div></div>
                 <div class="cost-line"><span class="cost-k">手札</span><div class="cost-in"><input type="number" id="mkPayDisc" min="0" max="5" step="1" value="0" style="width:56px" aria-label="捨てる枚数"><span>枚捨てる</span><label class="row" style="gap:4px;cursor:pointer"><input type="checkbox" id="mkPayDiscAll">全部</label><span class="note">タグ</span><input type="text" id="mkPayDiscTag" list="tagNames" maxlength="40" placeholder="なんでも" style="width:96px" aria-label="捨てるカードのタグ"></div></div>
                 <div class="cost-line"><span class="cost-k">最大マナ</span><div class="cost-in"><input type="number" id="mkPayMax" min="0" max="5" step="1" value="0" style="width:56px" aria-label="減らす最大マナ"><span>減らす</span></div></div>
                 <div class="cost-line"><span class="cost-k">カウンター</span><div class="cost-in"><select id="mkPayCtrW" aria-label="どこのカウンター"><option value="me">自分の</option><option value="field">自分のモンスターの</option></select><select id="mkPayCtr" aria-label="カウンター"></select><input type="number" id="mkPayCtrN" min="0" max="99" step="1" value="0" style="width:56px" aria-label="取り除く数"><span>個取り除く</span></div></div>
               </div>
               <div class="cost-grp"><div class="cost-gh">コストが下がる・タダになる</div>
-                <div class="cost-line" id="strigRow"><span class="cost-k">S・トリガー</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkStrig">直接攻撃されるとき、山札の一番上にあればダメージ前にタダで使う</label><span class="note">モンスターは召喚、魔法・罠は発動</span></div></div>
+                <div class="cost-line" id="strigRow"><span class="cost-k">S・トリガー</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkStrig">直接攻撃されるとき、山札の一番上にあればダメージ前にタダで使う</div><span class="note">モンスターは召喚、魔法・罠は発動</span></div></div>
                 <div class="cost-line"><span class="cost-k">スペルブースト</span><div class="cost-in"><span>魔法を使うたびにコスト−</span><input type="number" id="mkSbCost" min="0" max="20" step="1" value="0" style="width:56px" aria-label="下がる数"><span class="note">手札にある間・0ならなし</span></div></div>
-                <div class="cost-line"><span class="cost-k">G・ゼロ</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkGz">あれば0コスト</label><span class="cost-sub" data-sub="mkGz"><select id="mkGzWhere" aria-label="どこに"><option value="field">自分の場に</option><option value="grave">自分の墓地に</option><option value="hand">自分の手札に</option><option value="none">条件なし（いつでも）</option></select><select id="mkGzMatch" class="gz-c" aria-label="合わせ方"><option value="tag">タグ</option><option value="exact">カード名</option><option value="part">名前に入る文字</option></select><input type="text" id="mkGzName" class="gz-c" list="tagNames" maxlength="40" placeholder="例: 竜" style="width:96px" aria-label="タグか名前"><input type="number" id="mkGzCnt" class="gz-c" min="1" max="20" value="1" style="width:52px" aria-label="枚数"><span class="gz-c">枚以上</span></span></div></div>
-                <div class="cost-line"><span class="cost-k">マスターG・G・G</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkMgg">手札が少なければ0コスト</label><span class="cost-sub" data-sub="mkMgg"><span>手札がこのカードをふくめて</span><input type="number" id="mkMggN" min="1" max="10" value="1" style="width:52px" aria-label="手札の枚数"><span>枚以下</span><span class="note">1なら「このカードだけ」</span></span></div></div>
-                <div class="cost-line"><span class="cost-k">探査</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkDelve">墓地を除外してコストを下げる</label><span class="note">払いきれないぶん、1枚につき−1</span></div></div>
+                <div class="cost-line"><span class="cost-k">G・ゼロ</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkGz">あれば0コスト</div><span class="cost-sub" data-sub="mkGz"><select id="mkGzWhere" aria-label="どこに"><option value="field">自分の場に</option><option value="grave">自分の墓地に</option><option value="hand">自分の手札に</option><option value="none">条件なし（いつでも）</option></select><select id="mkGzMatch" class="gz-c" aria-label="合わせ方"><option value="tag">タグ</option><option value="exact">カード名</option><option value="part">名前に入る文字</option></select><input type="text" id="mkGzName" class="gz-c" list="tagNames" maxlength="40" placeholder="例: 竜" style="width:96px" aria-label="タグか名前"><input type="number" id="mkGzCnt" class="gz-c" min="1" max="20" value="1" style="width:52px" aria-label="枚数"><span class="gz-c">枚以上</span></span></div></div>
+                <div class="cost-line"><span class="cost-k">マスターG・G・G</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkMgg">手札が少なければ0コスト</div><span class="cost-sub" data-sub="mkMgg"><span>手札がこのカードをふくめて</span><input type="number" id="mkMggN" min="1" max="10" value="1" style="width:52px" aria-label="手札の枚数"><span>枚以下</span><span class="note">1なら「このカードだけ」</span></span></div></div>
+                <div class="cost-line"><span class="cost-k">探査</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkDelve">墓地を除外してコストを下げる</div><span class="note">払いきれないぶん、1枚につき−1</span></div></div>
               </div>
               <div class="cost-grp" id="costSpGrp"><div class="cost-gh">特別な出し方</div>
-                <div class="cost-line" id="revGLine"><span class="cost-k">逆転劇</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkRevG">直接攻撃されたら手札からタダで</label><span class="cost-sub" data-sub="mkRevG"><span>次のターンにマナを</span><input type="number" id="mkRevGN" min="0" max="20" value="3" style="width:52px" aria-label="あとで払うマナ"><span>払う</span><span class="note">払えないと負け</span></span></div></div>
-                <div class="cost-line" id="dmEvoLine"><span class="cost-k">進化</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkDmEvo">モンスターの上に重ねて召喚</label><span class="cost-sub" data-sub="mkDmEvo"><select id="mkDmEvoMatch" aria-label="進化元の合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkDmEvoName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="進化元のタグか名前"><span>のモンスターから</span></span></div></div>
-                <div class="cost-line" id="mugLine"><span class="cost-k">無月の門</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkMug">仲間が出たら、重ねてタダで召喚</label><span class="cost-sub" data-sub="mkMug"><select id="mkMugMatch" aria-label="重ねるカードの合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkMugName" list="tagNames" maxlength="40" value="魔導具" placeholder="例: 魔導具" style="width:96px" aria-label="重ねるカードのタグか名前"><span>の、場</span><input type="number" id="mkMugF" min="0" max="5" value="2" style="width:48px" aria-label="場から選ぶ数"><span>体＋墓地</span><input type="number" id="mkMugG" min="0" max="10" value="2" style="width:48px" aria-label="墓地から選ぶ数"><span>枚</span></span></div></div>
-                <div class="cost-line" id="revoLine"><span class="cost-k">革命チェンジ</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkRevo">攻撃するモンスターと入れかえ</label><span class="cost-sub" data-sub="mkRevo"><select id="mkRevoMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkRevoName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスター</span></span></div></div>
+                <div class="cost-line" id="revGLine"><span class="cost-k">逆転劇</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkRevG">直接攻撃されたら手札からタダで</div><span class="cost-sub" data-sub="mkRevG"><span>次のターンにマナを</span><input type="number" id="mkRevGN" min="0" max="20" value="3" style="width:52px" aria-label="あとで払うマナ"><span>払う</span><span class="note">払えないと負け</span></span></div></div>
+                <div class="cost-line" id="dmEvoLine"><span class="cost-k">進化</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkDmEvo">モンスターの上に重ねて召喚</div><span class="cost-sub" data-sub="mkDmEvo"><select id="mkDmEvoMatch" aria-label="進化元の合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkDmEvoName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="進化元のタグか名前"><span>のモンスターから</span></span></div></div>
+                <div class="cost-line" id="mugLine"><span class="cost-k">無月の門</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkMug">仲間が出たら、重ねてタダで召喚</div><span class="cost-sub" data-sub="mkMug"><select id="mkMugMatch" aria-label="重ねるカードの合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkMugName" list="tagNames" maxlength="40" value="魔導具" placeholder="例: 魔導具" style="width:96px" aria-label="重ねるカードのタグか名前"><span>の、場</span><input type="number" id="mkMugF" min="0" max="5" value="2" style="width:48px" aria-label="場から選ぶ数"><span>体＋墓地</span><input type="number" id="mkMugG" min="0" max="10" value="2" style="width:48px" aria-label="墓地から選ぶ数"><span>枚</span></span></div></div>
+                <div class="cost-line" id="revoLine"><span class="cost-k">革命チェンジ</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkRevo">攻撃するモンスターと入れかえ</div><span class="cost-sub" data-sub="mkRevo"><select id="mkRevoMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkRevoName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスター</span></span></div></div>
               </div>
               <div class="cost-grp" id="costMoreGrp"><div class="cost-gh">そのほかの使い方</div>
-                <div class="cost-line" id="cycleLine"><span class="cost-k">サイクリング</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkCycle">手札から捨てて1枚引ける</label><span class="cost-sub" data-sub="mkCycle"><span>マナ</span><input type="number" id="mkCycleN" min="0" max="20" value="1" style="width:52px" aria-label="サイクリングのマナ"><span class="note">マナのないデッキではタダ</span></span></div></div>
-                <div class="cost-line" id="invadeLine"><span class="cost-k">侵略</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkInvade">攻撃するモンスターの上に重ねて出る</label><span class="cost-sub" data-sub="mkInvade"><select id="mkInvadeMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkInvadeName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスターが攻撃するとき</span><span class="note">どこから：</span><label class="row" style="gap:4px"><input type="checkbox" id="mkInvH" checked>手札</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvG">墓地</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvM">マナゾーン</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvF">場</label><span class="note">手札以外もえらぶとS級侵略</span></span></div></div>
-                <div class="cost-line" id="achLine"><span class="cost-k">アタック・チャンス</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkAch">攻撃するとき、手札からタダで使える</label><span class="cost-sub" data-sub="mkAch"><select id="mkAchMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkAchName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスターが攻撃するとき</span></span></div></div>
-                <div class="cost-line" id="gsumLine"><span class="cost-k">墓地から出る</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkGSum">墓地からマナを払って特殊召喚できる</label><span class="cost-sub" data-sub="mkGSum"><span>マナ</span><input type="number" id="mkGSumN" min="0" max="20" value="3" style="width:52px" aria-label="墓地から出すマナ"></span></div></div>
-                <div class="cost-line" id="crystLine"><span class="cost-k">結晶</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkCryst">安く置いて、時間がたつと場に出る</label><span class="cost-sub" data-sub="mkCryst"><span>マナ</span><input type="number" id="mkCrystN" min="0" max="20" value="1" style="width:52px" aria-label="結晶のマナ"><span>で魔法・罠ゾーンに置き、カウントダウン</span><input type="number" id="mkCrystK" min="1" max="9" value="2" style="width:52px" aria-label="カウントダウン"></span></div></div>
-                <div class="cost-line" id="cdLine"><span class="cost-k">カウントダウン</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkCd">自分のターンのはじめに1減り、0で破壊</label><span class="cost-sub" data-sub="mkCd"><input type="number" id="mkCdK" min="1" max="9" value="3" style="width:52px" aria-label="カウントダウン"><span class="note">0になったときの効果は「いつ：カウントダウンが0になったとき」</span></span></div></div>
-                <div class="cost-line" id="psyLine"><span class="cost-k">超次元</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkPsy">EXデッキに入り、場を離れるとEXデッキに戻る</label></div></div>
-                <div class="cost-line" id="taxLine"><span class="cost-k">コスト増加</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkTax">場にある間、相手のカードのコストが上がる</label><span class="cost-sub" data-sub="mkTax"><span>相手の</span><select id="mkTaxWhat" aria-label="どのカード"><option value="any">カード</option><option value="magic">魔法</option><option value="monster">モンスター</option><option value="trap">罠</option></select><span>のコスト+</span><input type="number" id="mkTaxN" min="1" max="9" value="1" style="width:52px" aria-label="上がる数"></span></div></div>
+                <div class="cost-line" id="cycleLine"><span class="cost-k">サイクリング</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkCycle">手札から捨てて1枚引ける</div><span class="cost-sub" data-sub="mkCycle"><span>マナ</span><input type="number" id="mkCycleN" min="0" max="20" value="1" style="width:52px" aria-label="サイクリングのマナ"><span class="note">マナのないデッキではタダ</span></span></div></div>
+                <div class="cost-line" id="invadeLine"><span class="cost-k">侵略</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkInvade">攻撃するモンスターの上に重ねて出る</div><span class="cost-sub" data-sub="mkInvade"><select id="mkInvadeMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkInvadeName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスターが攻撃するとき</span><span class="note">どこから：</span><label class="row" style="gap:4px"><input type="checkbox" id="mkInvH" checked>手札</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvG">墓地</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvM">マナゾーン</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvF">場</label><span class="note">手札以外もえらぶとS級侵略</span></span></div></div>
+                <div class="cost-line" id="achLine"><span class="cost-k">アタック・チャンス</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkAch">攻撃するとき、手札からタダで使える</div><span class="cost-sub" data-sub="mkAch"><select id="mkAchMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkAchName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスターが攻撃するとき</span></span></div></div>
+                <div class="cost-line" id="gsumLine"><span class="cost-k">墓地から出る</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkGSum">墓地からマナを払って特殊召喚できる</div><span class="cost-sub" data-sub="mkGSum"><span>マナ</span><input type="number" id="mkGSumN" min="0" max="20" value="3" style="width:52px" aria-label="墓地から出すマナ"></span></div></div>
+                <div class="cost-line" id="crystLine"><span class="cost-k">結晶</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkCryst">安く置いて、時間がたつと場に出る</div><span class="cost-sub" data-sub="mkCryst"><span>マナ</span><input type="number" id="mkCrystN" min="0" max="20" value="1" style="width:52px" aria-label="結晶のマナ"><span>で魔法・罠ゾーンに置き、カウントダウン</span><input type="number" id="mkCrystK" min="1" max="9" value="2" style="width:52px" aria-label="カウントダウン"></span></div></div>
+                <div class="cost-line" id="cdLine"><span class="cost-k">カウントダウン</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkCd">自分のターンのはじめに1減り、0で破壊</div><span class="cost-sub" data-sub="mkCd"><input type="number" id="mkCdK" min="1" max="9" value="3" style="width:52px" aria-label="カウントダウン"><span class="note">0になったときの効果は「いつ：カウントダウンが0になったとき」</span></span></div></div>
+                <div class="cost-line" id="psyLine"><span class="cost-k">超次元</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkPsy">EXデッキに入り、場を離れるとEXデッキに戻る</div></div></div>
+                <div class="cost-line" id="taxLine"><span class="cost-k">コスト増加</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkTax">場にある間、相手のカードのコストが上がる</div><span class="cost-sub" data-sub="mkTax"><span>相手の</span><select id="mkTaxWhat" aria-label="どのカード"><option value="any">カード</option><option value="magic">魔法</option><option value="monster">モンスター</option><option value="trap">罠</option></select><span>のコスト+</span><input type="number" id="mkTaxN" min="1" max="9" value="1" style="width:52px" aria-label="上がる数"></span></div></div>
               </div>
+              <button type="button" id="openCosts" aria-haspopup="dialog" aria-controls="payLibrary">＋ コスト・使い方を追加</button>
               <p class="note" style="margin:0">起動効果だけのコストは、効果ブロックの「コスト」で決められます</p>
             </div>
           </details>
@@ -6878,21 +6946,44 @@ $("#mkField").addEventListener("change", () => { if ($("#mkField").checked){ $("
 ["#mkPayLp", "#mkPayDisc", "#mkPayMax"].forEach(q => $(q).addEventListener("input", () => updateBkText()));
 MK.useConds = [];
 function renderUseConds(){
-  const rows = MK.useConds || [], opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;
-  $("#mkUseConds").innerHTML = rows.map((x, i) => `<div class="cost-line" data-usecond="${i}" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">
-    <select data-uc="where" aria-label="発動条件を数える場所">${Object.entries(USE_COND_WHERE).map(([v,l]) => opt(v,l,x.where)).join("")}</select><span>に</span>
-    <select data-uc="attr" aria-label="発動条件の属性">${opt("", "属性を問わない", x.attr)}${[...new Set([...attrList(), ...(x.attr ? [x.attr] : [])])].map(a => opt(a, a + "属性", x.attr)).join("")}</select>
-    <span>カードが</span><input data-uc="n" type="number" min="1" step="1" value="${esc(x.n)}" aria-label="発動条件の必要枚数" style="width:72px"><span>枚以上</span>
-    <button type="button" class="small ghost" data-uc-remove="${i}" aria-label="発動条件${i + 1}を削除">削除</button></div>`).join("");
-  $("#mkUseCondAdd").disabled = rows.length >= 12;
+  const rows = MK.useConds || [];
+  const opt = (v,label,cur) => `<option value="${esc(v)}"${v===cur ? " selected" : ""}>${esc(label)}</option>`;
+  $("#mkUseConds").innerHTML = rows.map((x,i) => `
+    ${i ? '<div class="uc-and">かつ</div>' : ""}
+    <div class="uc-rule" data-usecond="${i}">
+      <div class="uc-top"><b>条件 ${i+1}</b><button type="button" data-uc-remove="${i}" aria-label="条件${i+1}を外す">×</button></div>
+      <div class="uc-fields">
+        <label>場所<select data-uc="where">${Object.entries(USE_COND_WHERE).map(([v,l])=>opt(v,l,x.where)).join("")}</select></label>
+        <label>属性<select data-uc="attr">${opt("", "指定なし", x.attr)}${[...new Set([...attrList(),...(x.attr?[x.attr]:[])])].map(a=>opt(a,a+"属性",x.attr)).join("")}</select></label>
+        <div>必要枚数<div class="uc-number"><button type="button" data-delta="-1" aria-label="1枚減らす">−</button>
+          <input data-uc="n" type="number" inputmode="numeric" min="1" step="1" value="${esc(x.n)}" aria-label="必要枚数">
+          <button type="button" data-delta="1" aria-label="1枚増やす">＋</button></div></div>
+      </div>
+      <div class="uc-preview">${esc(useCondPart(x))}</div>
+    </div>`).join("");
+  const add = $("#mkUseCondAdd");
+  add.disabled = rows.length >= 12;
+  add.textContent = add.disabled ? "上限の12件に達しました" : "＋ 発動条件を追加";
 }
+$("#mkUseConds").addEventListener("click", e => {
+  const b = e.target.closest("[data-delta]");
+  if (!b) return;
+  const input = b.parentElement.querySelector("input");
+  input.value = Math.max(1, Math.floor(Number(input.value) || 1) + Number(b.dataset.delta));
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+});
+$("#mkUseConds").addEventListener("change", e => {
+  if (e.target.dataset.uc === "n") e.target.value = MK.useConds[e.target.closest("[data-usecond]").dataset.usecond].n;
+});
 function setUseConds(c){ MK.useConds = useCondsOf(c); renderUseConds(); }
 $("#mkUseCondAdd").addEventListener("click", () => { if (MK.useConds.length >= 12) return; MK.useConds.push({ where: "grave", attr: "", n: 3 }); renderUseConds(); updateBkText(); });
 $("#mkUseConds").addEventListener("click", e => { const b = e.target.closest("[data-uc-remove]"); if (!b) return; MK.useConds.splice(+b.dataset.ucRemove, 1); renderUseConds(); updateBkText(); });
 $("#mkUseConds").addEventListener("input", e => {
   const el = e.target, row = el.closest("[data-usecond]"); if (!row || !el.dataset.uc) return;
   const x = MK.useConds[+row.dataset.usecond]; if (!x) return;
-  x[el.dataset.uc] = el.dataset.uc === "n" ? Math.max(1, Math.floor(+el.value || 1)) : el.value; updateBkText();
+  x[el.dataset.uc] = el.dataset.uc === "n" ? Math.max(1, Math.floor(+el.value || 1)) : el.value;
+  row.querySelector(".uc-preview").textContent = useCondPart(x);
+  updateBkText();
 });
 renderUseConds();
 function mkPays(save){ const v = q => Math.max(0, Math.round(+$(q).value || 0)) || (save ? null : 0); return { useConds: useCondsOf({ useConds: MK.useConds }), payLp: v("#mkPayLp"), payDisc: $("#mkPayDiscAll").checked ? -1 : v("#mkPayDisc"), payDiscTag: $("#mkPayDiscTag").value.trim() || null, payMax: v("#mkPayMax"), payCtr: mkPayCtrVal(), ...mkCostMech(save) }; }
@@ -6965,11 +7056,113 @@ MK.blocks = [];
 function isEasyKind(k){ if (FX_FORMS[k]) return FX_FORMS[k].easy !== false; return ["fusion", "destroySt", "destroyStAll", "dmg", "destroy", "killAtk", "atkDownAtk", "vuln", "charm", "atkDown", "selfAtk", "atkUp", "atkAll", "heal", "block", "draw", "mill", "discard", "revive", "reborn", "cancel", "negate", "manaNow", "manaMax"].includes(k); }
 MK.easy = ls.get("cb_fxmode") !== "pro";
 function easyKinds(){ const ks = mkKinds(), e = ks.filter(isEasyKind); return e.length ? e : ks; }
+// Each entry points at the original control. Type-dependent visibility stays in syncCostUI.
+const costGroups = ["支払い","軽減・無料","特殊な出し方","その他"];
+const payHints = {
+  mkPayLp:"指定したLPを支払う", mkPayDisc:"手札を指定枚数、またはすべて捨てる",
+  mkPayMax:"最大マナを減らす", mkPayCtrN:"自分かモンスターのカウンターを取り除く",
+  mkSbCost:"手札にある間、魔法を使うたびにコストを下げる"
+};
+const payEntries = Array.from(document.querySelectorAll("#payRow .cost-grp")).flatMap((group,index) =>
+  Array.from(group.querySelectorAll(".cost-line")).map(row => {
+    const field = row.querySelector("#mkPayDisc, #mkPayLp, #mkPayMax, #mkPayCtrN, #mkSbCost") || row.querySelector("input[type=checkbox]");
+    const name = row.querySelector(".cost-k").textContent;
+    const hint = payHints[field.id] || row.querySelector(".cost-on").textContent.trim();
+    const remove = document.createElement("button");
+    remove.type = "button"; remove.className = "pay-remove"; remove.textContent = "×";
+    remove.setAttribute("aria-label", name + "を外す");
+    remove.addEventListener("click", () => { togglePay(entry,false); $("#openCosts").focus({preventScroll:true}); });
+    row.appendChild(remove);
+    const entry = {field,row,group,index,name,hint};
+    if (field.type === "checkbox") field.hidden = true;
+    return entry;
+  })
+);
+function payChosen({field}){
+  return field.type === "checkbox" ? field.checked : +field.value > 0 || (field.id === "mkPayDisc" && $("#mkPayDiscAll").checked);
+}
+function refreshPayRows(){
+  let count = 0;
+  for (const entry of payEntries){
+    const {field,row,group} = entry;
+    const chosen = payChosen(entry);
+    row.classList.toggle("pay-inactive", !chosen && document.activeElement !== field);
+    if (chosen && !row.hidden && !group.hidden) count++;
+  }
+  for (const group of document.querySelectorAll("#payRow .cost-grp")){
+    group.classList.toggle("pay-empty", !group.querySelector(".cost-line:not([hidden]):not(.pay-inactive)"));
+  }
+  $("#payCount").textContent = "設定中 " + count + "件";
+  $("#sumCost").textContent = count ? count + "件" : "なし";
+  $("#sumCost").classList.toggle("on", count > 0);
+}
+function togglePay({field},on){
+  if (field.type === "checkbox"){
+    if (field.checked !== on) field.click();
+  } else {
+    if (field.id === "mkPayDisc" && !on){
+      $("#mkPayDiscAll").checked = false;
+      field.disabled = false;
+      $("#mkPayDiscTag").value = "";
+    }
+    field.value = on ? (field.id === "mkPayLp" ? 100 : 1) : 0;
+    field.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  syncCostUI();
+  updateBkText();
+  refreshPayRows();
+}
+const payDialog = $("#payLibrary");
+let payGroup = -1;
+function renderPayChoices(reset){
+  const q = normQ($("#payQuery").value).trim();
+  const entries = payEntries.filter(x => !x.row.hidden && !x.group.hidden);
+  const active = document.activeElement;
+  const focusedId = active?.dataset.payChoice;
+  const focusedGroup = active?.dataset.payGroup;
+  $("#payTabs").innerHTML = ["すべて",...costGroups].map((name,i) => i && !entries.some(x => x.index===i-1) ? "" :
+    `<button type="button" data-pay-group="${i-1}" aria-pressed="${payGroup===i-1}">${name}</button>`).join("");
+  const list = entries.filter(x => (payGroup < 0 || x.index === payGroup) && normQ(x.name+x.hint+costGroups[x.index]).includes(q));
+  const results = $("#payResults");
+  results.innerHTML = list.map(x => `<button type="button" class="al-choice" data-group="${x.index}" data-pay-choice="${x.field.id}" aria-pressed="${payChosen(x)}">
+    <span class="al-label">${costGroups[x.index]}</span><b>${esc(x.name)}</b><small class="al-desc">${esc(x.hint)}</small><i class="al-mark" aria-hidden="true">${payChosen(x)?"✓":"＋"}</i></button>`).join("") || '<p class="al-empty">該当するコストがありません</p>';
+  if (reset) results.scrollTop = 0;
+  const next = focusedId ? $("#payResults [data-pay-choice="+focusedId+"]") : focusedGroup ? $("#payTabs [data-pay-group='"+focusedGroup+"']") : null;
+  if (next) next.focus({preventScroll:true});
+}
+$("#openCosts").addEventListener("click", () => {
+  syncCostUI(); refreshPayRows(); payGroup = -1;
+  $("#payQuery").value = "";
+  renderPayChoices(true);
+  payDialog.showModal();
+  document.body.classList.add("al-lock");
+  if (matchMedia("(pointer:fine)").matches) $("#payQuery").focus();
+});
+$("#payQuery").addEventListener("input", () => renderPayChoices(true));
+payDialog.addEventListener("click", e => {
+  const tab = e.target.closest("[data-pay-group]"), button = e.target.closest("[data-pay-choice]");
+  if (tab){ payGroup = Number(tab.dataset.payGroup); renderPayChoices(true); }
+  if (button){
+    const entry = payEntries.find(x => x.field.id === button.dataset.payChoice);
+    togglePay(entry,!payChosen(entry)); renderPayChoices(false);
+  }
+  if (e.target.closest("[data-pay-close]")) payDialog.close();
+  if (e.target === payDialog){
+    const r = payDialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) payDialog.close();
+  }
+});
+payDialog.addEventListener("close", () => {
+  if (payDialog.open) return;
+  document.body.classList.remove("al-lock");
+  $("#openCosts").focus({preventScroll:true});
+});
+$("#payRow").addEventListener("focusout", () => setTimeout(refreshPayRows));
+$("#payRow").addEventListener("toggle", refreshPayRows);
 function syncProOn(){
-  { const text = useCondText(mkPreviewCard()).replace(/^【発動条件】/, ""), el = $("#sumUseCond"); el.textContent = text || "なし"; el.classList.toggle("on", !!text); }
+  { const text = useCondText(mkPreviewCard()).replace(/^【発動条件】/, ""), el = $("#sumUseCond"); el.title = text; el.textContent = text ? `${useCondsOf(MK).length}件` : "なし"; el.classList.toggle("on", !!text); }
   const on = (q, v) => { const el = $(q); if (el) el.classList.toggle("pro-on", !!v); };
-  { const c = mkPreviewCard(), tx = [c.strig ? "S・トリガー" : "", extraCostText(c).replace(/^【コスト】/, "")].filter(Boolean).join("・"), el = $("#sumCost"); if (el){ el.textContent = tx || "なし"; el.classList.toggle("on", !!tx); } }
-  on("#payRow", (+$("#mkPayLp").value || 0) || (+$("#mkPayDisc").value || 0) || $("#mkPayDiscAll").checked || (+$("#mkPayMax").value || 0) || (+$("#mkPayCtrN").value || 0) || (+$("#mkSbCost").value || 0) || $("#mkGz").checked || $("#mkDelve").checked || ($("#mkRevG") && $("#mkRevG").checked) || $("#mkRevo").checked || ($("#mkDmEvo") && $("#mkDmEvo").checked) || ($("#mkMug") && $("#mkMug").checked));
+  refreshPayRows();
   on("#secAtk", (MK.atkConds || []).length);
   on("#secSs", (+$("#mkTrib").value || 0) || $("#ssOn").checked || $("#mkGl").checked);
   on("#tokenRow", $("#mkToken").checked);
@@ -6978,7 +7171,7 @@ function syncProOn(){
 function applyFxMode(){
   document.body.classList.toggle("fx-easy", !!MK.easy);
   document.querySelectorAll("#mkFxMode button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.m === "easy") === !!MK.easy)));
-  const n = $("#fxModeNote"); if (n) n.textContent = MK.easy ? "よく使う効果だけ出しています。条件・くり返し・追加コスト・生贄などは「こだわり」で" : "ぜんぶの効果・条件・コストが使えます";
+  const n = $("#fxModeNote"); if (n) n.textContent = MK.easy ? "よく使う効果だけ出しています。条件・くり返し・生贄などは「こだわり」で" : "ぜんぶの効果・条件・コストが使えます";
   syncProOn(); renderBlocksUI();
 }
 $("#mkToken").addEventListener("change", syncProOn);
