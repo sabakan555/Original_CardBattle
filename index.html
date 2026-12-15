@@ -1993,6 +1993,72 @@ nav.tabs button[aria-selected=true]::after,#mkTabs button[aria-pressed=true]::af
 @media(prefers-reduced-motion:reduce){
   #home .hbtn,#home .guide-btn,#home .show-stage .card{transition:none;transform:none}
 }
+/* Navigation icons from https://github.com/lucide-icons/lucide
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+nav.tabs .tab-icon,nav.tabs .tab-short{display:none}
+@media(max-width:640px){
+  nav.tabs{grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}
+  nav.tabs .tab-en,nav.tabs .tab-long{display:none}
+  nav.tabs .tab-short{display:inline}
+  nav.tabs button{gap:3px;min-height:46px;color:#b8c7e1}
+  nav.tabs button small{color:inherit;font-size:clamp(10px,2.8vw,12px);line-height:1.2;white-space:nowrap}
+  nav.tabs .tab-icon{display:block;width:21px;height:21px;flex:none;pointer-events:none}
+  nav.tabs button[aria-selected=true]{color:var(--oc-mint)!important}
+  nav.tabs button[aria-selected=true] .tab-icon{stroke-width:2.3}
+  nav.tabs .tbadge{top:-5px;right:auto;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 3px;font:700 10px/14px var(--ui);border:1px solid #10132a}
+}
+@keyframes oc-icon-pop{
+  0%{transform:scale(.86)}
+  55%{transform:translateY(-2px) scale(1.1)}
+  100%{transform:scale(1)}
+}
+@media(max-width:640px) and (prefers-reduced-motion:no-preference){
+  nav.tabs button[aria-selected=true] .tab-icon{animation:oc-icon-pop .28s var(--oc-ease)}
+}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -2050,13 +2116,27 @@ nav.tabs button[aria-selected=true]::after,#mkTabs button[aria-pressed=true]::af
   <header class="top">
     <button class="logo-btn" data-go="home" title="タイトルにもどる">ORIGINAL <em>CARD</em> BATTLE<small>みんなでカード描いてバトルしようぜの会</small></button>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="play" aria-selected="true">Battle<small>対戦</small></button>
-      <button role="tab" data-tab="make" aria-selected="false">Card<small>カード工房</small></button>
-      <button role="tab" data-tab="deck" aria-selected="false">Deck<small>デッキ</small></button>
-      <button role="tab" data-tab="pack" aria-selected="false">Pack<small>カードパック</small></button>
-      <button role="tab" data-tab="trade" aria-selected="false">Trade<small>交換</small><span class="tbadge" id="tradeBadge" hidden></span></button>
-      <button role="tab" data-tab="me" aria-selected="false">My<small>マイページ</small></button>
-      <button role="tab" data-tab="rules" aria-selected="false">Guide<small>ルール</small></button>
+      <button role="tab" data-tab="play" aria-selected="true" aria-label="対戦（Battle）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /> </svg>
+        <span class="tab-en">Battle</span><small>対戦</small></button>
+      <button role="tab" data-tab="make" aria-selected="false" aria-label="カード工房（Card）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13" /> <path d="m8 6 2-2" /> <path d="m18 16 2-2" /> <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg>
+        <span class="tab-en">Card</span><small><span class="tab-long">カード工房</span><span class="tab-short">工房</span></small></button>
+      <button role="tab" data-tab="deck" aria-selected="false" aria-label="デッキ（Deck）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg>
+        <span class="tab-en">Deck</span><small>デッキ</small></button>
+      <button role="tab" data-tab="pack" aria-selected="false" aria-label="カードパック（Pack）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /> </svg>
+        <span class="tab-en">Pack</span><small><span class="tab-long">カードパック</span><span class="tab-short">パック</span></small></button>
+      <button role="tab" data-tab="trade" aria-selected="false" aria-label="交換（Trade）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /> </svg>
+        <span class="tab-en">Trade</span><small>交換</small><span class="tbadge" id="tradeBadge" hidden></span></button>
+      <button role="tab" data-tab="me" aria-selected="false" aria-label="マイページ（My）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.925 20.056a6 6 0 0 0-11.851.001" /> <circle cx="12" cy="11" r="4" /> <circle cx="12" cy="12" r="10" /> </svg>
+        <span class="tab-en">My</span><small><span class="tab-long">マイページ</span><span class="tab-short">マイ</span></small></button>
+      <button role="tab" data-tab="rules" aria-selected="false" aria-label="ルール（Guide）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>
+        <span class="tab-en">Guide</span><small>ルール</small></button>
     </nav>
   </header>
 
