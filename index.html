@@ -2278,11 +2278,80 @@ body:not(.in-battle) .logo-btn small{font-size:11px;opacity:.8}
   .mk-left>*+*{margin-top:12px}
   #swatches .sw{margin:5px}
 }
+/* Ability library */
+body.al-lock{overflow:hidden}
+#abilityLibrary{position:fixed;top:0;bottom:0;left:0;right:0;width:min(780px,94vw);height:min(760px,88vh);max-height:94vh;max-width:100%;margin:auto;padding:0;border:1px solid #405574;border-radius:24px;background:#101b2d;color:#ebf4ff;box-shadow:0 32px 120px #030712b0;overflow:hidden}
+#abilityLibrary[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#abilityLibrary::backdrop{background:#040916bd;backdrop-filter:blur(7px)}
+#abilityLibrary header{padding:20px 24px 10px;background:linear-gradient(125deg,#193442,#131f35 68%)}
+#abilityLibrary button,#absBox button{box-shadow:none}
+.al-head,#abilityLibrary footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.al-head h2{margin:0;font-size:23px}
+.al-head button,#absBox .al-remove{height:36px;width:36px;padding:0;color:#c7daed;background:#ffffff08;border:1px solid #ffffff24;font:22px/1 sans-serif;border-radius:12px}
+#abilityLibrary #absQ{width:100%;margin:14px 0 12px;background:#091322;border:1px solid #41536b;padding:11px 14px;border-radius:12px;font-size:16px}
+#abilityLibrary #absCats{gap:6px}
+#abilityLibrary #absCats button{font-size:13px;min-height:34px;border:1px solid #ffffff20;background:#ffffff06;color:#c7d7ec;padding:4px 12px}
+#abilityLibrary #absCats button[aria-pressed=true],#abilityLibrary footer button{background:#82f3d6;color:#082c32;border-color:transparent}
+#alHits{font-size:12px;color:#aec2d7;margin-top:10px}
+#alResults{overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 22px 22px;scrollbar-color:#405574 transparent}
+#alResults .al-choice{background:#19273d;border:1px solid #34455f;border-radius:15px;position:relative;padding:13px 48px 14px 16px;text-align:left;color:#f3f7ff;display:flex;flex-direction:column;align-items:flex-start;line-height:1.4}
+#alResults .al-choice[aria-pressed=true]{background:#16383e;border-color:#6de6ca}
+.al-label{color:var(--al-color,#a8c5ec);font-size:11px;font-weight:700;letter-spacing:.06em}
+.al-label::before,#absBox .al-row b::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 2px 0;background:var(--al-color,#a8c5ec);transform:rotate(45deg);border-radius:2px}
+.al-choice[data-cat=atk],.al-row[data-cat=atk]{--al-color:#ff978b}
+.al-choice[data-cat=def],.al-row[data-cat=def]{--al-color:#81caff}
+.al-choice[data-cat=grow],.al-row[data-cat=grow]{--al-color:#83efb2}
+.al-choice[data-cat=eq],.al-row[data-cat=eq]{--al-color:#ffb984}
+.al-choice[data-cat=cost],.al-row[data-cat=cost]{--al-color:#f5d376}
+.al-choice[data-cat=other],.al-row[data-cat=other]{--al-color:#ceb4ff}
+.al-choice b{font-size:17px;margin:4px 0}
+.al-desc{font-size:13px;font-weight:500;color:#c2cfe2;line-height:1.55}
+.al-mark{position:absolute;right:13px;top:14px;display:grid;place-items:center;width:28px;height:28px;border:1px solid #738caa70;color:#bcd2eb;border-radius:50%;font:18px sans-serif}
+.al-choice[aria-pressed=true] .al-mark{background:var(--oc-mint);color:#062427}
+.al-empty{grid-column:1/-1;text-align:center;color:#b5c7de}
+#abilityLibrary footer{padding:14px 22px;border-top:1px solid #34455f;background:#152338}
+#abilityLibrary footer button{min-height:44px;padding:8px 23px}
+#alCount{color:var(--oc-mint);font-weight:700}
+#absBox .abs-list{gap:6px}
+#absBox .abs-list:empty{display:none}
+#absHead{font-size:12px;color:#b1c1dc}
+#abilityLibrary button:focus-visible{outline:2px solid var(--oc-mint);outline-offset:2px}
+@supports not (aspect-ratio:1){#absCats button{margin:2px}#absBox .al-row{margin-bottom:5px}}
+#absBox .al-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:8px 10px 8px 14px;background:#19283d;border:1px solid #34465e;border-radius:12px}
+#absBox .al-settings{display:flex;align-items:center;flex-wrap:wrap;gap:6px;grid-column:1/-1;color:#b9cbe4;font-size:13px}
+#absBox .al-settings input,#absBox .al-settings select{max-width:100%;min-width:0}
+#absBox .al-remove:hover{background:#522b39;color:#ffafaf}
+#absBox #openAbilities{width:100%;padding:11px;color:#90fce0;border:1px dashed #64d2c17d;background:#133139}
+@media(hover:hover){#alResults .al-choice:hover,#absBox #openAbilities:hover{border-color:var(--oc-mint)}}
+@media(max-width:640px){
+  #abilityLibrary{width:100%;height:94vh;height:94dvh;max-height:94dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+  #abilityLibrary header{padding:14px 15px 9px}
+  #abilityLibrary #absCats button{padding:4px 10px}
+  #alResults{grid-template-columns:minmax(0,1fr);padding:10px 14px 20px;gap:8px}
+  #abilityLibrary footer{padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+  #absBox .al-settings input,#absBox .al-settings select{font-size:16px}
+}
+@media(max-height:520px){#abilityLibrary header{max-height:40vh;overflow:auto}#abilityLibrary footer{padding-block:5px}}
+@keyframes alEnter{from{opacity:0;transform:translateY(30px) scale(.98)}}
+@media(prefers-reduced-motion:no-preference){
+  #abilityLibrary[open]{animation:alEnter .25s var(--oc-ease)}
+  #absBox .al-row:not([hidden]){animation:oc-rise .2s var(--oc-ease)}
+}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 
+<dialog id="abilityLibrary" aria-labelledby="abilityTitle">
+  <header>
+    <div class="al-head"><h2 id="abilityTitle">能力ライブラリ</h2><button type="button" data-al-close aria-label="閉じる">×</button></div>
+    <input type="search" id="absQ" placeholder="能力名や効果で検索" aria-label="能力を検索" autocomplete="off">
+    <div class="abs-cats" id="absCats" role="group" aria-label="能力のカテゴリ"></div>
+    <div id="alHits" role="status"></div>
+  </header>
+  <div id="alResults" aria-label="検索結果"></div>
+  <footer><span id="alCount" aria-live="polite"></span><button type="button" data-al-close>編集に戻る</button></footer>
+</dialog>
 <div id="gate" class="gate" hidden>
   <form class="gate-box" id="gateForm">
     <h1 class="logo" style="font-size:clamp(28px,5vw,48px)">ORIGINAL <em>CARD</em> BATTLE</h1>
@@ -2539,6 +2608,25 @@ body:not(.in-battle) .logo-btn small{font-size:11px;opacity:.8}
               <p class="note" style="margin:0">起動効果だけのコストは、効果ブロックの「コスト」で決められます</p>
             </div>
           </details>
+          <details class="mk-sec" id="secAbs" open>
+            <summary><span class="mk-st" id="secAbsTitle">能力</span><span class="mk-sum" id="sumAbs"></span></summary>
+            <div class="fxform" id="absBox">
+              <div class="abs-list" id="mkAbsCard">
+                <label data-cat="card"><input type="checkbox" id="mkStartOnField"> ゲーム開始時に場へ置く（空きがなければ山札・EXデッキに残す）</label>
+                <label data-cat="card"><input type="checkbox" id="mkCannotLeave"> 場から離れない（破壊・手札戻し・除外・生贄でも場に残る）</label>
+                <label data-cat="card"><input type="checkbox" id="mkNoNeg"> 打ち消されない（このカードの発動・召喚は、打ち消し・跳ね返しで無効にされない）</label>
+                <label data-cat="card"><input type="checkbox" id="mkInnate"> 天賦（ゲーム開始時と自分のターンのはじめ、山札にあれば一番上に置く）</label>
+                <label data-cat="card"><input type="checkbox" id="mkRetain"> 保留（ターンの終わりに手札から捨てられない・スパイアデッキ）</label>
+                <label data-cat="card"><input type="checkbox" id="mkEthereal"> エセリアル（ターンの終わりに手札にあると廃棄される）</label>
+                <label data-cat="card"><input type="checkbox" id="mkCascade"> 続唱（コストを払って使ったとき、山札からコストが小さいカードを1枚タダで使える・コストデッキ用）<select id="mkCascT" aria-label="続唱でめくって使えるもの" style="margin-left:6px"><option value="all">モンスターと魔法（すべて）</option><option value="monster">モンスターだけ</option><option value="magic">魔法だけ</option></select></label>
+                <label data-cat="card" data-q="ゆうごう 融合 ふゅーじょん シャドバ"><input type="checkbox" id="mkHf"> フュージョン（シャドバの融合風・EXデッキの「融合モンスター」とは別・手札のこのカードに、ほかの手札をフュージョンできる・モンスターと魔法）<select id="mkHfM" aria-label="フュージョンできるカード" hidden><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="name">名前がぴったり</option><option value="monster">モンスターなら何でも</option><option value="magic">魔法なら何でも</option><option value="any">どのカードでも</option></select><input type="text" id="mkHfW" list="tagNames" maxlength="40" placeholder="タグ・名前" aria-label="フュージョンできるカードの名前・タグ" style="width:120px" hidden></label>
+                <label data-cat="card"><input type="checkbox" id="mkSly"> スライ／マッドネス（手札から捨てられたら、タダで使う・モンスターは特殊召喚）</label>
+              </div>
+              <h3 style="margin:0" id="absHead" hidden>能力</h3>
+              <div class="abs-list" id="mkAbs"></div>
+              <button type="button" id="openAbilities" aria-haspopup="dialog" aria-controls="abilityLibrary">＋ 能力を追加</button>
+            </div>
+          </details>
           <details class="mk-sec" id="secFx" open>
             <summary><span class="mk-st">自動で処理される効果</span><span class="mk-sum" id="sumFx"></span></summary>
             <div id="bkUI"></div>
@@ -2574,26 +2662,6 @@ body:not(.in-battle) .logo-btn small{font-size:11px;opacity:.8}
               </details>
               <datalist id="cardNames"></datalist><datalist id="tagNames"></datalist>
               <p class="note" style="margin:0">カードに自由に書いた効果は、これまでどおりバトル中に手動ボタンで処理します。</p>
-            </div>
-          </details>
-          <details class="mk-sec" id="secAbs">
-            <summary><span class="mk-st" id="secAbsTitle">能力</span><span class="mk-sum" id="sumAbs"></span></summary>
-            <div class="fxform" id="absBox">
-              <div class="abs-tools"><input type="search" id="absQ" placeholder="能力をさがす（例: 攻撃・破壊・成長）" aria-label="能力をさがす"><div class="abs-cats" id="absCats"></div></div>
-              <div class="abs-list" id="mkAbsCard">
-                <label data-cat="card"><input type="checkbox" id="mkStartOnField"> ゲーム開始時に場へ置く（空きがなければ山札・EXデッキに残す）</label>
-                <label data-cat="card"><input type="checkbox" id="mkCannotLeave"> 場から離れない（破壊・手札戻し・除外・生贄でも場に残る）</label>
-                <label data-cat="card"><input type="checkbox" id="mkNoNeg"> 打ち消されない（このカードの発動・召喚は、打ち消し・跳ね返しで無効にされない）</label>
-                <label data-cat="card"><input type="checkbox" id="mkInnate"> 天賦（ゲーム開始時と自分のターンのはじめ、山札にあれば一番上に置く）</label>
-                <label data-cat="card"><input type="checkbox" id="mkRetain"> 保留（ターンの終わりに手札から捨てられない・スパイアデッキ）</label>
-                <label data-cat="card"><input type="checkbox" id="mkEthereal"> エセリアル（ターンの終わりに手札にあると廃棄される）</label>
-                <label data-cat="card"><input type="checkbox" id="mkCascade"> 続唱（コストを払って使ったとき、山札からコストが小さいカードを1枚タダで使える・コストデッキ用）<select id="mkCascT" aria-label="続唱でめくって使えるもの" style="margin-left:6px"><option value="all">モンスターと魔法（すべて）</option><option value="monster">モンスターだけ</option><option value="magic">魔法だけ</option></select></label>
-                <label data-cat="card" data-q="ゆうごう 融合 ふゅーじょん シャドバ"><input type="checkbox" id="mkHf"> フュージョン（シャドバの融合風・EXデッキの「融合モンスター」とは別・手札のこのカードに、ほかの手札をフュージョンできる・モンスターと魔法）<select id="mkHfM" aria-label="フュージョンできるカード" hidden><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="name">名前がぴったり</option><option value="monster">モンスターなら何でも</option><option value="magic">魔法なら何でも</option><option value="any">どのカードでも</option></select><input type="text" id="mkHfW" list="tagNames" maxlength="40" placeholder="タグ・名前" aria-label="フュージョンできるカードの名前・タグ" style="width:120px" hidden></label>
-                <label data-cat="card"><input type="checkbox" id="mkSly"> スライ／マッドネス（手札から捨てられたら、タダで使う・モンスターは特殊召喚）</label>
-              </div>
-              <h3 style="margin:0" id="absHead" hidden>能力</h3>
-              <div class="abs-list" id="mkAbs"></div>
-              <p class="note" id="absNone" hidden style="margin:0">見つかりませんでした</p>
             </div>
           </details>
           <details class="mk-sec" id="secEq">
@@ -6135,10 +6203,10 @@ function syncEqLine(){
   $("#mkFxLine").innerHTML = kwLink(esc([MK.type === "equip" ? eqText(c) : monAbsText(c), fxText(c)].filter(Boolean).join("。")));
 }
 // 能力のなかま分け（しぼりこみ用）
-const ABS_CAT = { breaker: "atk", twice: "atk", haste: "atk", direct: "atk", noAttack: "atk", topOnly: "atk", pierce: "atk", lifelink: "atk", flying: "atk", reach: "atk", bane: "atk",
+const ABS_CAT = { rush:"atk", first:"atk", atkAttr:"atk", burnBrk:"atk", noBreak:"atk", vigil:"atk", unblock:"atk", exLife:"def", saver:"def", noNegSummon:"def", breaker: "atk", twice: "atk", haste: "atk", direct: "atk", noAttack: "atk", topOnly: "atk", pierce: "atk", lifelink: "atk", flying: "atk", reach: "atk", bane: "atk",
   guard: "def", noEffect: "def", taunt: "def", dmgCut: "def", reflect: "def", shield: "def", stealth: "def", reborn: "def", blocker: "def", justDiver: "def", ward: "def", unaffected: "def", leaveMorph: "def",
   evoAtk: "grow", evoTurn: "grow", evolve: "grow", sbAtk: "grow", sympathy: "cost", substitute: "eq", negateOnce: "eq", double: "eq", eqBonus: "eq" };
-const ABS_CATS = [["all", "すべて"], ["card", "カード（天賦など）"], ["def", "守り・耐性"], ["grow", "成長・進化"], ["cost", "コスト"], ["eq", "装備"], ["other", "その他"]];
+const ABS_CATS = [["all", "すべて"], ["card", "共通"], ["atk", "攻撃"], ["def", "守り・耐性"], ["grow", "成長・進化"], ["cost", "コスト"], ["eq", "装備"], ["other", "その他"]];
 const absCatOf = k => ABS_CAT[k] || "other";
 // このカードでは使えない「カード」の能力
 function absNA(l){
@@ -6148,19 +6216,122 @@ function absNA(l){
   if (id === "mkInnate" || id === "mkRetain" || id === "mkEthereal") return !mkSpireOn();
   return false;
 }
-function absFilter(){
-  const box = $("#absBox"); if (!box) return;
-  const q = normQ($("#absQ").value || "").trim(), cat = MK.absCat || "all";
-  const labs = [...box.querySelectorAll(".abs-list label[data-cat]")].filter(l => !l.closest("[hidden]") || l.parentElement.id !== "mkAbs" || !$("#mkAbs").hidden);
-  const have = new Set(labs.filter(l => !l.parentElement.hidden && !absNA(l)).map(l => l.dataset.cat));
-  if (cat !== "all" && !have.has(cat)){ MK.absCat = "all"; return absFilter(); }
-  $("#absCats").innerHTML = ABS_CATS.filter(([k]) => k === "all" || have.has(k)).map(([k, l]) => `<button type="button" class="small ghost${k === cat ? " on" : ""}" data-abscat="${k}">${l}</button>`).join("");
-  let shown = 0;
-  labs.forEach(l => { const on = l.querySelector("input[type=checkbox]") && l.querySelector("input[type=checkbox]").checked; const ok = on || (!absNA(l) && (cat === "all" || l.dataset.cat === cat) && (!q || normQ(l.textContent + " " + (l.dataset.q || "")).includes(q))); l.hidden = !ok; if (ok && !l.parentElement.hidden) shown++; });
-  $("#absNone").hidden = shown > 0;
+// Keep the original editor inputs as the single source of truth, including
+// per-ability settings and the existing input/change listeners.
+const abilityDialog = $("#abilityLibrary");
+const abilityTitles = {
+  evoAtk:"成長・攻撃", evoTurn:"成長・ターン", atkAttr:"攻撃対象の属性",
+  substitute:"装備の身代わり", negateOnce:"打ち消し", double:"装備効果を倍に", eqBonus:"装備ボーナス"
+};
+function prepareAbilityRows(){
+  for (const label of document.querySelectorAll("#absBox label[data-cat]")){
+    const check = label.querySelector("input[type=checkbox]"), key = check.dataset.ab;
+    const def = ABS[key], raw = def ? def.label : check.nextSibling.textContent.trim();
+    const title = abilityTitles[key] || def?.kw || raw.split("（")[0];
+    const desc = raw.startsWith(title + "（") && raw.endsWith("）") ? raw.slice(title.length + 1,-1) : raw;
+    const row = document.createElement("div");
+    row.className = "al-row";
+    Object.assign(row.dataset, label.dataset, {title,desc, key:key || check.id});
+    row.innerHTML = `<b>${esc(title)}</b><button type="button" class="al-remove" aria-label="${esc(title)}を外す">×</button>`;
+    check.hidden = true;
+    row.appendChild(check);
+    const settings = document.createElement("div");
+    settings.className = "al-settings";
+    for (const field of label.querySelectorAll("select,input")){
+      const name = field.getAttribute("aria-label") || (field.type === "number" ?
+        ({dmgCut:"軽減量",breaker:"枚数",evoAtk:"攻撃回数",evoTurn:"ターン数",ward:"必要LP",sympathy:"軽減量"}[key] || "数値") :
+        field.placeholder || "名前");
+      field.setAttribute("aria-label", title + " " + name);
+      if (field.type === "number"){
+        const unit = document.createElement("span");
+        unit.textContent = name;
+        settings.appendChild(unit);
+      }
+      settings.appendChild(field);
+    }
+    if (settings.childElementCount) row.appendChild(settings);
+    label.replaceWith(row);
+  }
 }
-$("#absQ").addEventListener("input", absFilter);
-$("#absCats").addEventListener("click", e => { const b = e.target.closest("[data-abscat]"); if (!b) return; MK.absCat = b.dataset.abscat; absFilter(); });
+function abilityRows(){
+  return Array.from(document.querySelectorAll("#absBox .al-row")).filter(r => !r.parentElement.hidden);
+}
+function absFilter(){
+  prepareAbilityRows();
+  const rows = abilityRows();
+  let total = 0;
+  for (const row of rows){
+    row.hidden = !row.querySelector("input[type=checkbox]").checked;
+    if (!row.hidden) total++;
+  }
+  $("#absHead").hidden = MK.type !== "equip" || $("#mkAbs").hidden || !$("#mkAbs .al-row:not([hidden])");
+  $("#alCount").textContent = "付与中 " + total + "件";
+  if (!abilityDialog.open) return;
+  const q = normQ($("#absQ").value).trim();
+  const available = rows.filter(r => !absNA(r) || !r.hidden);
+  const cats = ABS_CATS.filter(([k]) => k === "all" || available.some(r => r.dataset.cat === k));
+  if (!cats.some(([k]) => k === MK.absCat)) MK.absCat = "all";
+  const focus = document.activeElement;
+  const activeKey = focus?.dataset.alKey, activeCat = focus?.dataset.abscat;
+  $("#absCats").innerHTML = cats.map(([k,l]) => `<button type="button" data-abscat="${k}" aria-pressed="${k === MK.absCat}">${esc(l)}</button>`).join("");
+  const visible = available.filter(r => (MK.absCat === "all" || MK.absCat === r.dataset.cat) &&
+    (!q || normQ([r.dataset.title,r.dataset.desc,r.dataset.q || "",r.textContent].join(" ")).includes(q)));
+  $("#alHits").textContent = visible.length + "件" + (MK.type === "equip" ? " ・ 装備カード" : "");
+  $("#alResults").innerHTML = visible.map(r => {
+    const {title,desc,key,cat} = r.dataset;
+    const category = cats.find(([k]) => k === cat)[1];
+    return `<button type="button" class="al-choice" data-al-key="${esc(key)}" data-cat="${cat}" aria-pressed="${!r.hidden}">
+      <span class="al-label">${esc(category)}</span><b>${esc(title)}</b>
+      <span class="al-desc">${esc(desc)}</span>
+      <span class="al-mark" aria-hidden="true">${r.hidden ? "＋" : "✓"}</span></button>`;
+  }).join("") || '<p class="al-empty">該当する能力がありません。<br>検索語やカテゴリを変えてみてください。</p>';
+  const next = activeKey ? $("#alResults [data-al-key='" + activeKey + "']") : activeCat ? $("#absCats [data-abscat='" + activeCat + "']") : null;
+  if (next) next.focus({preventScroll:true});
+}
+function toggleAbility(row){
+  if (!row) return;
+  row.querySelector("input[type=checkbox]").click();
+  absFilter();
+  updateSecs();
+}
+$("#openAbilities").addEventListener("click", () => {
+  MK.absCat = "all";
+  $("#absQ").value = "";
+  abilityDialog.showModal();
+  document.body.classList.add("al-lock");
+  absFilter();
+  $("#alResults").scrollTop = 0;
+  if (matchMedia("(pointer:fine)").matches) $("#absQ").focus();
+});
+abilityDialog.addEventListener("close", () => {
+  if (abilityDialog.open) return;
+  document.body.classList.remove("al-lock");
+  $("#openAbilities").focus({preventScroll:true});
+});
+abilityDialog.addEventListener("click", e => {
+  if (e.target.closest("[data-al-close]")) return abilityDialog.close();
+  if (e.target === abilityDialog){
+    const r = abilityDialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) abilityDialog.close();
+    return;
+  }
+  const b = e.target.closest("[data-al-key]");
+  if (b) toggleAbility(abilityRows().find(r => r.dataset.key === b.dataset.alKey));
+});
+$("#absBox").addEventListener("click", e => {
+  const b = e.target.closest(".al-remove");
+  if (!b) return;
+  toggleAbility(b.closest(".al-row"));
+  $("#openAbilities").focus({preventScroll:true});
+});
+$("#absQ").addEventListener("input", () => { absFilter(); $("#alResults").scrollTop = 0; });
+$("#absCats").addEventListener("click", e => {
+  const b = e.target.closest("[data-abscat]");
+  if (!b) return;
+  MK.absCat = b.dataset.abscat;
+  absFilter();
+  $("#alResults").scrollTop = 0;
+});
 ["#mkStartOnField", "#mkCannotLeave", "#mkNoNeg", "#mkInnate", "#mkRetain", "#mkEthereal", "#mkSly"].forEach(q => $(q).addEventListener("change", () => { if (typeof updateSecs === "function") updateSecs(); }));
 ["#mkCascade", "#mkCascT", "#mkGl", "#mkGlSide", "#mkGlW"].forEach(q => $(q).addEventListener("input", () => updateBkText()));
 // フュージョン: つけた・外したら、条件と「1枚につき」の一覧（「フュージョンしたカードの枚数」）を出しなおす
@@ -6172,7 +6343,7 @@ function renderAbsForm(t){
   const cur = readAbs();
   $("#mkAbs").innerHTML = Object.entries(ABS).filter(([, v]) => !v.only || v.only === (t === "equip" ? "eq" : "mon")).map(([k, v]) =>
     `<label data-cat="${absCatOf(k)}" data-q="${esc((v.kw || "") + " " + (ABS_CATS.find(c => c[0] === absCatOf(k)) || [])[1])}"><input type="checkbox" data-ab="${k}"> ${v.label}${(v.sel || []).map(([f, l, o]) => ` <select data-absel="${k}" data-f="${f}" aria-label="${l}">${o.map(([ov, ol]) => `<option value="${ov}">${ol}</option>`).join("")}</select>`).join("")}${v.name ? ` ${v.ph ? "" : "名前"}<input type="text" data-abname="${k}" maxlength="40" ${v.ph ? `list="cardNames" placeholder="${v.ph}"` : `placeholder="例: ただの"`}>` : ""}${v.n ? ` 数<input type="number" data-abn="${k}" min="1" max="9999" value="${v.n}">` : ""}</label>`).join("");
-  loadAbs(cur); absFilter();
+  loadAbs(cur);
 }
 function readAbs(){
   if (!document.querySelector("#mkAbs [data-ab]")) return [];
@@ -6193,6 +6364,7 @@ function loadAbs(list){
     document.querySelectorAll(`#mkAbs [data-absel="${a.k}"]`).forEach(el => { if (a[el.dataset.f] && [...el.options].some(o => o.value === a[el.dataset.f])) el.value = a[el.dataset.f]; });
   });
   syncEqLine();
+  absFilter();
 }
 $("#mkAbs").addEventListener("input", syncEqLine); $("#mkAbs").addEventListener("change", syncEqLine);
 $("#fxAskOn").addEventListener("change", () => { $("#fxAskWrap").hidden = !$("#fxAskOn").checked; syncFxForm(); });
