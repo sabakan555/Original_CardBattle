@@ -2059,6 +2059,225 @@ nav.tabs .tab-icon,nav.tabs .tab-short{display:none}
 @media(max-width:640px) and (prefers-reduced-motion:no-preference){
   nav.tabs button[aria-selected=true] .tab-icon{animation:oc-icon-pop .28s var(--oc-ease)}
 }
+/* Card studio and library */
+:root{--studio-line:#a0b8dc30;--studio-sub:#afbed6;--studio-well:#0c1424;--studio-panel:#141f32;--studio-edge:inset 0 1px 0 #ffffff09,0 12px 35px #03091326}
+body:not(.in-battle){background:radial-gradient(ellipse at 16% 4%,#16313e,transparent 48%),radial-gradient(ellipse at 96% 32%,#1c2042,transparent 45%),#090f1d;background-attachment:fixed}
+#home{background-color:#0d1729}
+body:not(.in-battle) #sheet{--muted:var(--studio-sub);--line:#34455e;--paper:#1a2940;--panel:#121e31;--accent:var(--oc-mint)}
+body:not(.in-battle) header.top{border-color:var(--studio-line);gap:14px;margin-bottom:22px}
+body:not(.in-battle) .logo-btn{font-size:clamp(19px,2vw,26px)}
+body:not(.in-battle) .logo-btn small{font-size:11px;opacity:.8}
+@media(min-width:641px){
+  body:not(.in-battle) nav.tabs{padding:4px;background:#0a1222b8;border:1px solid var(--studio-line);border-radius:16px;gap:3px}
+  body:not(.in-battle) nav.tabs button{min-height:42px;padding:5px 13px;display:flex;flex-direction:column;align-items:center;line-height:1.1;gap:3px;border:0;font-size:15px;background:transparent;color:#bac9dc}
+  body:not(.in-battle) nav.tabs button[aria-selected=true]{background:#1d4149;color:var(--oc-mint)}
+  body:not(.in-battle) nav.tabs button[aria-selected=true] small{color:#c5f7ea}
+  body:not(.in-battle) nav.tabs button[aria-selected=true]::after{bottom:-4px}
+}
+#sheet :is(#lobby,#tab-deck,#tab-trade,#tab-me,#tab-rules,#tab-pack,#galWrap) :is(.box,.filters,.dk-right),#mkPreview .pv-box{
+  border:1px solid var(--studio-line);border-radius:20px;background:linear-gradient(145deg,#19263c,#111b2d);box-shadow:var(--studio-edge)
+}
+#sheet :is(#lobby,#tab-deck,#tab-trade,#tab-me,#tab-rules,#galWrap) h2{display:flex;align-items:center;gap:10px;letter-spacing:.025em;line-height:1.3}
+#sheet :is(#lobby,#tab-deck,#tab-trade,#tab-me,#tab-rules,#galWrap) h2::before{content:"";width:4px;height:1em;border-radius:3px;background:var(--oc-mint);flex:none}
+#sheet .filters{padding:16px}
+#sheet .dk-right{padding:16px;min-width:0}
+#deckList .dk-grid{gap:12px}
+#deckList .dk-tile{border:1px solid #8292ab55;box-shadow:none;border-radius:15px!important}
+#deckList .dk-tile.on{border-color:var(--oc-mint);box-shadow:0 0 0 2px #72f4d43d}
+#deckList .dk-name{background:linear-gradient(#08101df5,transparent);padding:8px 10px 22px}
+#deckList .dk-bar i{background:linear-gradient(#72f4d4,#318ea2)}
+#deckList .dk-key{border-color:#72f4d478}
+#deckList .dk-keylbl{background:var(--oc-mint)}
+#tab-pack .pack-page{background:radial-gradient(ellipse at 50% 40%,#625ebc35,transparent 65%);padding-top:12px}
+#tab-pack .pack-stage{border:1px solid #adaafa55;box-shadow:0 15px 55px #02041199}
+#tab-pack .pack-open,#lobby button.primary,#deckList button.primary,#tab-trade button.primary,#tab-me button.primary,#btnSave{
+  background:linear-gradient(105deg,#95f9da,#58dad1);border:1px solid #b7fff077;color:#092932;box-shadow:0 3px 14px #44ebc214
+}
+#sheet :is(.tools-col,.filters,#lobby,#deckList,#tab-trade,#tab-me) :is(select,input[type=text],input[type=search],input[type=number],textarea):not(.card *){
+  border:1px solid #3a4b65;border-radius:10px;background:#0c1526;color:#ebf2ff;min-height:36px;max-width:100%
+}
+#sheet input:is([type=checkbox],[type=range]){accent-color:var(--oc-mint)}
+#makeView{display:flex;width:max-content;max-width:100%;margin:0 0 16px;padding:4px;gap:3px;border-radius:14px;border:1px solid var(--studio-line);background:#091221}
+.studio-icon{width:18px;height:18px;flex:none;vertical-align:middle;pointer-events:none;stroke-width:1.8}
+#makeView button,#mkTabs button,#btnPreview,.studio-actions button,.studio-actions .filebtn,.mk-save button{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.3}
+#makeView button{border:none;border-radius:10px;padding:9px 16px;background:transparent;color:var(--studio-sub)}
+#makeView button[aria-pressed=true]{background:#263950;color:#f2f8ff;box-shadow:var(--studio-edge)}
+#makeView button[aria-pressed=true] svg{color:var(--oc-mint)}
+#tab-make .maker{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);gap:clamp(16px,2vw,30px)}
+.mk-left,.tools-col{min-width:0;border:1px solid var(--studio-line);border-radius:22px;box-shadow:var(--studio-edge)}
+.mk-left{
+  --lamp:#42dfc449;position:relative;isolation:isolate;padding:16px 16px 20px;gap:16px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 42%,var(--lamp),transparent 68%),#0b1323;scroll-margin-top:14px
+}
+.mk-left[data-light=violet]{--lamp:#a376ff69}
+.mk-left[data-light=amber]{--lamp:#ffac6170}
+.mk-left[data-light=slate]{--lamp:#90aacc44}
+.mk-left::before,.mk-left::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.mk-left::before{background:radial-gradient(#c5e4ff28 .8px,transparent 1px) center/16px 16px;mask-image:linear-gradient(transparent,#000 17%,#000 83%,transparent)}
+.mk-left::after{inset:50% auto auto 50%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #ace9ff1c;border-radius:18%;box-shadow:0 0 0 20px #b0edff06,0 0 0 42px #b0edff06}
+.studio-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.studio-label{font:700 11px var(--en);letter-spacing:.16em;color:#cedded}
+.studio-lights{display:flex;gap:2px}
+.studio-lights button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;background:transparent;box-shadow:none}
+.studio-lights button::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--light)}
+.studio-lights button[aria-pressed=true]::before{outline:1.5px solid white;outline-offset:3px}
+#editCard{filter:drop-shadow(0 12px 16px #0005)}
+#btnPreview,#mkInf{border:1px solid #98d1f242;background:#17273ce6;color:#eff8ff;border-radius:12px;min-height:38px;padding:6px 13px;box-shadow:none}
+#btnPreview .studio-icon{color:var(--oc-mint)}
+.tools-col{gap:15px;padding:clamp(14px,1.6vw,24px);background:linear-gradient(160deg,#19283d,#111a2c 48%);overflow-wrap:anywhere}
+.tools-col h3{font-size:14px;line-height:1.4;color:#c3d0e5;margin:0 0 8px}
+.tools-col .note{color:var(--studio-sub);line-height:1.55}
+.mk-kindbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--studio-line);padding-bottom:14px}
+.mk-kindbox>h3{margin:0 auto 0 0}
+#mkKindSub,#ctrPanel{width:100%}
+#tab-make .tools-col .seg button,#galFilter button{border:1px solid var(--studio-line);color:#c1cee3;background:#0d182a;border-radius:10px;min-height:36px;padding:5px 12px;font-size:14px}
+#tab-make .tools-col .seg button[aria-pressed=true],#galFilter button[aria-pressed=true]{background:#183c40;border-color:#68e4cb8c;color:#91ffe1}
+#mkType button,#mkMode button,#sizes button{flex:1 0 auto}
+#mkType button::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;transform:rotate(45deg);background:var(--kind,#ffc085);margin:0 7px 2px 0}
+#mkType [data-t=magic]{--kind:#76e6cd}#mkType [data-t=trap]{--kind:#fc8fb6}#mkType [data-t=equip]{--kind:#93bfff}#mkType [data-t=twin]{--kind:#c2a2ff}
+#mkCostWrap,.tools-col .mk-sec,#fontPick{background:#0e192b;border-radius:12px;border:1px solid var(--studio-line);min-width:0}
+#mkCostWrap summary{display:flex;gap:8px;align-items:center;list-style:none;padding:12px;font-size:14px;cursor:pointer}
+#mkCostWrap summary::-webkit-details-marker{display:none}
+#mkCostWrap summary::after{content:"";width:7px;height:7px;border:solid #b1c0d3;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 4px}
+#mkCostWrap[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+#studioCost{margin-left:auto;font-size:12px;color:var(--oc-mint)}
+#mkCostWrap[open]{padding:0 12px 12px}
+#mkCostWrap[open] summary{padding-inline:0}
+#mkTabs{padding:5px;background:#091323;border-radius:15px;border:1px solid var(--studio-line);gap:2px;scroll-margin-top:12px}
+#mkTabs button{min-height:44px;font-size:14px;padding:6px 2px;position:relative}
+#mkTabs button[aria-pressed=true]{background:#24404b;color:#98ffe6}
+#mkTabs button[aria-pressed=true]::after{bottom:-5px}
+.tools-col .mk-pane{gap:16px;min-width:0;padding-block:3px}
+.tools-col .mk-pane>*{min-width:0;max-width:100%}
+.tools-col .mk-sec[open]{border-color:#75f1d35c;background:#101f30}
+.tools-col .mk-sec>summary{min-height:46px}
+.tools-col .mk-sec .mk-st{flex:0 1 auto}
+.tools-col .mk-sec .mk-sum{max-width:40%}
+#swatches{gap:10px;padding:5px 3px}
+#swatches .sw{width:32px;height:32px;border:1px solid #ffffff4d;box-shadow:inset 0 2px 3px #ffffff25}
+#swatches .sw[aria-pressed=true]{outline:2px solid var(--oc-mint);outline-offset:3px}
+#sizes button::before{content:"";display:inline-block;background:currentColor;vertical-align:middle;margin-right:8px;width:var(--tip,4px);height:var(--tip,4px);border-radius:50%}
+#sizes button:nth-child(2){--tip:8px}#sizes button:nth-child(3){--tip:12px}#sizes button:nth-child(4){--tip:16px}
+.studio-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.studio-actions>*{grid-column:span 2}
+.studio-actions button,.studio-actions .filebtn{min-height:40px;padding:6px;font-size:13px;border:1px solid var(--studio-line);box-shadow:none}
+.studio-actions #btnBigDraw,.studio-actions .filebtn{grid-column:span 3;min-height:48px;background:#1c3546;color:#9ef6e2;border:1px solid #5cd3bd55;border-radius:12px}
+.studio-actions .filebtn{background:#202c47;color:#d8dcff;border-color:#818cc455}
+.studio-actions #phEdit{grid-column:1/-1}
+.mk-save{border-top:1px solid var(--studio-line);padding:15px 0 0;gap:8px}
+.mk-save button{flex:1 1 auto;box-shadow:none;min-height:44px;font-size:14px;border-width:1px;padding:8px}
+.mk-save #btnSave{flex-grow:2}
+#mkPreview .pv-big{background:radial-gradient(#305465,transparent 70%);border-radius:16px}
+@media(min-width:901px) and (min-height:740px){
+  .maker .mk-left{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+  .mk-left>*{flex-shrink:0}
+  .tools-col .mk-save{position:sticky;bottom:10px;z-index:3;background:#101c2ef5;border:1px solid var(--studio-line);border-radius:14px;padding:8px}
+}
+@media(max-width:900px){
+  #tab-make .maker{grid-template-columns:minmax(0,1fr)}
+  .mk-left{padding:10px 8px 14px;gap:12px}
+  .studio-bar{padding-inline:6px}
+}
+@media(max-width:640px){
+  body:not(.in-battle) #sheet{padding-inline:0}
+  #makeView{width:100%}#makeView button{flex:1;padding:8px 2px;font-size:14px}
+  .tools-col{padding:12px;gap:12px}
+  .tools-col .mk-save{bottom:calc(65px + env(safe-area-inset-bottom,0px));margin:0 -6px;padding:6px;grid-template-columns:1.25fr 1fr 1fr}
+  .tools-col .mk-save button{font-size:12px;gap:4px;padding:6px 2px}
+  #mkTabs button{flex-direction:column;font-size:12px;gap:4px;min-height:54px}
+  #tab-make .tools-col .seg button{padding:6px 8px;font-size:13px}
+  .tools-col #swatches{display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:13px 4px}
+  .studio-actions button,.studio-actions .filebtn{font-size:12px;gap:4px;padding:4px 2px}
+  .studio-actions .studio-icon,.mk-save .studio-icon{width:15px;height:15px}
+  #mkCostWrap summary{font-size:13px;gap:5px}
+  #mkCostWrap summary::after{flex:none}
+  .tools-col .row>*,.tools-col .fxform>*,.tools-col label.f{min-width:0;max-width:100%}
+  #tab-make .tools-col input[type=checkbox]{flex:none}
+  #sheet .filters{padding:12px}
+}
+@media(max-width:360px){.mk-save .studio-icon,.studio-actions #btnUndo svg,.studio-actions #btnErase svg{display:none}}
+@keyframes studioInk{35%{transform:rotate(-25deg) translate(-1px,2px)}70%{transform:rotate(12deg)}}
+@keyframes studioStack{45%{transform:translateY(-4px)}}
+@keyframes studioBlink{45%{transform:scale(.66) rotate(18deg)}}
+@keyframes studioPick{50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:no-preference){
+  .studio-icon>*{transform-origin:center;transform-box:fill-box}
+  #mkTabs [aria-pressed=true] .studio-icon,#makeView [aria-pressed=true] .studio-icon{animation:studioInk .42s var(--oc-ease)}
+  #mkTabs [data-pane=fx][aria-pressed=true] svg>*{animation:studioBlink .48s ease-out}
+  #mkTabs [data-pane=deck][aria-pressed=true] svg>*{animation:studioStack .42s ease-out}
+  #mkTabs [aria-pressed=true] svg>:nth-child(2){animation-delay:70ms}
+  #swatches [aria-pressed=true],.studio-lights [aria-pressed=true]::before{animation:studioPick .27s ease-out}
+  #mkCostWrap[open]>div,.tools-col .mk-sec[open]>.fxform,#mkPreview .pv-box{animation:oc-rise .24s var(--oc-ease)}
+  .tools-col button,.mk-left button,.dk-thumb,#lobby button,.home-menu svg{transition:transform .22s var(--oc-ease),border-color .18s,background-color .18s}
+  .tools-col button:active,.mk-left button:active,#lobby button:active{transform:scale(.96)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .dk-tile:hover .dk-thumb{transform:scale(1.055)}
+  .home-menu .hbtn:hover svg{transform:rotate(-8deg) scale(1.09)}
+  .tools-col button:enabled:hover,#lobby button:enabled:hover,.mk-left button:hover{border-color:#72f4d49c}
+  .studio-actions button:hover svg,#btnPreview:hover svg,.mk-save button:hover svg{animation:studioInk .38s ease-out}
+}
+
+.ink-title,.custom-ink{display:flex;align-items:center;gap:8px}
+.ink-title{justify-content:space-between;margin-bottom:6px}
+.ink-title h3{margin:0}
+.custom-ink{padding:2px 10px 2px 4px;background:#0a1422;border:1px solid var(--studio-line);border-radius:10px;cursor:pointer;font:600 12px var(--en);letter-spacing:.05em}
+#studioInk{background:transparent;border:none;padding:0;width:28px;height:28px;cursor:pointer}
+#studioInk::-webkit-color-swatch{border:1px solid #ffffff38;border-radius:5px}
+#frameShelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#frameShelf button{border:1px solid var(--studio-line);background:#0c1729;color:#becde1;padding:10px 2px;font-size:12px;line-height:1.25;box-shadow:none;min-width:0}
+#frameShelf button[aria-pressed=true]{background:#183c40;color:var(--oc-mint);border-color:#72f4d4a8}
+#frameShelf button::before{
+  content:"";display:block;width:32px;height:44px;margin:0 auto 7px;border-radius:4px;background:
+    linear-gradient(var(--trim,#384251),var(--trim,#384251)) center 21%/84% 1px no-repeat,
+    linear-gradient(140deg,transparent 50%,#365369 51%),linear-gradient(30deg,#588694 54%,#aad2d9 55%);
+  background-size:84% 1px,82% 44%,82% 44%;background-repeat:no-repeat;background-position:center 19%,center 36%,center 36%;
+  background-color:var(--stock,#f3f2ec);box-shadow:inset 0 0 0 3px var(--trim,#384251),0 4px 10px #01061955
+}
+#frameShelf [data-frame=socra]{--stock:#f6dfb6;--trim:#88643d}
+#frameShelf [data-frame=spire]{--stock:#d8c69c;--trim:#ab4e43}
+#frameShelf [data-frame=spire]::before{border-radius:12px 12px 4px 4px}
+#frameShelf [data-frame=mtg]{--stock:#c5c1bb;--trim:#665947}
+#frameShelf [data-frame=future]{--stock:#e5eeff;--trim:#879dbb}
+#frameShelf [data-frame=future]::before{clip-path:polygon(0 0,75% 0,100% 18%,100% 100%,25% 100%,0 82%)}
+#frameShelf [data-frame=ygo]{--stock:#f4ad71;--trim:#c0793c}
+#frameShelf [data-frame=dm]{--stock:#eadcb9;--trim:#565969}
+#frameShelf [data-frame=dm]::before{border-bottom:4px solid #d8a649;height:40px}
+#frameShelf [data-frame=dot]{--stock:#8ecac8;--trim:#416878}
+#frameShelf [data-frame=dot]::before{border-radius:0}
+.mk-save #studioPreview{display:none}
+@media(max-width:900px){
+  .mk-save #studioPreview{display:inline-flex;flex:none}
+  .mk-save #studioPreview svg{display:block;width:18px;height:18px;color:#91ffe1}
+  .tools-col .mk-save{grid-template-columns:34px 1.25fr 1fr 1fr}
+  .mk-save #btnNew,.mk-save #btnCopy{grid-column:span 2}
+}
+@media(max-width:420px){.mk-save #btnTest svg,.mk-save #btnShot svg{display:none}}
+@media(min-width:901px) and (max-width:990px){.maker .mk-left{padding-inline:6px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #frameShelf button::before{transition:transform .22s var(--oc-ease)}
+  #frameShelf button:hover::before{transform:translateY(-3px) rotate(6deg)}
+}
+#skinRow select{flex:1;min-width:110px}
+#skinRow .note{flex-basis:100%}
+#tab-make .tools-col label.row:has(>input[type=checkbox]:first-child:last-child){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+#tab-make .tools-col label.row>input[type=checkbox]:first-child:last-child{margin-top:.3em}
+#studioCost{white-space:nowrap}
+#mkType{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#tab-make .tools-col #mkType button{padding:6px 2px;font-size:13px}
+#mkType:has([data-t=power]:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1120px){
+  #mkType{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #mkType button{grid-column:span 2}
+  #mkType [data-t=trap],#mkType [data-t=twin]{grid-column:span 3}
+  #mkType:has([data-t=power]:not([hidden])) button{grid-column:auto}
+}
+@media(max-width:360px){#mkType button::before{display:none}#mkCostWrap summary svg{display:none}}
+@supports not (aspect-ratio:1){
+  .tools-col> :not([hidden])+.mk-pane,.tools-col> :not([hidden])+ :not([hidden]),.mk-pane> :not([hidden])+ :not([hidden]){margin-top:12px}
+  .mk-left>*+*{margin-top:12px}
+  #swatches .sw{margin:5px}
+}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -2173,9 +2392,19 @@ nav.tabs .tab-icon,nav.tabs .tab-short{display:none}
 
   <!-- MAKE -->
   <section id="tab-make" hidden>
-    <div class="seg mk-view" id="makeView" role="tablist" aria-label="カード工房とカード図鑑"><button type="button" role="tab" data-mv="draw" aria-pressed="true">カードを描く</button><button type="button" role="tab" data-mv="gal" aria-pressed="false">カード図鑑</button></div>
+    <div class="seg mk-view" id="makeView" role="tablist" aria-label="カード工房とカード図鑑"><button type="button" role="tab" data-mv="draw" aria-pressed="true"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13" /> <path d="m8 6 2-2" /> <path d="m18 16 2-2" /> <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg>カードを描く</button><button type="button" role="tab" data-mv="gal" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 7v10" /> <path d="M6 5v14" /> <rect width="12" height="18" x="10" y="3" rx="2" /> </svg>カード図鑑</button></div>
     <div class="maker">
-      <div class="mk-left"><div class="card editor" id="editCard"><span class="holo-fx" aria-hidden="true"></span><span class="m-gem" aria-hidden="true"></span><div class="c-in">
+      <div class="mk-left">
+        <div class="studio-bar">
+          <span class="studio-label">CARD STUDIO</span>
+          <div class="studio-lights" role="group" aria-label="作業台の背景光（カードには反映されません）">
+            <button type="button" data-light="mint" style="--light:#72f4d4" aria-label="背景光をミントに変更" title="背景光をミントに変更" aria-pressed="true"></button>
+            <button type="button" data-light="violet" style="--light:#be9dff" aria-label="背景光を紫に変更" title="背景光を紫に変更" aria-pressed="false"></button>
+            <button type="button" data-light="amber" style="--light:#ffb967" aria-label="背景光を琥珀に変更" title="背景光を琥珀に変更" aria-pressed="false"></button>
+            <button type="button" data-light="slate" style="--light:#a4bad4" aria-label="背景光をグレーに変更" title="背景光をグレーに変更" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="card editor" id="editCard"><span class="holo-fx" aria-hidden="true"></span><span class="m-gem" aria-hidden="true"></span><div class="c-in">
         <span class="c-cost" id="mkCostBadge" hidden></span><span class="y-attrs" id="mkAttrY"></span><div class="c-name"><input type="text" id="mkName" maxlength="1000" placeholder="カード名"><span class="c-tribe-n" id="mkTribeN" hidden></span></div>
         <div class="c-art"><span class="c-tribe" id="mkTribe" hidden></span><span class="c-meta" id="mkAttrArt"></span><canvas id="cv" width="560" height="400" aria-label="イラストを描くところ"></canvas><div class="fl-guide" id="flGuide" hidden>ここから下は半透明の文字の欄</div><div class="c-tab" id="mkTab">モンスター</div></div>
         <div class="c-text">
@@ -2186,7 +2415,7 @@ nav.tabs .tab-icon,nav.tabs .tab-short{display:none}
           <div class="c-atk" id="eqRow" hidden>ATK ± <input type="number" id="mkEq" step="1" value="200"></div>
         </div>
       </div></div>
-      <div class="row" style="justify-content:center"><button type="button" class="small" id="btnPreview" title="保存したときに、図鑑や対戦でどう見えるかを確かめる">👀 完成を見る</button><span id="infRow"><button class="small" id="mkInf" type="button" title="ATKは上限なし。カードのATKの欄に「∞」と打ってもOK">ATKを∞にする</button></span></div>
+      <div class="row" style="justify-content:center"><button type="button" class="small" id="btnPreview" title="保存したときに、図鑑や対戦でどう見えるかを確かめる"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /> </svg>完成を見る</button><span id="infRow"><button class="small" id="mkInf" type="button" title="ATKは上限なし。カードのATKの欄に「∞」と打ってもOK">ATKを∞にする</button></span></div>
       <div class="row" id="mkViewRow" hidden style="justify-content:center;gap:8px"><span class="note">見ているのは：</span><div class="seg" id="mkView"><button data-v="cost" aria-pressed="false">コストデッキ版</button><button data-v="free" aria-pressed="true">コストなし版</button></div></div>
       <p class="note" id="mkViewNote" hidden style="margin:0;max-width:340px;text-align:center">生贄召喚と攻撃の条件は、コストデッキとコストなしデッキで別々に決められます（効果のちがいは「もし：自分がコストデッキを使っている」で）</p>
       </div>
@@ -2204,13 +2433,13 @@ nav.tabs .tab-icon,nav.tabs .tab-short{display:none}
             <div class="seg" id="mkTwSide" role="group" aria-label="どちらの効果を作る"><button type="button" data-tw="mon" aria-pressed="true">モンスター側の効果</button><button type="button" data-tw="sp" aria-pressed="false">魔法側の効果</button></div>
             <p class="note" style="margin:0">手札から、モンスターとして出すか、魔法として使うか選べる。「魔法側の効果」を押すと、効果の欄で魔法側の効果を作れる（「モンスター側の効果」で戻る）。魔法として使ったあとはカードごと墓地へ</p>
           </div></div>
-        <div id="mkCostWrap"><h3>コスト</h3><div class="row" style="gap:8px 14px;flex-wrap:wrap;align-items:center"><div class="seg" id="mkMode"><button data-m="normal" aria-pressed="true">コストなし</button><button data-m="cost" aria-pressed="false">コストあり</button><button data-m="both" aria-pressed="false">どちらでも</button><button data-m="zone" aria-pressed="false">デュエマ式</button></div><label class="row" id="costRow" style="gap:8px;font-weight:700" hidden>マナ<select id="mkCost"></select></label></div>
+        <details id="mkCostWrap"><summary><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /> </svg>コスト・属性・レベル<span id="studioCost"></span></summary><div class="row" style="gap:8px 14px;flex-wrap:wrap;align-items:center"><div class="seg" id="mkMode"><button data-m="normal" aria-pressed="true">コストなし</button><button data-m="cost" aria-pressed="false">コストあり</button><button data-m="both" aria-pressed="false">どちらでも</button><button data-m="zone" aria-pressed="false">デュエマ式</button></div><label class="row" id="costRow" style="gap:8px;font-weight:700" hidden>マナ<select id="mkCost"></select></label></div>
           <p class="note" id="modeNote" style="margin:4px 0 0"></p>
           <div class="lv-attr" id="lvAttrBox">
             <div class="row" id="lvRow"><b style="font-size:13px">レベル</b><input type="number" id="mkLv" min="0" max="12" step="1" value="0" style="width:64px" aria-label="レベル"><span class="note">0ならなし</span><label class="row" id="lvTribLbl" style="gap:4px;font-size:13px;cursor:pointer"><input type="checkbox" id="mkLvTrib" checked> レベルで生贄の数を決める（5〜6は1体・7以上は2体）</label></div>
             <div class="row"><b style="font-size:13px">属性</b><div class="attr-pick" id="mkAttrPick"></div><button type="button" class="small ghost" id="attrNewBtn">＋ 属性を作る</button><label class="row" style="gap:4px;font-size:13px;cursor:pointer"><input type="checkbox" id="mkAttrHide"> カードに属性のマークを出さない</label></div>
             <div class="row" id="attrNewRow" hidden><input type="text" id="attrNewName" maxlength="10" placeholder="属性の名前（例: 雷）" style="width:150px"><input type="color" id="attrNewColor" value="#9b59b6" aria-label="属性の色"><input type="text" id="attrNewMark" maxlength="2" placeholder="マークの字" style="width:84px" aria-label="マークの字（1字）"><input type="text" id="attrNewRuby" maxlength="8" placeholder="ふりがな" style="width:90px" aria-label="ふりがな"><button type="button" class="small primary" id="attrNewOk">作る</button><span class="note">作った属性は、このカードを保存すると、みんなの工房の一覧にも出ます</span></div>
-          </div></div>
+          </div></details>
         <details class="mk-sec" id="secSpOpt" hidden><summary><span class="mk-st" id="secSpOptTitle">魔法の細かい設定</span><span class="mk-sum" id="sumSpOpt"></span></summary><div class="fxform sp-opts">
         <label class="row" id="quickRow" hidden style="gap:6px;font-weight:700;cursor:pointer"><input type="checkbox" id="mkQuick"> 速攻魔法（相手のターンにも使える）</label>
         <label class="row" id="whenRow" hidden style="gap:6px;font-weight:700;flex-wrap:wrap">発動タイミング<select id="mkWhen" aria-label="発動タイミング"><option value="">いつでも</option><option value="attacked">相手が攻撃してきたとき</option><option value="oppSummon">相手がモンスターを召喚・特殊召喚したとき</option><option value="oppUse">相手がカードを発動したとき</option><option value="oppEnd">相手のターンの終わり</option></select><span class="note" style="font-weight:400">決めると、そのときにしか発動できない</span></label>
@@ -2223,18 +2452,18 @@ nav.tabs .tab-icon,nav.tabs .tab-short{display:none}
         <div class="row" id="spOptRow" hidden style="gap:6px 16px;flex-wrap:wrap;align-items:center;font-weight:700"><label class="row" id="flashLbl" style="gap:6px;cursor:pointer"><input type="checkbox" id="mkFlash"> フラッシュバック（墓地からもう1回使える。使ったら廃棄）</label><label class="row" style="gap:6px">キッカー<input type="number" id="mkKick" min="0" max="99" step="1" value="0" style="width:64px">マナ<span class="muted" style="font-size:13px;font-weight:400">0ならなし。コストデッキで多く払うと「もし：キッカーを払った」が成立</span></label><label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" id="mkKickAuto"> エンハンス（払えるときは自動で払う）</label></div>
         </div></details>
         <div class="mk-tabs" id="mkTabs" role="tablist">
-          <button data-pane="draw" aria-pressed="true">絵</button><button data-pane="look" aria-pressed="false">見た目</button><button data-pane="fx" aria-pressed="false">効果・能力</button><button data-pane="deck" aria-pressed="false">デッキ</button>
+          <button data-pane="draw" aria-pressed="true"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 10 3 3" /> <path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z" /> <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031" /> </svg>絵</button><button data-pane="look" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg>見た目</button><button data-pane="fx" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg>効果・能力</button><button data-pane="deck" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg>デッキ</button>
         </div>
 
         <div class="mk-pane" data-pane="draw">
-          <div><h3>ペンの色</h3><div class="swatches" id="swatches"></div></div>
+          <div><div class="ink-title"><h3>ペンの色</h3><label class="custom-ink"><input type="color" value="#1e2328" id="studioInk" aria-label="ペンの色を自由に選択"><span id="studioHex">#1E2328</span></label></div><div class="swatches" id="swatches"></div></div>
           <div><h3>太さ</h3><div class="seg" id="sizes"></div></div>
-          <div class="row">
-            <button class="small" id="btnErase" aria-pressed="false">消しゴム</button>
-            <button class="small" id="btnUndo">1つ戻す</button>
+          <div class="row studio-actions">
+            <button class="small" id="btnErase" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /> </svg>消しゴム</button>
+            <button class="small" id="btnUndo"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /> </svg>1つ戻す</button>
             <button class="small danger" id="btnClear">ぜんぶ消す</button>
-            <button class="small primary" id="btnBigDraw" type="button">大きく描く</button>
-            <span class="btn filebtn small" style="box-shadow:0 2px 0 var(--ink);padding:3px 10px;font-size:13px;border-radius:9px">写真を読みこむ<input type="file" id="mkFile" accept="image/*"></span>
+            <button class="small primary" id="btnBigDraw" type="button"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 15 6 6" /> <path d="m15 9 6-6" /> <path d="M21 16v5h-5" /> <path d="M21 8V3h-5" /> <path d="M3 16v5h5" /> <path d="m3 21 6-6" /> <path d="M3 8V3h5" /> <path d="M9 9 3 3" /> </svg>大きく描く</button>
+            <label class="btn filebtn small"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </svg>画像を読み込む<input type="file" id="mkFile" accept="image/*"></label>
             <button class="small" id="phEdit" hidden>写真の位置を変える</button>
           </div>
           <div class="fxform" id="photoPanel" hidden>
@@ -2249,6 +2478,7 @@ nav.tabs .tab-icon,nav.tabs .tab-short{display:none}
         <div class="mk-pane" data-pane="look" hidden>
           <div class="row" id="skinRow" style="gap:6px;align-items:center;flex-wrap:wrap"><b style="font-size:13px">スキン</b><select id="mkSkin" aria-label="スキン"></select><input type="text" id="mkSkinName" maxlength="20" placeholder="スキンの名前" style="width:130px" hidden><button type="button" class="small ghost danger" id="mkSkinDel" hidden>このスキンを消す</button><span class="note">同じカードの別の見た目（絵・枠・キャラ・色）。デッキ編集でえらべます</span></div>
           <label class="f">カードの枠<select id="mkFrame"><option value="">ふつう</option><option value="socra">ソクラテスラ（紙っぽい・矢印の名前）</option><option value="spire">スパイア風（宝石のコスト・リボンの名前）</option><option value="mtg">MTG風（石の枠・名前とタイプの帯）</option><option value="future">近未来（白黒のメカっぽい枠）</option><option value="ygo">遊戯王風（モンスター・魔法・罠で色が変わる・コストは星）</option><option value="dm">デュエマ旧枠風（石の枠・魔法と罠はアーチの絵）</option><option value="dot">ドット風（ピクセルの枠・種類ごとに色がかわる）</option></select></label>
+          <div id="frameShelf" role="group" aria-label="枠を選ぶ"></div>
           <label class="f" id="spcRow" hidden>キャラ（枠の色）<select id="mkSpc"><option value="">アイアンクラッド（赤）</option><option value="silent">サイレント（緑）</option></select></label>
           <label class="f" id="rarityRow" hidden>レアリティ（リボンの色）<select id="mkRarity"><option value="common">コモン（鉄色）</option><option value="uncommon">アンコモン（青緑）</option><option value="rare">レア（金）</option></select></label>
           <label class="row" style="gap:6px;font-weight:700;cursor:pointer"><input type="checkbox" id="mkFrameless"> 半フレームレス（絵を下の文字の欄まで広げる）</label>
@@ -2446,7 +2676,7 @@ nav.tabs .tab-icon,nav.tabs .tab-short{display:none}
           <label class="f" style="flex-direction:row;align-items:center;gap:10px">デッキに入れられる枚数<select id="mkLimit"><option value="1">1枚まで</option><option value="2">2枚まで</option><option value="3" selected>3枚まで</option><option value="0">制限なし</option></select></label>
         </div>
 
-        <div class="row mk-save"><button class="primary" id="btnSave">カードを保存</button><button id="btnTest" title="保存しないで、対戦画面でこのカードの効果を試す">🧪 この内容でテストする</button><button id="btnShot" title="いま作っているカードを画像（PNG）で保存">📷 画像で保存</button><button class="ghost" id="btnCopy" hidden title="いまの内容のまま、新しいカードとして保存できるようにする">コピーして新しく作る</button><button class="ghost" id="btnNew" hidden>新しく描く</button></div>
+        <div class="row mk-save"><button type="button" id="studioPreview" aria-label="完成を見る" title="完成を見る"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /> </svg></button><button class="primary" id="btnSave">カードを保存</button><button id="btnTest" title="保存しないで、対戦画面でこのカードの効果を試す"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /> </svg>テスト</button><button id="btnShot" title="いま作っているカードを画像（PNG）で保存"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg>画像保存</button><button class="ghost" id="btnCopy" hidden title="いまの内容のまま、新しいカードとして保存できるようにする">コピーして新しく作る</button><button class="ghost" id="btnNew" hidden>新しく描く</button></div>
       </div>
     </div>
     <div id="galWrap" hidden>
@@ -5753,7 +5983,26 @@ $("#mkTEdge").addEventListener("change", e => setTEdge(e.target.checked));
 $("#mkFrameless").addEventListener("change", e => setFrameless(e.target.checked));
 function syncRarity(){ const sp = $("#mkFrame").value === "spire", r = $("#mkRarity").value; $("#rarityRow").hidden = !sp; $("#spcRow").hidden = !sp; $("#editCard").classList.toggle("spc-silent", sp && $("#mkSpc").value === "silent"); ["common", "uncommon", "rare"].forEach(k => $("#editCard").classList.toggle("rar-" + k, sp && r === k)); }
 $("#mkRarity").addEventListener("change", syncRarity); $("#mkSpc").addEventListener("change", syncRarity);
-function syncFrame(){ { const ec = $("#editCard"); ec.classList.remove("dmg-l", "dmg-r", "dmg-lr"); const g = $("#mkFrame").value === "dm" && typeof mkGlVal === "function" ? mkGlVal() : null; if (g) ec.classList.add(glFrameCls({ type: "monster", gl: g })); } if (typeof updateSecs === "function") setTimeout(updateSecs); setTimeout(fitCanvas); $("#editCard").classList.toggle("mtg", $("#mkFrame").value === "mtg"); $("#editCard").classList.toggle("fut", $("#mkFrame").value === "future"); $("#editCard").classList.toggle("ygo", $("#mkFrame").value === "ygo"); $("#editCard").classList.toggle("dm", $("#mkFrame").value === "dm"); $("#editCard").classList.toggle("dot", $("#mkFrame").value === "dot"); $("#editCard").classList.toggle("dfld", MK.type === "magic" && $("#mkField").checked); $("#editCard").classList.toggle("socra", $("#mkFrame").value === "socra"); $("#editCard").classList.toggle("spire", $("#mkFrame").value === "spire"); syncRarity(); $("#flAlphaRow").hidden = !MK.frameless || $("#mkFrame").value === "future"; if ($("#mkFrame").value === "spire" && MK.frameless) setFrameless(false); $("#mkFrameless").closest("label").hidden = $("#mkFrame").value === "spire"; if (typeof syncTypeNames === "function") syncTypeNames(); if (MK.deck) syncCost(); $("#capRow").hidden = MK.type !== "monster" || $("#mkFrame").value !== "socra"; }
+const frameShelf = $("#frameShelf");
+for (const option of $("#mkFrame").options){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.dataset.frame = option.value;
+  b.textContent = option.textContent.split("（")[0].replace(/風$/, "");
+  b.title = option.textContent;
+  b.setAttribute("aria-pressed", String(option.selected));
+  frameShelf.appendChild(b);
+}
+frameShelf.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  const select = $("#mkFrame");
+  if (!b || select.disabled || select.value === b.dataset.frame) return;
+  select.value = b.dataset.frame;
+  select.dispatchEvent(new Event("change", {bubbles:true}));
+});
+function syncFrame(){
+  for (const b of frameShelf.children) b.setAttribute("aria-pressed", String(b.dataset.frame === $("#mkFrame").value));
+  { const ec = $("#editCard"); ec.classList.remove("dmg-l", "dmg-r", "dmg-lr"); const g = $("#mkFrame").value === "dm" && typeof mkGlVal === "function" ? mkGlVal() : null; if (g) ec.classList.add(glFrameCls({ type: "monster", gl: g })); } if (typeof updateSecs === "function") setTimeout(updateSecs); setTimeout(fitCanvas); $("#editCard").classList.toggle("mtg", $("#mkFrame").value === "mtg"); $("#editCard").classList.toggle("fut", $("#mkFrame").value === "future"); $("#editCard").classList.toggle("ygo", $("#mkFrame").value === "ygo"); $("#editCard").classList.toggle("dm", $("#mkFrame").value === "dm"); $("#editCard").classList.toggle("dot", $("#mkFrame").value === "dot"); $("#editCard").classList.toggle("dfld", MK.type === "magic" && $("#mkField").checked); $("#editCard").classList.toggle("socra", $("#mkFrame").value === "socra"); $("#editCard").classList.toggle("spire", $("#mkFrame").value === "spire"); syncRarity(); $("#flAlphaRow").hidden = !MK.frameless || $("#mkFrame").value === "future"; if ($("#mkFrame").value === "spire" && MK.frameless) setFrameless(false); $("#mkFrameless").closest("label").hidden = $("#mkFrame").value === "spire"; if (typeof syncTypeNames === "function") syncTypeNames(); if (MK.deck) syncCost(); $("#capRow").hidden = MK.type !== "monster" || $("#mkFrame").value !== "socra"; }
 $("#mkFrame").addEventListener("change", () => { if ($("#mkFrame").value === "future" && !MK.frameless) setFrameless(true); syncFrame(); syncFont(); });
 function clearCanvas(){ ik.clearRect(0, 0, ink.width, ink.height); photo = null; setMode("draw"); composite(); }
 $("#swatches").innerHTML = COLORS.map(c => `<button class="sw" style="background:${c}" data-c="${c}" aria-label="色 ${c}" aria-pressed="${c === pen.color}"></button>`).join("");
@@ -5761,7 +6010,14 @@ $("#sizes").innerHTML = SIZES.map(([l, s]) => `<button data-s="${s}" aria-presse
 $("#swatches").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pen.color = b.dataset.c; pen.erase = false; syncTools(); });
 $("#sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pen.size = +b.dataset.s; syncTools(); });
 $("#btnErase").addEventListener("click", () => { pen.erase = !pen.erase; syncTools(); });
+$("#studioInk").addEventListener("input", e => {
+  pen.color = e.target.value;
+  pen.erase = false;
+  syncTools();
+});
 function syncTools(){
+  $("#studioInk").value = pen.color;
+  $("#studioHex").textContent = pen.color.toUpperCase();
   document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-pressed", !pen.erase && b.dataset.c === pen.color));
   document.querySelectorAll("#sizes button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === pen.size));
   $("#btnErase").setAttribute("aria-pressed", pen.erase); $("#btnErase").classList.toggle("primary", pen.erase);
@@ -5943,6 +6199,8 @@ $("#fxAskOn").addEventListener("change", () => { $("#fxAskWrap").hidden = !$("#f
 $("#fxAsk").addEventListener("input", () => syncFxForm());
 MK.deck = "normal";
 function syncCost(){
+  const mode = $("#mkMode [aria-pressed=true]");
+  $("#studioCost").textContent = (mode ? mode.textContent : "コストなし") + (MK.deck && MK.deck !== "normal" ? "  ·  " + $("#mkCost").value : "");
   const v = MK.deck === "normal" ? "" : $("#mkCost").value;
   const fu = $("#mkFrame").value === "future" && MK.kind !== "potion" && MK.kind !== "relic";
   $("#mkCostBadge").textContent = v === "" && fu ? "‐" : v; $("#mkCostBadge").hidden = v === "" && !fu;
@@ -6180,6 +6438,7 @@ function potionModeUI(){
   $("#useCondRow").hidden = pot;
   if (!pot) $("#payRow").hidden = false;
   const fr = $("#mkFrame").closest("label"); if (fr) fr.hidden = pot;
+  $("#frameShelf").hidden = pot;
   const fl = $("#mkFrameless").closest("label"); if (fl) fl.hidden = pot;
   if (pot && MK.frameless) setFrameless(false);
   if (typeof composite === "function") composite();
@@ -7169,6 +7428,20 @@ function resetMaker(){
 }
 setMkType("monster"); loadFxForm(null);
 /* ---- maker tabs + folding effect boxes (a line on each box says what's set) ---- */
+// Workspace lighting is local to this browser and never becomes part of the card.
+function setStudioLight(key){
+  const buttons = document.querySelectorAll(".studio-lights button");
+  const current = Array.from(buttons).find(b => b.dataset.light === key) || buttons[0];
+  buttons.forEach(b => b.setAttribute("aria-pressed", String(b === current)));
+  $(".mk-left").dataset.light = current.dataset.light;
+}
+setStudioLight(ls.get("cb_studioLight","mint"));
+$(".studio-lights").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setStudioLight(b.dataset.light);
+  ls.set("cb_studioLight", b.dataset.light);
+});
 function setMkPane(p){
   const tabs = document.querySelectorAll("#mkTabs button");
   selectTab(tabs, "aria-pressed", Array.from(tabs).find(b => b.dataset.pane === p));
@@ -7345,6 +7618,7 @@ function mkBuildDoc(){
 }
 // 完成を見る: 保存したときのカード（図鑑の大きさ・対戦の小さいサイズ）を、保存しないで表示する
 function closeMkPreview(){ const v = document.getElementById("mkPreview"); if (v) v.remove(); }
+$("#studioPreview").addEventListener("click", () => $("#btnPreview").click());
 $("#btnPreview").addEventListener("click", () => {
   const nm = $("#mkName"), empty = !nm.value.trim(); if (empty) nm.value = "（カード名）";
   const B = mkBuildDoc(); if (empty) nm.value = ""; if (!B) return;
