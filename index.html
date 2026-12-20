@@ -2989,8 +2989,8 @@ html.dl-lock #toast{z-index:90}
             <summary><span class="mk-st">切り札の演出（カットイン）</span><span class="mk-sum" id="sumAce"></span></summary>
             <div class="fxform">
               <label class="row" style="gap:6px;font-weight:700;flex-wrap:wrap">演出が出るとき<select id="mkAceOn" aria-label="演出が出るとき"><option value="">なし</option><option value="use">使ったとき（召喚・発動）</option><option value="draw">引いたとき</option><option value="both">使ったときと引いたとき</option></select></label>
-              <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><input type="text" id="mkAceT" maxlength="40" placeholder="セリフ（空なら「切り札、登場！」）" style="min-width:220px" aria-label="演出のセリフ"><input type="color" id="mkAceCol" value="#ffd34d" aria-label="演出の色"><button type="button" class="small" id="mkAcePrev">ためしに見る</button></div>
-              <p class="note" style="margin:0">デュエプレみたいに、このカードを使ったときや引いたときにカットインが入る。引いたときの演出は引いた人にだけ見える（相手には何を引いたかわからない）</p>
+              <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><label>演出 <select id="mkAceStyle"><option value="slash">雷光一閃</option><option value="ring">星環召喚</option></select></label><input type="text" id="mkAceT" maxlength="40" placeholder="セリフ（空なら「切り札、登場！」）" style="min-width:220px" aria-label="演出のセリフ"><input type="color" id="mkAceCol" value="#ffd34d" aria-label="演出の色"><button type="button" class="small" id="mkAcePrev">ためしに見る</button></div><div class="row" style="flex-wrap:wrap;gap:6px"><span class="note">専用演出の試し再生</span><button type="button" class="small" data-ex-preview="2">融合</button><button type="button" class="small" data-ex-preview="3">エクシーズ</button><button type="button" class="small" data-ex-preview="4">シンクロ</button></div>
+              <p class="note" style="margin:0">融合・エクシーズ・シンクロ召喚時は専用演出が自動で入ります。引いたときの演出は引いた人にだけ見える（相手には何を引いたかわからない）</p>
             </div>
           </details>
           <details class="mk-sec pro-only" id="secSs">
@@ -3865,7 +3865,7 @@ const sxK = c => sxOf(c) || (isCf(c) ? { k: "cf" } : null);
 // 重ねるだけエクシーズ: 重ねられるモンスター
 function ovText(o){ if (!o) return ""; if (o.m === "xyz") return `${o.lo === 1 && o.hi === 12 ? "" : o.lo === o.hi ? `ランク${o.lo}の` : `ランク${o.lo}〜${o.hi}の`}エクシーズモンスター`; if (o.m === "tag") return `タグ「${o.v}」のモンスター`; if (o.m === "name") return `「${o.v}」`; return "モンスター"; }
 // 切り札の演出（カットイン）: { on: "use"|"draw"|"both", t: セリフ, col: 色 }
-const aceOf = c => c && c.ace && ["use", "draw", "both"].includes(c.ace.on) ? { on: c.ace.on, t: String(c.ace.t || "").slice(0, 40), col: /^#[0-9a-f]{6}$/i.test(c.ace.col || "") ? c.ace.col : "#ffd34d" } : null;
+const aceOf = c => c && c.ace && ["use", "draw", "both"].includes(c.ace.on) ? { on: c.ace.on, style: c.ace.style === "ring" ? "ring" : "slash", t: String(c.ace.t || "").slice(0, 40), col: /^#[0-9a-f]{6}$/i.test(c.ace.col || "") ? c.ace.col : "#ffd34d" } : null;
 const aceOn = (c, w) => { const a = aceOf(c); return !!a && (a.on === "both" || a.on === w); };
 // 素材にするときのレベル（エクシーズモンスターにはレベルがない）
 const matLv = c => isXyz(c) ? 0 : lvOf(c);
@@ -7463,10 +7463,17 @@ function mkLvAttrVal(){ const lv = Math.max(0, Math.min(12, Math.round(+$("#mkLv
 $("#mkTwSide").addEventListener("click", e => { const b = e.target.closest("[data-tw]"); if (b) mkTwSide(b.dataset.tw === "sp"); });
 $("#mkType").addEventListener("click", () => { if (MK.twSide) mkTwSide(false); }, true);
 $("#mkIsLand").addEventListener("change", () => updateBkText());
-function mkAceVal(){ const on = $("#mkAceOn").value; if (!on) return null; const t = $("#mkAceT").value.trim().slice(0, 40); return { on, ...(t ? { t } : {}), col: $("#mkAceCol").value }; }
+function mkAceVal(){ const on = $("#mkAceOn").value; if (!on) return null; const t = $("#mkAceT").value.trim().slice(0, 40); return { on, style: $("#mkAceStyle").value, ...(t ? { t } : {}), col: $("#mkAceCol").value }; }
 function syncAce(){ const v = mkAceVal(), sm = $("#sumAce"); if (sm){ sm.textContent = v ? { use: "使ったとき", draw: "引いたとき", both: "使ったとき・引いたとき" }[v.on] : "なし"; sm.classList.toggle("on", !!v); } }
 ["#mkAceOn", "#mkAceT", "#mkAceCol"].forEach(q => ["input", "change"].forEach(t => $(q).addEventListener(t, syncAce)));
-$("#mkAcePrev").addEventListener("click", () => { const c = { ...mkPreviewCard(), id: "__acePrev", name: $("#mkName") ? $("#mkName").value || "（カード名）" : "（カード名）", ace: mkAceVal() || { on: "use", col: $("#mkAceCol").value, t: $("#mkAceT").value.trim() } }; const had = S.cards.get("__acePrev"); S.cards.set("__acePrev", c); const g0 = G; try{ G = null; aceFx({ type: "ace", s: "a", c: "__acePrev", draw: $("#mkAceOn").value === "draw" }); } finally { G = g0; } setTimeout(() => { if (had) S.cards.set("__acePrev", had); else S.cards.delete("__acePrev"); }, 2000); });
+function previewCut(mode){
+  const hero = { ...mkPreviewCard(), name: $("#mkName").value || "（カード名）", atk: +$("#mkAtk").value || 0,
+    ace: mkAceVal() || { on: "use", col: $("#mkAceCol").value, t: $("#mkAceT").value.trim() } };
+  showCut({draw:mode < 2 && $("#mkAceOn").value === "draw"},hero,mode,true);
+  sfx("cut"+mode);
+}
+$("#mkAcePrev").addEventListener("click",()=>previewCut($("#mkAceStyle").value === "ring" ? 1 : 0));
+document.querySelectorAll("[data-ex-preview]").forEach(b=>b.addEventListener("click",()=>previewCut(+b.dataset.exPreview)));
 $("#mkFusFree").addEventListener("change", () => updateBkText());
 // シンクロ・エクシーズ
 function mkSxVal(){ if (MK.type !== "monster" || MK.kind === "potion" || MK.kind === "relic" || !MK.sx) return null; if (MK.sx === "syn") return { k: "syn", t: { m: $("#sxTM").value, v: $("#sxTV").value.trim() }, o: { m: $("#sxOM").value, v: $("#sxOV").value.trim() } }; return { k: "xyz", n: +$("#sxXN").value || 2, m: $("#sxXM").value, v: $("#sxXV").value.trim(), ...($("#sxOvOn").checked ? { ov: { m: $("#sxOvM").value, v: $("#sxOvV").value.trim(), lo: +$("#sxOvLo").value || 1, hi: +$("#sxOvHi").value || 12 } } : {}) }; }
@@ -7483,7 +7490,7 @@ function renderSx(){
 }
 function mkSetSx(c){ const x = c ? sxOf(c) : null, y = x && x.k === "syn", z = x && x.k === "xyz"; MK.sx = x ? x.k : ""; $("#sxTM").value = y ? x.t.m : "tag"; $("#sxTV").value = y ? x.t.v : "チューナー"; $("#sxOM").value = y ? x.o.m : "nott"; $("#sxOV").value = y ? x.o.v : ""; $("#sxXM").value = z ? x.m : "any"; $("#sxXV").value = z ? x.v : ""; $("#sxXN").value = String(z ? x.n : 2); const ov = z && x.ov; $("#sxOvOn").checked = !!ov; $("#sxOvM").value = ov ? ov.m : "xyz"; $("#sxOvV").value = ov ? ov.v : ""; $("#sxOvLo").value = String(ov ? ov.lo : 1); $("#sxOvHi").value = String(ov ? ov.hi : 12);
   $("#mkFusFree").checked = !!(c && c.fusFree); $("#mkIsLand").checked = !!(c && c.mland); $("#mkCascT").value = c && (c.cascT === "monster" || c.cascT === "magic") ? c.cascT : "all";
-  { MK.twSide = false; MK._twMon = null; const tw = c ? twOf(c) : null; $("#mkTw").checked = !!tw; $("#mkTwName").value = tw ? tw.name || "" : ""; $("#mkTwCost").value = String(tw && tw.cost != null ? tw.cost : 1); $("#mkTwAccel").checked = !!(tw && tw.accel); MK.twBlocks = tw ? JSON.parse(JSON.stringify(blocksOf({ type: "magic", blocks: tw.blocks || [] }))) : []; document.querySelectorAll("#mkTwSide [data-tw]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tw === "mon"))); syncTwUI(); } const a = c ? aceOf(c) : null; $("#mkAceOn").value = a ? a.on : ""; $("#mkAceT").value = a ? a.t : ""; $("#mkAceCol").value = a ? a.col : "#ffd34d"; syncAce(); renderSx(); }
+  { MK.twSide = false; MK._twMon = null; const tw = c ? twOf(c) : null; $("#mkTw").checked = !!tw; $("#mkTwName").value = tw ? tw.name || "" : ""; $("#mkTwCost").value = String(tw && tw.cost != null ? tw.cost : 1); $("#mkTwAccel").checked = !!(tw && tw.accel); MK.twBlocks = tw ? JSON.parse(JSON.stringify(blocksOf({ type: "magic", blocks: tw.blocks || [] }))) : []; document.querySelectorAll("#mkTwSide [data-tw]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tw === "mon"))); syncTwUI(); } const a = c ? aceOf(c) : null; $("#mkAceStyle").value = a ? a.style : "slash"; $("#mkAceOn").value = a ? a.on : ""; $("#mkAceT").value = a ? a.t : ""; $("#mkAceCol").value = a ? a.col : "#ffd34d"; syncAce(); renderSx(); }
 $("#mkSx").addEventListener("click", e => { const b = e.target.closest("[data-sx]"); if (!b) return; MK.sx = b.dataset.sx; if (MK.sx) $("#mkEx").checked = true; renderSx(); renderBlocksUI(); updateBkText(); });
 ["#sxTM", "#sxTV", "#sxOM", "#sxOV", "#sxXM", "#sxXV", "#sxXN", "#sxOvOn", "#sxOvM", "#sxOvV", "#sxOvLo", "#sxOvHi"].forEach(q => ["input", "change"].forEach(t => $(q).addEventListener(t, () => { renderSx(); updateBkText(); })));
 function renderAttrPick(){
@@ -10380,7 +10387,7 @@ function sxSummon(st, s, id, picks){
   const mats = [];
   if (x.k === "xyz") L.forEach(i => { const m = p.mz[i]; leaveEquips(st, m); sealsOut(st, m); if (!m.cp) (m.owner && m.owner !== s ? P(st, m.owner).grave : mats).push(m.c); mats.push(...(m.mats || [])); p.mz[i] = null; ev(st, { type: "destroy", s, z: i }); });
   else L.forEach(i => sendToGrave(st, s, i));
-  ev(st, { type: "fusion", s, mats: matIds, c: id, lbl: how + "！" });
+  ev(st, { type: "fusion", kind: x.k, s, mats: matIds, c: id, lbl: how + "！" });
   const z = freeZone(p.mz, p), paid = `${names}を${x.k === "xyz" ? "重ねて" : "墓地へ送って"}`;
   if (sumWin(st, s, id)){
     st.chain = [{ s, c: id, summon: true, special: true, z, ctx: { zone: z }, mats }];
@@ -13721,7 +13728,10 @@ function spark(x, y){ fxEl("fxspark", "", x, y); }
 function playEvents(prevLp, nowLp){
   if (!G || !G.st) return;
   const st = G.st, seen = G.evSeen == null ? (st.evn || 0) : G.evSeen;
-  const list = (st.ev || []).filter(e => e.n > seen);
+  const pending = (st.ev || []).filter(e => e.n > seen);
+  // The EX reveal already includes the ace quote. Keep draws private.
+  const list = pending.filter((e,i) => !(e.type === "ace" && !e.draw &&
+    pending.slice(0,i).some(x => x.type === "fusion" && x.s === e.s && x.c === e.c)));
   G.evSeen = st.evn || 0;
   for (const k of ["me", "op"]){
     if (prevLp && prevLp[k] != null && nowLp[k] !== prevLp[k]){
@@ -13732,50 +13742,267 @@ function playEvents(prevLp, nowLp){
   }
   if (reduceMotion){ const s = list.map(sfxFor).find(Boolean); if (s) sfx(s); sfxEnd(); return; }
   // one after another: a spell banner gets time to show before its hits, each hit gets its own beat (ツインストライク → 2 hits)
-  const GAP = { shieldBreak: 2400, spell: 900, summon: 900, attack: 560, hit: 420, fusion: 2800, turn: 1250, gj: 1500 };
+  const GAP = { shieldBreak: 2400, spell: 900, summon: 900, attack: 560, hit: 420, fusion: 3250, turn: 1250, gj: 1500 };
   let t = 0;
-  list.forEach(e => { setTimeout(() => { try{ animateEvent(e); }catch(err){} try{ const s = sfxFor(e); if (s) sfx(s); }catch(err){} }, t); t += e.type === "ace" ? (aceShown(e) ? 1950 : 0) : GAP[e.type] || 320; });
+  list.forEach(e => { setTimeout(() => { try{ animateEvent(e); }catch(err){} try{ const s = sfxFor(e); if (s) sfx(s); }catch(err){} }, t); t += e.type === "ace" ? (aceShown(e) ? cinematicDurations[cinematicMode(e)] * 1000 + 50 : 0) : GAP[e.type] || 320; });
   setTimeout(sfxEnd, t);
 }
 // 融合召喚の演出: 素材がうずを巻いて中心に吸いこまれ、光って、融合モンスターが現れる
+function aceShown(e){ return !e.draw || (!!G && !G.spectate && e.s === G.slot); }
+// Shared timing for the workshop preview, battle animation queue and audio.
+const cinematicDurations = [2.4,3,3.2,3.2,3.2];
+function cinematicMode(e){
+  if (e.type !== "fusion") return aceOf(card(e.c))?.style === "ring" ? 1 : 0;
+  const kind = e.kind || (e.lbl ? sxOf(card(e.c))?.k : "cf");
+  return kind === "xyz" ? 3 : kind === "syn" ? 4 : 2;
+}
+const cinematicSounds = new Map();
+let activeCutSound = null;
+function cutSound(ctx, gain, mode){
+  if (!cinematicSounds.has(mode)){
+    const buffer = ctx.createBuffer(1,Math.round(24000*cinematicDurations[mode]),24000);
+    synthCut(buffer.getChannelData(0),mode);
+    cinematicSounds.set(mode,buffer);
+  }
+  if (activeCutSound) activeCutSound.stop();
+  gain.gain.value *= .72;
+  const src = ctx.createBufferSource();
+  src.buffer = cinematicSounds.get(mode); src.connect(gain); src.start();
+  activeCutSound = src;
+  src.onended = () => { if (activeCutSound === src) activeCutSound = null; };
+}
+// 24 kHz: filtered air, steel transients, low impact and short room reflections.
+function synthCut(v,m){
+ const sr=24000,hit=[.45,.84,1.28,1.28,1.28][m],pi=2*Math.PI;
+ let seed=8581+m,lo=0,mid=0,sub=0;
+ const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1};
+ for(let i=0;i<v.length;i++){
+   const t=i/sr,u=t-hit,n=noise(),rush=Math.exp(-Math.abs(u+.075)*(u<-.075?6:28));
+   lo+=.058*(n-lo);mid+=(.12+.54*rush)*(n-mid);sub+=.012*(n-sub);
+   v[i]=(1.22*lo+.33*(mid-lo)+.045*n)*rush+sub*Math.min(1,t*4)*Math.exp(-Math.abs(u)*2)*1.35;
+   if(m===2 && u<0)v[i]+=(.9*lo+.16*mid)*(.5-.5*Math.cos(14*t+9*t*t))*Math.min(t*2,1);
+   if(u>=0){
+     const phase=pi*((m===3?39:51)*u+4.7*(1-Math.exp(-32*u)));
+     v[i]+=(.62*Math.sin(phase)+.23*Math.sin(phase*2.014)+.11*Math.sin(phase*3.01))*Math.exp(-5.3*u);
+     v[i]+=2.8*lo*Math.exp(-6*u)+.72*(n-mid)*Math.exp(-90*u)+.34*mid*Math.exp(-17*u);
+   }
+ }
+ function strike(time,f,g,tail){
+   const start=Math.floor(time*sr);
+   for(let j=0;j<Math.min(v.length-start,sr*tail);j++){
+     const t=j/sr,x=t*pi*f;
+     v[start+j]+=g*(.44*noise()*Math.exp(-130*t)+(.5*Math.sin(x)+.26*Math.sin(x*1.491)+.16*Math.sin(x*2.707)+.08*Math.sin(x*4.19))*Math.exp(-6*t/tail));
+   }
+ }
+ if(m===0){strike(.115,1730,.22,.43);strike(.446,1190,.41,1.09);strike(.458,1241,.25,1.26)}
+ if(m===1){strike(.12,347,.3,1.65);strike(.68,1040,.16,1.45)}
+ if(m===2){strike(.17,235,.34,1.2);strike(.672,157,.34,1.1)}
+ if(m===3){[.29,.59,.89].forEach((t,i)=>{strike(t,184-i*24,.73,.36);strike(t+.016,1800-i*210,.26,.26)})}
+ if(m===4){[.21,.43,.65,.87].forEach((t,i)=>strike(t,[987,1318,1480,1975][i],.24,1.1))}
+ strike(hit+.014,[246,440,185,105,659][m],.39,1.72);
+ strike(hit+.021,[247,441,183,108,661][m],.26,1.92);
+ let peak=0;
+ for(let i=0;i<v.length;i++){
+   let x=v[i]+.24*(v[i-847]||0)-.19*(v[i-1401]||0)+.16*(v[i-2117]||0)+.14*(v[i-3699]||0);
+   v[i]=Math.tanh(1.38*x)*Math.min(1,(v.length-i)/3900,i/240);peak=Math.max(peak,Math.abs(v[i]));
+ }
+ for(let i=0;i<v.length;i++)v[i]*=.88/peak;
+}
+
 function fusionFx(e){
   document.querySelectorAll(".fxa.fxspell").forEach(x => x.remove());
-  const mats = (e.mats || []).slice(0, 6), small = innerWidth < 640, w = small ? 78 : 112, R = small ? 120 : 220;
-  const box = document.createElement("div"); box.className = "fxfusion"; box.setAttribute("aria-hidden", "true");
-  box.innerHTML = `<div class="ff-bg"></div><div class="ff-swirl"></div>${mats.map(id => `<div class="ff-mat">${cardHTML(card(id), "", "", mOpt(e.s))}</div>`).join("")}<div class="ff-flash"></div><div class="ff-res"><div class="ff-lbl">${esc(e.lbl || "融合召喚！")}</div>${cardHTML(card(e.c), "", "", mOpt(e.s))}</div>`;
-  document.body.appendChild(box);
-  box.querySelectorAll(".ff-mat .card").forEach(c => c.style.setProperty("--w", w + "px"));
-  const T = 2700, bg = box.querySelector(".ff-bg"), sw = box.querySelector(".ff-swirl"), fl = box.querySelector(".ff-flash"), res = box.querySelector(".ff-res");
-  bg.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { duration: T, fill: "forwards" });
-  sw.animate([{ opacity: 0, transform: "translate(-50%,-50%) rotate(0) scale(.6)" }, { opacity: .9, offset: .2 }, { opacity: .9, transform: "translate(-50%,-50%) rotate(540deg) scale(1)", offset: .42 }, { opacity: 0, transform: "translate(-50%,-50%) rotate(720deg) scale(.2)", offset: .5 }, { opacity: 0 }], { duration: T, fill: "forwards" });
-  box.querySelectorAll(".ff-mat").forEach((m, k) => {
-    const a0 = (Math.PI * 2 * k) / mats.length - Math.PI / 2, x0 = Math.cos(a0) * R, y0 = Math.sin(a0) * R * .7, a1 = a0 + Math.PI * 1.2, x1 = Math.cos(a1) * R * .45, y1 = Math.sin(a1) * R * .3;
-    m.animate([
-      { opacity: 0, transform: `translate(-50%,-50%) translate(${x0 * 1.3}px,${y0 * 1.3}px) scale(.8)` },
-      { opacity: 1, transform: `translate(-50%,-50%) translate(${x0}px,${y0}px) scale(1)`, offset: .12 },
-      { opacity: 1, transform: `translate(-50%,-50%) translate(${x0}px,${y0}px) scale(1)`, offset: .2 },
-      { opacity: 1, transform: `translate(-50%,-50%) translate(${x1}px,${y1}px) rotate(200deg) scale(.7)`, offset: .34 },
-      { opacity: 0, transform: `translate(-50%,-50%) rotate(420deg) scale(.1)`, offset: .44 },
-      { opacity: 0 }
-    ], { duration: T, easing: "ease-in", fill: "forwards" });
-  });
-  fl.animate([{ opacity: 0, transform: "translate(-50%,-50%) scale(.1)" }, { opacity: 0, offset: .4 }, { opacity: 1, transform: "translate(-50%,-50%) scale(1)", offset: .47 }, { opacity: 0, transform: "translate(-50%,-50%) scale(2.6)", offset: .62 }, { opacity: 0 }], { duration: T, fill: "forwards" });
-  res.animate([{ opacity: 0, transform: "translate(-50%,-50%) scale(.3)" }, { opacity: 0, offset: .46 }, { opacity: 1, transform: "translate(-50%,-50%) scale(1.12)", offset: .56 }, { opacity: 1, transform: "translate(-50%,-50%) scale(1)", offset: .64 }, { opacity: 1, transform: "translate(-50%,-50%) scale(1)", offset: .88 }, { opacity: 0, transform: "translate(-50%,-50%) scale(1.05)" }], { duration: T, easing: "ease-out", fill: "forwards" });
-  setTimeout(() => box.remove(), T + 80);
+  showCut(e,card(e.c),cinematicMode(e));
 }
-// ターンが変わったときのカットイン: 画面を横切る帯に「あなたのターン／相手のターン」
-// 切り札の演出: 引いたときのものは、引いた人にだけ見える
-function aceShown(e){ return !e.draw || (!!G && !G.spectate && e.s === G.slot); }
 function aceFx(e){
-  if (G && !aceShown(e)) return;
-  const c = card(e.c); if (!c) return; const a = aceOf(c) || { t: "", col: "#ffd34d" }, me = !G || !G.st || (!G.spectate && sideOf(e.s) === "me");
-  document.querySelectorAll(".fxace").forEach(x => x.remove());
-  const d = document.createElement("div"); d.className = "fxace " + (me ? "mine" : "theirs") + (e.draw ? " draw" : ""); d.setAttribute("aria-hidden", "true"); d.style.setProperty("--ac", a.col);
-  const sub = e.draw ? "DRAW" : me ? "ACE CARD" : "ENEMY ACE", line = a.t || (e.draw ? "切り札を引いた！" : "切り札、登場！");
-  d.innerHTML = `<div class="ace-bg"></div><div class="ace-burst"></div><div class="ace-band"></div><div class="ace-card">${cardHTML(c, "", "", G && G.st ? mOpt(e.s) : {})}</div><div class="ace-txt"><span class="ace-sub">${esc(sub)}</span><b class="ace-line">${esc(line)}</b><span class="ace-name">${esc(c.name)}</span></div><div class="ace-flash"></div>`;
-  document.body.appendChild(d);
-  setTimeout(() => d.remove(), 1900);
+  if (aceShown(e)) showCut(e,card(e.c),cinematicMode(e));
 }
+function showCut(e, hero, mode, preview=false){
+  const draw = !!e.draw, settings = aceOf(hero);
+  const enemy = !preview && G && (G.spectate || sideOf(e.s) !== "me");
+  const level = lvOf(hero);
+  const loadArt = x => {
+    if (!x?.img) return null;
+    const im = new Image(); im.src = artSrc(x.img); return im;
+  };
+  const art = preview ? $("#cv") : loadArt(hero);
+  const materials = preview && mode >= 2 ? [1,2,3].map(n=>({name:"素材 "+n})) : (e.mats || []).slice(0,6).map(id=>card(id));
+  const matImages = materials.map(loadArt);
+  const cv = document.createElement("canvas"), c = cv.getContext("2d");
+  if (!c) return;
+  const W=720,H=1280;
+  cv.width=W; cv.height=H;
+  cv.className="cinematic-cut";cv.setAttribute("aria-hidden","true");
+  cv.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:8600";
+  document.querySelectorAll(".cinematic-cut").forEach(el=>el.remove());
+  document.body.appendChild(cv);
+  const dur=()=>cinematicDurations[mode], cl=x=>Math.min(1,Math.max(0,x)),r=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,smooth=x=>x*x*(3-2*x),tau=Math.PI*2;
+function save(x=0,y=0,rot=0,s=1){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s)}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function stroke(d,col,w=1){c.lineWidth=w;c.strokeStyle=col;c.stroke(new Path2D(d))}
+function shape(d,col,edge,w=1){const path=new Path2D(d);c.fillStyle=col;c.fill(path);if(edge)stroke(d,edge,w)}
+function txt(s,x,y,n,col='#fff',font='Zen',max=700,align='center'){c.fillStyle=col;c.font='700 '+n+'px ' + (font==='CP'?'Chakra Petch,Oxanium,sans-serif':'Zen Kaku Gothic New,M PLUS 1,sans-serif');c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y,max)}
+function light(x,y,rad,col){let g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');rect(x-rad,y-rad,2*rad,2*rad,g)}
+function line(x,y,X,Y,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function flare(x,y,s,col){save(x,y,0,s);c.globalCompositeOperation='lighter';light(0,0,70,col);shape('M-170 0L-5 -4 0 -60 6 -4 170 0 6 4 0 60 -5 4Z','#ffffff');c.restore()}
+function random(i){let x=Math.sin(i*425.563+11)*47829.428;return x-Math.floor(x)}
+function bolt(x,y,X,Y,t,i,w){let d='M'+x+' '+y;for(let j=1;j<=14;j++){let n=(random(i*151+j+Math.floor(t*13)*37)-.5)*Math.sin(j*Math.PI/14);d+=' L'+(x+(X-x)*j/14+80*n)+' '+(y+(Y-y)*j/14+100*n)}stroke(d,accent+'4d',w*5);stroke(d,accent,w*2);stroke(d,'#ffffff',w)}
+
+const summonNames=['雷光一閃','星環召喚','融合召喚','エクシーズ召喚','シンクロ召喚'];
+const summonEN=['OVERDRIVE','SUMMON','FUSION','XYZ','SYNCHRO'];
+const palette=['#16edff','#ffbe42','#dd65ff','#598aff','#5affc7'];
+const edge=['#ff3685','#42dfff','#ff884a','#ffcb42','#85cdff'];
+  const accent=mode>=2?palette[mode]:settings?.col||palette[mode], secondary=edge[mode];
+  function picture(im,x,y,w,h){
+    if(!im || !(im.naturalWidth || im.tagName==="CANVAS")) return false;
+    const scale=Math.max(w/im.width,h/im.height);
+    save();c.beginPath();c.rect(x,y,w,h);c.clip();
+    c.drawImage(im,x+(w-im.width*scale)/2,y+(h-im.height*scale)/2,im.width*scale,im.height*scale);
+    c.restore();return true;
+  }
+  function drawArt(t){
+    if(!picture(art,0,0,720,720)){
+      save(360,360);ring(t,236,.5);flare(0,0,1.3,accent);
+      txt(Array.from(hero.name||"★")[0],0,0,180,"white");c.restore();
+    }
+  }
+  function material(j,col){
+    const mat=materials[j];
+    rect(-82,-118,164,236,"#061425");
+    stroke("M-82 -118H82V118H-82Z",col,4);
+    if(!picture(matImages[j],-77,-109,154,158)){
+      save(0,-20,0,.19);ring(.3,320,.4);c.restore();flare(0,-16,.58,col);
+    }
+    txt(mat.name||"素材",0,82,24,col,"Zen",146);
+  }
+function artBox(x,y,s,t){save(x,y,0,s/720);c.beginPath();c.rect(0,0,720,720);c.clip();drawArt(t);c.restore()}
+function drawFace(t){let a=accent;shape('M-199 -303H180L214 -269V281L193 303H-193L-214 281V-283Z','#071120',a,5);stroke('M-204 -248V-278L-192 -292H171M204 176V271L186 292H-130', '#fff',3);
+rect(-198,-217,396,396,'#091322');artBox(-198,-217,396,t);stroke('M-198 -217H198V180H-198Z',a,2);
+shape('M-192 -256L-175 -283H-142L-126 -256 -142 -229H-175Z',a);txt(level||'★',-159,-255,37,'#041324','CP');txt(hero.name||'切り札',20,-255,32,'#fff','Zen',267);
+txt(summonEN[mode],-178,209,16,a,'CP',210,'left');line(-181,232,174,232,'#507184');txt(cardType(hero)==='monster'?'ATK':'',48,262,21,'#b3cada','CP');txt(cardType(hero)==='monster'?fmtN(baseAtk(hero)):TYPE_LABEL[cardType(hero)],132,260,42,'white','CP',106);for(let j=0;j<22;j++)rect(-176+j*6,252,random(j)*4+1,20,'#a1cde0');
+}
+function ring(t,radius,dir){save(0,0,t*dir);for(let i=0;i<96;i++){c.rotate(tau/96);line(radius,0,radius-(i%8?7:25),0,accent,i%8?1:5)}for(let i=0;i<6;i++){c.rotate(tau/6);c.beginPath();c.arc(0,0,radius+6,0,.9);c.strokeStyle=accent;c.lineWidth=5;c.stroke();line(radius,0,-radius/2,radius*.866,accent+'87',2)}c.restore()}
+function caption(t,hit){
+ const v=out(r(t,hit,hit+.27)), name=hero.name||'切り札',quote=mode>=2?(aceOn(hero,'use') && settings?.t || summonNames[mode]+'！'):settings?.t||(draw?'切り札を引いた！':'切り札、登場！');
+ save(360+640*(1-v),mode?969:897,-.065);
+ shape('M-435 -64H442L389 64H-444Z','#020710f5');rect(-415,-65,830,4,accent);rect(-420,62,800,4,secondary);
+ shape('M-300 -110H-59L-90 -64H-332Z',accent);txt(mode>=2?summonEN[mode]:draw?'ACE   DRAW':enemy?'ENEMY ACE':'ACE   CARD',-199,-87,26,'#020715','CP');
+ txt(name,3,5,66,secondary,'Zen',626);txt(name,0,0,66,'white','Zen',626);
+ flare(278-510*(1-v),-64,.8,accent);
+ c.restore();
+ let h=out(r(t,hit+.12,hit+.41));
+ save(360-480*(1-h),mode?1104:1040,-.065);
+ let ls=Array.from(quote),n=Math.ceil(ls.length/14),per=Math.ceil(ls.length/n);
+ for(let i=0;i<n;i++){let l=ls.slice(i*per,i*per+per).join('');c.shadowColor='#000';c.shadowBlur=8;txt(l,0,i*44,n>1?37:48,'white','Zen',643)}
+ c.restore()
+}
+function exStage(t,end){
+ const p=r(t,0,1.28),a=accent,b=secondary,z=out(r(t,1.27,1.72)),st=1-smooth(r(t,.86,1.3));
+ save(360,531);
+ if(mode===2){
+   for(let j=0;j<2;j++){
+     const col=j?b:a;
+     save(0,0,j*Math.PI+t*2.2+5*p*p);
+     for(let k=0;k<15;k++){
+       c.rotate(.043);let R=405-14*k+40*Math.sin(4*t);
+       c.beginPath();c.arc(0,0,R*(.37+.63*st),0,2.05);
+       c.strokeStyle=col+(k%4?'55':'dd');c.lineWidth=k%4?4:10;c.stroke()
+     }
+     c.restore()
+   }
+ }else if(mode===3){
+   light(0,0,470,a+'cc');c.beginPath();c.arc(0,0,244,0,tau);c.fillStyle='#010410';c.fill();
+   for(let k=0;k<3;k++){
+     save(0,0,-.55+k*.42);c.scale(1,.36);ring(t,332+k*36,k===1?-1:1);
+     let x=Math.cos(t*5+k*2.1)*355,y=Math.sin(t*5+k*2.1)*355;
+     c.scale(1,1/.36);flare(x,y*.36,.8,b);c.restore();
+   }
+ }else{
+   const n=Math.max(2,Math.min(12,level||6));
+   for(let j=0;j<n;j++){
+     let y=(j-(n-1)/2)*580/n*st;
+     save(0,y,j*.04*st);c.scale(1,.23+.68*z);
+     const rad=228+47*Math.sin(t*6-j*.7);
+     c.beginPath();c.arc(0,0,rad,0,tau);c.lineWidth=5;c.strokeStyle=j%2?a:'#ecffff';c.stroke();c.restore();
+     flare(Math.cos(j*2.4+t*3)*195,y,.5,a)
+   }
+   rect(-6,-720,12,1500,a);rect(-2,-720,4,1500,'#fff');
+ }
+ if(t<1.3){
+   const count=materials.length;
+   for(let j=0;j<count;j++){
+     const angle=j*tau/count+Math.PI+(mode===2?5.3*p*p:0);
+     let x=214*Math.cos(angle)*st,y=190*Math.sin(angle)*st;
+     if(mode===3){const u=1-out(r(t,.03+j*.6/Math.max(1,count-1),.29+j*.6/Math.max(1,count-1)));x=(j%2?1:-1)*420*u+13*j*st;y=280*u-21*j*st}
+     if(mode===4){x*=.78;y+=Math.cos(angle)*147*st}
+     save(x,y,mode===2?2.8*p*p:mode===3?-.2+j*.1:0,(.4+.6*st)*(.97-.06*Math.max(0,count-3))*out(r(t,0,.21)));
+     material(j,j%2?b:a);c.restore()
+   }
+   light(0,0,30+305*(1-st),'#ffffff');
+ }
+ if(z>0){
+   save(0,0,0,1.3-z*.3);ring(t,333,.44);c.restore();
+   save(0,0,0,(.38+z*.61+.09*Math.sin(z*Math.PI))*(1-.3*end));drawFace(t);c.restore();
+   flare(176,-259,1.1,a)
+ }
+ c.restore();
+ if(t<1.29){
+  txt(summonNames[mode],360,979,58,'#ffffff','Zen',635);
+  txt(summonEN[mode]+'   /   '+String(materials.length).padStart(2,'0'),360,1042,26,a,'CP');
+ }
+}
+
+function frame(t){
+ const a=accent,p=secondary,D=dur(),hit=mode>=2?1.28:mode ? .84 : .45, end=r(t,D-.35,D),power=r(t,0,.17)*(1-end);
+ c.save();c.resetTransform();c.clearRect(0,0,W,H);c.globalAlpha=power;
+ if(!power){c.restore();return}
+ rect(0,0,W,H,'#020711');light(320,530,545,a+'55');
+ const pulse=Math.exp(-Math.abs(t-hit)*14),impact=t<hit?0:pulse*18;
+ c.translate(impact*Math.sin(t*114),impact*Math.cos(t*127));
+ for(let j=0;j<90;j++){
+ const angle=random(j)*tau,rad=(random(3*j)*740+Math.max(0,t-hit)*210+out(r(t,hit,hit+.5))*260)%770;
+ save(360,550,angle);line(rad,0,rad+random(j*11)*(8+110*pulse),0,(j%4?a:p)+'98',1+random(j*9)*3);c.restore()}
+ if(mode>=2)exStage(t,end);else if(!mode){
+ const k=out(r(t,.12,.54))*(1-end),s=1.44-.26*out(r(t,.34,1.9));
+ save(360,514,-.23);
+ for(let j=0;j<38;j++){let y=random(42+j)*1080-540,x=((t*1800+j*597)%1500)-950;rect(x,y,340,random(j)*5,j%2?p+'9a':a+'8a')}
+ rect(-650,-320*k,1300,640*k,'#071424');
+ c.save();c.beginPath();c.rect(-650,-320*k,1300,640*k);c.clip();
+ light(-140,0,564,a+'66');light(230,105,360,p+'77');
+ save(-72+(1-k)*730,26,.23,s);c.translate(-360,-360);drawArt(t);c.restore();
+ c.restore();
+ for(let z of [-1,1]){rect(-600,z*320*k,1200,6,a);rect(-620,z*(320*k+12),1240,2,'#fff');for(let j=0;j<14;j++)rect(-465+j*62,z*(320*k+26),34,6,j%3?p:a)}
+ flare(-630+1250*r(t,.05,.48),0,2*(1-r(t,.4,.6)),a);c.restore();
+ if(t>.4){bolt(0,765,230,605,t,1,3);bolt(587,240,725,481,t,2,2)}
+ if(t<.42){save(360,548,-.23);rect(-550,-2,1100,4,'#fff');c.restore()}
+ }else{
+ let k=out(r(t,0,.83));save(360,563,0,k||.001);ring(t,339,.45);ring(t,298,-.64);c.restore();
+ save(360,840,0,k||.001);c.scale(1,.24);light(0,0,460,a);ring(t,400,-.8);ring(t,366,.8);c.restore();
+ for(let j=0;j<22;j++){let x=random(j)*720;rect(x,880-((random(j)*620+t*500)%720),1+j%3,74,a+'73')}
+ const h=out(r(t,.23,.94));
+ save(360,835-h*298-10*Math.sin(4*t),(-.48*(1-h)+.04*Math.sin(t*3)),(.12+.89*h+.09*pulse)*(1-.8*end));
+ c.scale(.05+.95*Math.abs(Math.cos((1-h)*Math.PI*1.5)),1);drawFace(t);c.restore();
+ if(t>.67){bolt(-10,815,148,460,t,2,2);bolt(578,507,730,170,t,3,2);flare(553,257,1+.25*Math.cos(10*t),a)}
+ }
+ for(let j=0;j<50;j++){let x=random(j+5)*720,y=(1780+random(j*4)*1150-t*(64+40*random(j)))%1200;save(x,y,j+t);rect(-3,-5,3+random(j)*5,9,j%3?a:p);c.restore()}
+ if(t>=hit)caption(t,hit);
+ save(360,105);txt(mode>=2?summonEN[mode]+'    /    EX':draw?'D R A W':enemy?'ENEMY ACE':summonEN[mode],0,0,22,a,'CP');line(-320,0,-175,0,a,2);line(175,0,320,0,a,2);c.restore();
+ if(mode<2&&t<hit){txt(draw?'DRAW':mode?'SUMMON':'LOCK ON',360,550,62,'white','CP')}
+ if(pulse>.01){c.globalAlpha=power*pulse*.63;rect(0,0,W,H,'#e6ffff')}
+ c.restore()
+}
+
+  const start = performance.now(), game = G;
+  function render(now){
+    if(!cv.isConnected) return;
+    const t=Math.max(0,(now-start)/1000);
+    if(t>=dur() || (!preview && game!==G)){cv.remove();return}
+    cv.style.backgroundColor="rgba(1,5,14,"+(.92*r(t,0,.17)*(1-r(t,dur()-.35,dur())))+")";
+    frame(t);requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+  setTimeout(()=>cv.remove(),dur()*1000+160);
+}
+
 function turnCut(e){
   document.querySelectorAll(".fxcut").forEach(x => x.remove());
   const me = !G.spectate && sideOf(e.s) === "me", nm = G.st && G.st.players[e.s] ? G.st.players[e.s].name : "";
@@ -14599,6 +14826,7 @@ const SFX = {
   lose: (c, o) => { [392, 311, 262].forEach((f, i) => tone(c, o, { type: "sine", f0: f, f1: f * .97, dur: i === 2 ? .8 : .3, gain: .2, at: i * .22 })); },
   tap: (c, o) => tone(c, o, { type: "sine", f0: 900, dur: .05, gain: .06 })
 };
+cinematicDurations.forEach((_, mode) => { SFX["cut"+mode] = (ctx, gain) => cutSound(ctx,gain,mode); });
 function sfx(name){
   const c = sndCtx(), fn = SFX[name]; if (!c || !fn || document.hidden) return;
   try{ const out = c.createGain(); out.gain.value = SND.vol; out.connect(c.destination); fn(c, out); }catch(e){}
@@ -14607,8 +14835,8 @@ function sfx(name){
 function sfxFor(e){
   const t = e && e.type; if (!t) return "";
   if (t === "turn") return G && !G.spectate && e.s === G.slot ? "turnMine" : "turnTheirs";
-  if (t === "fusion" || t === "evolve") return "ace";
-  if (t === "ace") return aceShown(e) ? "ace" : "";
+  if (t === "evolve") return "ace";
+  if (t === "fusion" || t === "ace") return aceShown(e) ? "cut" + cinematicMode(e) : "";
   if (t === "gain") return "heal";
   if (t === "blast") return "destroy";
   return SFX[t] ? t : "";
