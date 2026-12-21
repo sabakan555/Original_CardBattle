@@ -2603,6 +2603,105 @@ html.dl-lock #toast{z-index:90}
   .dl-sheet.enter{animation:dl-up .22s var(--oc-ease)}
   @keyframes dl-up{from{transform:translateY(50px);opacity:.35}}
 }
+
+/* Card archive: never crop the card or cover its corners with controls. */
+#galWrap{--ga-line:#284859;--ga-well:#081725;--ga-font:"Zen Kaku Gothic New",var(--ui);font-family:var(--ga-font)}
+#galWrap .ga-head,#gallery .ga-foot,.ga-view,#galDialog header,#galDialog footer{display:flex;align-items:center;justify-content:space-between}
+#galWrap .ga-head h2{margin:0;font:700 25px/1.3 var(--ga-font)}
+#galWrap .ga-head h2::before{display:none}
+.ga-head small{color:var(--neon);letter-spacing:.18em;font:700 11px "Chakra Petch",var(--en)}
+.ga-view{border:1px solid var(--ga-line);border-radius:6px;padding:3px;background:#06101b}
+#galWrap button,#galDialog button{box-shadow:none;font-family:var(--ga-font)}
+#galWrap .ga-view button,#galWrap #galFilter button{background:none;color:#a5bbcf;border:0;border-radius:3px;min-height:38px;padding:4px 8px}
+#galWrap .ga-view button{display:grid;place-items:center;width:40px}
+#galWrap .ga-view [aria-pressed=true]{background:#093947;color:var(--neon);box-shadow:inset 0 0 0 1px #17ddea88}
+#galWrap #galFilter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:12px 0 14px;border-bottom:1px solid #284658}
+#galWrap #galFilter button{font-size:14px;padding:0;min-height:44px}
+#galFilter b{font:700 12px var(--en);margin-left:5px}
+#galWrap #galFilter [aria-pressed=true]{color:var(--neon);background:linear-gradient(transparent,#02f7ff19);box-shadow:inset 0 -2px var(--neon)}
+#sheet #galWrap #galFilters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;padding:0;border:0;background:none;box-shadow:none;margin:0 0 8px}
+#galWrap #galFilters .ga-search,#galWrap #galFilters #gaOpen{min-height:44px;color:#c7dbea;background:var(--ga-well);border:1px solid var(--ga-line);border-radius:5px;display:flex;align-items:center;min-width:0;padding:0 10px;font-size:13px}
+#galWrap #galFilters .ga-search:focus-within{border-color:var(--neon)}
+#galWrap #galFilters .ga-search #galQ{background:none;border:none;box-shadow:none;outline:none;min-width:0;width:100%;height:40px;padding:0 0 0 8px;font-size:16px;color:white}
+#galQ::placeholder{font-size:13px;color:#96b0c3}
+.ga-search svg,#gaOpen svg{flex:none}
+#gaOpen svg{margin-right:5px;color:var(--neon)}
+#galWrap #galFilters #gaOpen.active{color:var(--neon);border-color:currentColor}
+#galType{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.7fr 1fr 1fr .85fr;gap:5px}
+#galWrap #galType button{min-width:0;min-height:36px;font-size:13px;border:1px solid var(--ga-line);color:#b8cbdd;background:var(--ga-well);border-radius:5px;padding:0 1px}
+#galWrap #galType [aria-pressed=true]{background:var(--neon);color:#00171e;border-color:var(--neon)}
+#galCount{margin:0;color:#e3f5ff;font-size:14px}
+#galWrap #galFilters #galSort{grid-column:2;grid-row:3;justify-self:end;width:auto;max-width:138px;border:0;min-height:34px;background:#06111c;border-radius:4px;font-size:13px;color:#cde1ec;padding:0 3px}
+#galFilters .ga-count{display:flex;align-items:center;flex-wrap:wrap}
+#galFilters #gaClear{background:none;color:var(--neon);border:none;font-size:12px;padding:4px 7px}
+#galDialog{width:min(480px,100%);max-width:100%;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;position:fixed;top:auto;bottom:0;padding:12px 17px calc(18px + env(safe-area-inset-bottom));margin:0 auto;background:linear-gradient(135deg,#0c2232,#060f1b);border:1px solid #286377;border-radius:17px 17px 0 0;color:#fff}
+#galDialog::backdrop{background:#010612ba;backdrop-filter:blur(5px)}
+#galDialog .flt-more-in{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+#galDialog select{width:100%;min-width:0;font:500 16px var(--ga-font);padding:8px;border:1px solid #2b5567;background:#06111c;color:white;border-radius:5px;min-height:44px}
+#galDialog header{font-size:18px}
+#galDialog button{border-radius:4px;min-height:42px;font-size:14px}
+#galDialog footer{margin-top:14px;gap:10px}
+#galDialog footer button{flex:1}
+#galDialog .primary{background:var(--neon);color:#03202d}
+#gallery.archive{display:grid;grid-template-columns:repeat(var(--ga-cols,2),minmax(0,1fr));gap:14px 12px;align-items:start}
+#gallery.archive>:not(.g-item){grid-column:1/-1}
+#gallery.archive .g-item{display:grid;align-items:center;justify-items:stretch;grid-template-columns:minmax(0,1fr);gap:0;min-width:0;position:relative}
+#gallery.archive .card.sm{--w:var(--ga-width,130px);justify-self:center;align-self:start;touch-action:manipulation}
+#gallery.archive .card.sm:hover{translate:none}
+#gallery.archive .ga-foot{min-width:0;width:100%;height:42px}
+#gallery.archive .meta{margin-right:auto;max-width:none;display:flex;align-items:center;min-width:0;color:#c3d8df;font-size:13px}
+#gallery.archive .meta:before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--ga-tone);flex:none;margin:0 7px 0 3px}
+#gallery.archive .meta>*{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;max-width:100%;font-size:13px}
+#gallery .ga-fav,#cardView .ga-fav,#gallery .ga-tools{color:#a8c1d6;border:0;border-radius:4px;background:none;width:40px;height:42px;display:grid;place-items:center;flex:none;box-shadow:none;padding:0}
+#gallery .ga-fav[aria-pressed=true],#cardView .ga-fav[aria-pressed=true]{color:#ffd052}
+.ga-fav[aria-pressed=true] svg{fill:currentColor}
+#gallery .ga-tools{font:700 16px var(--en)}
+#gallery .ga-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;padding:4px}
+#gallery .ga-actions .row{flex-wrap:wrap}
+#gallery .ga-actions button{min-height:36px;padding:4px 8px;font-size:12px;white-space:normal;max-width:100%}
+#gallery .ga-info{display:none}
+#gallery.archive.list .g-item{background:linear-gradient(130deg,#0e2435,#091422);border:1px solid #2a4357;border-radius:8px;grid-template-columns:var(--ga-width) minmax(0,1fr);padding:8px;column-gap:12px}
+#gallery.archive.list .card{grid-row:1/3;align-self:center}
+#gallery.list .ga-info{display:block;cursor:pointer;align-self:end;min-width:0;overflow-wrap:anywhere}
+.ga-info strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.35}
+.ga-info div{color:var(--ga-tone);font-size:12px;margin-top:4px}
+.ga-info b{font-family:var(--en);font-size:14px;color:#fff;margin-left:8px}
+#gallery.list .ga-foot{align-self:start}
+#cardView.ga-viewer .cv-box{background:linear-gradient(135deg,#0c2232,#060f1b);border:1px solid #286377;color:white;overscroll-behavior:contain}
+#cardView.ga-viewer .cv-card{cursor:zoom-in;touch-action:pan-y pinch-zoom}
+#cardView.ga-viewer .cv-card.zoom{cursor:zoom-out}
+#cardView.ga-viewer .zoom .card{--w:min(400px,44vw)}
+#cardView.ga-viewer .ga-fav{background:#0d2133}
+#cardView.ga-viewer .cv-info{overflow-wrap:anywhere}
+#cardView.ga-viewer .cv-info h2{margin-right:0}
+html.ga-lock,html.ga-lock body{overflow:hidden}
+@media(max-width:640px){
+  #cardView.ga-viewer{align-items:end;background:#010611af}
+  #cardView.ga-viewer .cv-box{height:auto;max-height:94vh;max-height:94dvh;border-radius:18px 18px 0 0;padding:54px 14px calc(80px + env(safe-area-inset-bottom));gap:12px;grid-template-columns:minmax(0,1fr);justify-items:center}
+  #cardView.ga-viewer .cv-card .card{--w:min(68vw,32vh)}
+  #cardView.ga-viewer .cv-card.zoom .card{--w:calc(100vw - 56px)}
+  #cardView.ga-viewer .cv-nav,#cardView.ga-viewer .cv-pos,#cardView.ga-viewer .cv-x{background:#081a2b;color:var(--neon);border:1px solid #2b6272;border-radius:6px;padding:6px 12px}
+  #cardView.ga-viewer .cv-x{top:calc(6vh + 6px)}
+  #cardView.ga-viewer .cv-pos{padding:6px 10px}
+}
+@media(max-width:360px){
+  #galWrap #galFilter button,#galWrap #galType button{font-size:12px}
+  #galWrap #galFilters .ga-search,#galWrap #galFilters #gaOpen{padding:0 6px}
+  #galQ::placeholder{font-size:11px}
+  #gallery .ga-tools,#gallery .ga-fav{width:34px}
+}
+@supports not (aspect-ratio:1){
+  #gallery.archive .card.sm,#cardView.ga-viewer .card{height:calc(var(--w)*1.37)}
+  #gallery.archive .card.sm.dot,#cardView.ga-viewer .card.dot{height:calc(var(--w)*1.397)}
+  #gallery.archive .card.sm.ygo,#cardView.ga-viewer .card.ygo{height:calc(var(--w)*1.458)}
+}
+
+#cardView.ga-viewer{top:0;bottom:0;right:0;left:0}
+#galWrap .ga-view[hidden],#galType button[hidden]{display:none}
+@media(max-width:640px){
+ #cardView.ga-viewer .cv-box{height:94vh;height:94dvh;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;animation:none;padding-bottom:16px;border-bottom:calc(76px + env(safe-area-inset-bottom,0px)) solid #07111e;grid-template-rows:auto 1fr;align-content:start}
+ #cardView.ga-viewer .cv-x{top:calc(6dvh + 6px)}
+}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -3026,11 +3125,15 @@ html.dl-lock #toast{z-index:90}
       </div>
     </div>
     <div id="galWrap" hidden>
-      <div class="row" style="justify-content:space-between;margin-bottom:12px">
-        <h2 style="margin:0">カード図鑑</h2>
-        <div class="seg" id="galFilter"><button aria-pressed="true" data-f="all">みんなのカード</button><button aria-pressed="false" data-f="mine">自分のカード</button></div>
+      <div class="ga-head"><div><small>CARD ARCHIVE</small><h2>カード図鑑</h2></div>
+        <div class="ga-view"><button data-ga-view="grid" aria-label="グリッド表示"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button data-ga-view="list" aria-label="リスト表示"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg></button></div>
       </div>
+      <div id="galFilter"><button data-f="all">みんな<b></b></button><button data-f="mine">自分<b></b></button><button data-f="stars">お気に入り<b></b></button></div>
       <div class="filters" id="galFilters"></div>
+      <dialog id="galDialog" aria-label="絞り込み">
+        <header><strong>絞り込み</strong><button id="gaClose" aria-label="閉じる">×</button></header>
+        <footer><button id="gaReset">リセット</button><button id="gaDone" class="primary">表示</button></footer>
+      </dialog>
       <details class="admin-tag" id="adminTagRow" hidden><summary>管理者：表示中のカードのタグを一括で変える</summary><div class="row" style="gap:8px;margin:8px 0 4px;align-items:center;flex-wrap:wrap"><input type="text" id="bulkTag" list="tagNames" maxlength="40" placeholder="タグ" style="width:160px"><button class="small" id="btnBulkTag" type="button">つける</button><button class="small danger" id="btnBulkUntag" type="button">外す</button><span class="note" id="bulkTagMsg">いま表示しているカード（自分のカードとはじめからのカード）だけが対象。押すと枚数を出すので、もう一度押すと実行します。絞り込みで「タグ」をえらんでおくと、そのタグのカードだけにできる</span></div></details>
       <details class="admin-tag" id="adminArtRow" hidden><summary>管理者：カードの絵を軽い形に移す</summary><div class="row" style="gap:8px;margin:8px 0 4px;align-items:center;flex-wrap:wrap"><button class="small" id="btnArtMig" type="button">まとめて移す</button><span class="note" id="artMigMsg">絵を別の場所（cardArt）に分けて、一覧ではサムネを使うようにします。絵の中身は変わりません。</span></div></details>
       <div class="gallery" id="gallery"></div>
@@ -6254,7 +6357,7 @@ function syncMakeView(){ const v = S.makeView === "gal" ? "gal" : "draw", mk = d
 function setMakeView(v){ S.makeView = v === "gal" ? "gal" : "draw"; ls.set("cb_makeView", S.makeView); syncMakeView(); }
 // くわしく絞り込む: えらんでいる数を見出しに出す
 function fltMoreSync(key){ const f = S.filt[key] || {}, n = ["fx", "dm", "tag", "attr", "author", "ctr"].filter(k => f[k]).length, el = $("#" + key + "MoreOn"); if (el) el.textContent = n ? `（${n}つ指定中）` : ""; }
-function setCount(key, shown, total){ fltMoreSync(key); const el = $("#" + key + "Count"); if (el) el.textContent = shown === total ? `${total}枚` : `${shown} / ${total}枚`; }
+function setCount(key, shown, total){ if(key==="gal") $("#gaDone").textContent=shown+"件を表示"; fltMoreSync(key); const el = $("#" + key + "Count"); if (el) el.textContent = shown === total ? `${total}枚` : `${shown} / ${total}枚`; }
 
 /* ================= maker ================= */
 const cv = $("#cv"), cx = cv.getContext("2d");
@@ -8236,7 +8339,7 @@ $("#btnSave").addEventListener("click", async () => {
   catch(e){ writeErr(e); }
   finally{ $("#btnSave").disabled = false; }
 });
-$("#galFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.galF = b.dataset.f; document.querySelectorAll("#galFilter button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderGallery(); });
+$("#galFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.galF = b.dataset.f; if(S.galF==="stars" && archiveTools.includes(S.filt.gal.type)) return $("#galType button").click(); document.querySelectorAll("#galFilter button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderGallery(); });
 let delArm = null;
 // the 7 built-in ポーション, shown like home-made ones
 const POTION_COL = { fire: "#e0533a", blast: "#f29b38", block: "#3d8bd9", energy: "#f2c94c", speed: "#4caf6e", fear: "#8e5bc9", heal: "#f28fb5" };
@@ -8326,29 +8429,160 @@ async function bulkTag(add = true){
 $("#btnBulkTag").addEventListener("click", () => bulkTag(true));
 $("#btnBulkUntag").addEventListener("click", () => bulkTag(false));
 $("#bulkTag").addEventListener("input", () => { BULK_ARM = null; });
+// Card archive: keep the existing card renderer, filters and permission checks.
+const archiveKey = () => "cb_card_stars:" + (S.uid || S.name);
+function archiveStars(){
+  const ids = ls.get(archiveKey(), []);
+  return new Set(Array.isArray(ids) ? ids : []);
+}
+const archiveTools = ["counter","potion","relic"];
+const archiveSvg = path => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+function archiveStar(c,stars){
+  return `<button type="button" class="ga-fav" data-ga-star="${esc(c.id)}" aria-label="${esc(c.name)}のお気に入り" aria-pressed="${stars.has(c.id)}">${archiveSvg("M12 2L15 8.4 22 9.5 17 14.5 18.3 22 12 18.5 5.7 22 7 14.5 2 9.5 9 8.4Z")}</button>`;
+}
+function archiveSize(){
+  const g = $("#gallery"), width = g.clientWidth;
+  if (!width) return;
+  const row = g.classList.contains("list");
+  const cols = row ? (width >= 660 ? 2 : 1) : Math.max(2,Math.min(6,Math.floor((width+12)/194)));
+  g.style.setProperty("--ga-cols",cols);
+  g.style.setProperty("--ga-width",(row ? (width<340?64:78) : Math.floor((width-12*(cols-1))/cols))+"px");
+}
+function initArchive(){
+  const box = $("#galFilters"), f = S.filt.gal, g = $("#gallery"), dialog = $("#galDialog");
+  $("#galQ").placeholder = "カード名・効果・作者";
+  $("#galQ").insertAdjacentHTML("beforebegin",`<label class="ga-search">${archiveSvg("M17 10A7 7 0 1 0 3 10A7 7 0 0 0 17 10M15 15L22 22")}</label>
+    <button id="gaOpen" aria-haspopup="dialog">${archiveSvg("M2 7H6M11 7H22M2 17H13M18 17H22M11 7A2.5 2.5 0 1 0 6 7A2.5 2.5 0 1 0 11 7M18 17A2.5 2.5 0 1 0 13 17A2.5 2.5 0 1 0 18 17")}<span>絞り込み</span></button>`);
+  $(".ga-search").append($("#galQ"));
+  const more = $("#galMore .flt-more-in");
+  dialog.querySelector("header").after(more);
+  $("#galMore").remove();
+  const buttons = [...document.querySelectorAll("#galType button")];
+  more.insertAdjacentHTML("afterbegin",`<select id="gaKind" aria-label="カードの種類">${buttons.map(b=>`<option value="${b.dataset.v}">種類：${b.textContent}</option>`).join("")}</select>
+    <select id="gaCost" aria-label="コスト"><option value="">コスト：すべて</option><option value="low">コスト 0〜2</option><option value="mid">コスト 3〜4</option><option value="high">コスト 5以上</option><option value="none">コストなし</option><option value="x">コスト X</option></select>`);
+  buttons.forEach(b=>{ if (["quick",...archiveTools].includes(b.dataset.v)) b.hidden = true; });
+  $("#gaKind").onchange = e => buttons.find(b=>b.dataset.v===e.target.value).click();
+  $("#gaCost").onchange = e => { f.range=e.target.value; renderGallery(); };
+  $("#galCount").insertAdjacentHTML("beforebegin",'<div class="ga-count"><button id="gaClear" hidden>クリア</button></div>');
+  $(".ga-count").prepend($("#galCount"));
+  const clear = () => {
+    for(const key of ["q","dm","tag","author","attr","fx","ctr","range"]) f[key]="";
+    for(const el of more.querySelectorAll("select")) el.selectedIndex=0;
+    $("#galQ").value="";
+    buttons[0].click();
+  };
+  $("#gaClear").onclick = $("#gaReset").onclick = clear;
+  $("#gaOpen").onclick = () => { dialog.showModal(); document.documentElement.classList.add("ga-lock"); };
+  $("#gaDone").onclick = $("#gaClose").onclick = () => dialog.close();
+  dialog.addEventListener("close",()=>document.documentElement.classList.remove("ga-lock"));
+  dialog.onclick = e=>{ if(e.target===dialog && e.clientY<dialog.getBoundingClientRect().top) dialog.close(); };
+  const layout = list => {
+    g.classList.toggle("list",list);
+    document.querySelectorAll("[data-ga-view]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.gaView==="list")===list));
+    archiveSize();
+  };
+  $(".ga-view").onclick = e=>{
+    const b=e.target.closest("button"); if(!b)return;
+    layout(b.dataset.gaView==="list");ls.set("cb_gallery_layout",b.dataset.gaView);
+  };
+  layout(ls.get("cb_gallery_layout","grid")==="list");
+  if(typeof ResizeObserver !== "undefined") new ResizeObserver(archiveSize).observe(g);
+  else window.addEventListener("resize",archiveSize);
+  g.addEventListener("click",e=>{
+    const btn=e.target.closest(".ga-tools");
+    if(btn){
+      const menu=btn.closest(".g-item").querySelector(".ga-actions");
+      menu.hidden=!menu.hidden;btn.setAttribute("aria-expanded",!menu.hidden);
+    }
+  });
+  g.addEventListener("keydown",e=>{
+    if(e.target.matches(".g-item>.card") && ["Enter"," "].includes(e.key)){e.preventDefault();e.target.click();}
+  });
+  const star = e=>{
+    const b=e.target.closest("[data-ga-star]");if(!b)return;
+    const id=b.dataset.gaStar, stars=archiveStars();
+    if(stars.has(id))stars.delete(id);else stars.add(id);
+    ls.set(archiveKey(),[...stars]);
+    if(archiveStars().has(id)!==stars.has(id)){toast("お気に入りを保存できませんでした");return;}
+    b.setAttribute("aria-pressed",stars.has(id));
+    renderGallery();
+  };
+  g.addEventListener("click",star);
+  const v=$("#cardView");
+  v.addEventListener("click",star);
+  let start=null,swiped=0;
+  v.addEventListener("touchstart",e=>{
+    start=v.classList.contains("ga-viewer") && e.touches.length===1 && !e.target.closest("button") ? e.touches[0] : null;
+  },{passive:true});
+  v.addEventListener("touchend",e=>{
+    const a=start,b=e.changedTouches[0];start=null;
+    if(!a||!b||e.touches.length||CV.ctx!=="list")return;
+    const dx=b.clientX-a.clientX;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(b.clientY-a.clientY)*1.6){
+      swiped=Date.now();v.querySelector(dx<0?".next":".prev")?.click();
+    }
+  },{passive:true});
+  v.addEventListener("click",e=>{
+    const face=e.target.closest(".cv-card");
+    if(!v.classList.contains("ga-viewer") || !face || Date.now()-swiped<350 || e.target.closest("button,a,.tk-link"))return;
+    face.classList.toggle("zoom");
+  });
+}
+function archiveMatch(c,k){
+  if(!k)return true;
+  if(k==="none")return !hasCost(c);
+  if(k==="x")return !!c.costX;
+  if(!hasCost(c)||c.costX)return false;
+  const n=costOf(c);
+  return k==="low"?n<=2:k==="mid"?n>=3&&n<=4:n>=5;
+}
+function archiveItem(c,galOpt,stars){
+  const mine = isMine(c), t = cardType(c), by=authorOf(c);
+  const tone = {monster:"#51f5ff",magic:"#c794ff",equip:"#ffd169",trap:"#ff698d"}[t] || "#94b9d3";
+  const power = t==="monster" ? "ATK "+fmtN(baseAtk(c)) : t==="equip" && c.eqN ? "ATK "+(c.eqN>0?"+":"")+c.eqN : "";
+  const tools = c.starter ? `${isAdmin() ? `<div class="row g-btns"><button class="small" data-edit="${esc(c.id)}" title="はじめからあるカードを編集（管理者）">編集</button></div>` : ""}` : `${!mine && S.db ? tradeBtnHTML(c) : ""}${mine ? `<div class="row" style="gap:6px"><button class="small" data-edit="${esc(c.id)}">編集</button><button class="small" data-copy="${esc(c.id)}" title="このカードをもとに新しいカードを作る">コピー</button><button class="small danger" data-del="${esc(c.id)}">${delArm === c.id ? "本当に消す" : "消す"}</button></div>${isAdmin() && S.starters.some(b => b.name === c.name) ? `<button class="small g-wide" data-toBuiltin="${esc(c.id)}">${delArm === "b:" + c.id ? "本当に？（このカードは消えます）" : "はじめからあるカードと入れ替え"}</button>` : ""}` : ""}`;
+  const expanded = delArm===c.id || delArm==="b:"+c.id || delArm==="r:"+c.id;
+  return `<div class="g-item" style="--ga-tone:${tone}">
+    ${cardHTML(c,"sm",`tabindex="0" role="button" aria-label="${esc(c.name)}の詳細"`,galOpt)}
+    <div class="ga-info"><strong>${esc(c.name)}</strong><div>${esc(TYPE_LABEL[t])}<b>${esc(power)}</b></div></div>
+    <div class="ga-foot"><div class="meta">${by?`<button class="by-link" data-by="${esc(by)}" title="この人のカードだけ見る">${esc(by)}</button>`:"<span>作者不明</span>"}</div>
+    ${archiveStar(c,stars)}${tools?`<button class="ga-tools" aria-expanded="${expanded}" aria-label="${esc(c.name)}の操作">•••</button>`:""}</div>
+    ${tools?`<div class="ga-actions" ${expanded?"":"hidden"}>${tools}</div>`:""}
+  </div>`;
+}
 function renderGallery(){
   $("#adminTagRow").hidden = !isAdmin(); $("#adminArtRow").hidden = !isAdmin() || !S.db;
-  let list = [...S.userCards].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  if (S.galF === "mine") list = list.filter(c => isMine(c));
-  const items = list.map(c => {
-    return "";
+  const f=S.filt.gal, stars=archiveStars(), users=[...S.userCards].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  const all=users.concat(S.starters), groups={all,mine:users.filter(c=>isMine(c)),stars:all.filter(c=>stars.has(c.id))};
+  const special=archiveTools.includes(f.type);
+  if(special && S.galF==="stars") S.galF="all";
+  $("#gallery").classList.toggle("archive",!special);
+  $(".ga-view").hidden=special;
+  archiveSize();
+  document.querySelectorAll("#galFilter button").forEach(b=>{
+    b.querySelector("b").textContent=groups[b.dataset.f].length;
+    b.setAttribute("aria-pressed",b.dataset.f===S.galF);
   });
-  if (S.galF === "all") list = list.concat(S.starters);
-  const total = list.length;
-  list = sortCards(list.filter(c => matchCard(c, S.filt.gal)), S.filt.gal.sort);
-  S.galIds = list.map(c => c.id);
-  setCount("gal", list.length, total);
-  const galOpt = (S.filt.gal || {}).dm === "normal" ? { mana: false } : {};
-  const items2 = list.map(c => {
-    if (c.starter) return `<div class="g-item">${cardHTML(c, "sm", "", galOpt)}<div class="meta">${esc(c.author)}</div>${isAdmin() ? `<div class="row g-btns"><button class="small" data-edit="${esc(c.id)}" title="はじめからあるカードを編集（管理者）">編集</button></div>` : ""}</div>`;
-    const mine = isMine(c);
-    return `<div class="g-item">${cardHTML(c, "sm", "", galOpt)}<div class="meta">by ${authorOf(c) ? `<button type="button" class="by-link" data-by="${esc(authorOf(c))}" title="この人のカードだけ見る">${esc(authorOf(c))}</button>` : "？"}</div>${!mine && S.db ? tradeBtnHTML(c) : ""}${mine ? `<div class="row" style="gap:6px"><button class="small" data-edit="${esc(c.id)}">編集</button><button class="small" data-copy="${esc(c.id)}" title="このカードをもとに新しいカードを作る">コピー</button><button class="small danger" data-del="${esc(c.id)}">${delArm === c.id ? "本当に消す" : "消す"}</button></div>${isAdmin() && S.starters.some(b => b.name === c.name) ? `<button class="small g-wide" data-toBuiltin="${esc(c.id)}">${delArm === "b:" + c.id ? "本当に？（このカードは消えます）" : "はじめからあるカードと入れ替え"}</button>` : ""}` : ""}</div>`;
-  });
+  if($("#gaKind")){
+    $("#gaKind").value=f.type;
+    const extra=[f.range,f.author,f.attr,f.fx,f.dm,f.tag,f.ctr].filter(Boolean).length;
+    const sub=special || f.type==="quick";
+    $("#gaOpen span").textContent=(sub ? $("#gaKind").selectedOptions[0].textContent.slice(3) : "絞り込み")+(extra?" "+extra:"");
+    $("#gaOpen").classList.toggle("active",!!extra||sub);
+    $("#gaClear").hidden=!(extra||f.q||f.type!=="all");
+  }
+  let list=groups[S.galF], total=list.length;
+  list=sortCards(list.filter(c=>matchCard(c,f)&&archiveMatch(c,f.range)),f.sort);
+  S.galIds=list.map(c=>c.id);
+  setCount("gal",list.length,total);
+  const galOpt = f.dm === "normal" ? { mana: false } : {};
+  const items2=special?[]:list.map(c=>archiveItem(c,galOpt,stars));
   renderPotGallery();
+  if(S.galF==="stars" || f.range) $("#potWrap").hidden=$("#relWrap").hidden=true;
   if ((S.filt.gal || {}).type === "counter"){ const L = ctrGalList(); setCount("gal", L.length, L.length); $("#gallery").innerHTML = L.map(ctrTileHTML).join("") + `<div class="ctr-tile ctr-new"><button type="button" class="primary" data-ctrnewg>＋ 新しいカウンターを作る</button><span class="note">カード工房の「カード以外 → カウンター」で作れます</span></div>`; return; }
   if ((S.filt.gal || {}).type === "relic"){ const L = relicList(); setCount("gal", L.length, L.length); $("#gallery").innerHTML = L.map(relItemHTML).join("") || `<p class="muted">レリックがありません。</p>`; return; }
   if ((S.filt.gal || {}).type === "potion"){ const L = potionList(); setCount("gal", L.length, L.length); $("#gallery").innerHTML = L.map(potItemHTML).join("") || `<p class="muted">ポーションがありません。上の「つくるもの」で「カード以外」をえらぶと作れます。</p>`; return; }
-  fillChunked($("#gallery"), JSON.stringify([S.galF, S.filt.gal]), ctrBanner(S.filt.gal), items2, total ? `<p class="muted">条件に合うカードがありません。</p>` : `<p class="muted">まだ自分のカードはありません。上で描いてみよう！</p>`);
+  fillChunked($("#gallery"), JSON.stringify([S.galF, S.filt.gal]), ctrBanner(S.filt.gal), items2, !total && S.galF==="stars" ? `<p class="muted">カード下の☆でお気に入りに追加できます。</p>` : total ? `<p class="muted">条件に合うカードがありません。</p>` : `<p class="muted">まだ自分のカードはありません。上で描いてみよう！</p>`);
 }
 $("#gallery").addEventListener("click", e => {
   const by = e.target.closest("[data-by]"); if (!by) return;
@@ -8702,7 +8936,7 @@ $("#btnDeckDel").addEventListener("click", async () => {
 // big card + details, opened by clicking a card in the deck editor or the card list; ‹ › moves through that list
 const CV = { ctx: null, ids: [], i: 0 };
 function openCardView(ctx, ids, i){ if (!ids || !ids.length || i < 0 || i >= ids.length) return; Object.assign(CV, { ctx, ids: ids.slice(), i }); renderCardView(); }
-function closeCardView(){ const v = $("#cardView"); v.hidden = true; v.innerHTML = ""; CV.ctx = null; }
+function closeCardView(){ const v = $("#cardView"); v.classList.remove("ga-viewer");document.documentElement.classList.remove("ga-lock"); v.hidden = true; v.innerHTML = ""; CV.ctx = null; }
 // 変更履歴（カード工房で直して保存したときに残る、直す前のすがた）
 function histHTML(c){
   const H = Array.isArray(c.hist) ? c.hist.filter(h => h && h.t) : []; if (!H.length) return "";
@@ -8743,6 +8977,13 @@ function renderCardView(){
     <div class="cv-info"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><h2>${rubyHTML(c.nameRuby || c.name)}</h2><div class="row" style="gap:6px">${blocksOf(c).length ? `<button class="small" data-cv="fxcopy" title="このカードの効果ブロックをコピーして、カード工房で貼りつける">効果をコピー</button>` : ""}<button class="small" data-cv="shot" title="このカードを画像（PNG）で保存">📷 画像で保存</button></div></div><dl class="cv-dl">${lvAttrRowsIn(rows, c).map(([k, v, h]) => `<dt>${k}</dt><dd>${h || tkLink(esc(v))}</dd>`).join("")}</dl><h3>テキスト</h3><div class="cv-text">${text}</div>${histHTML(c)}${foot}</div>
     <button class="cv-nav next" data-cv="next" ${CV.i < CV.ids.length - 1 ? "" : "disabled"} aria-label="次のカード">›</button>
     <div class="cv-pos">${CV.i + 1} / ${CV.ids.length}</div></div>`;
+  const viewer=$("#cardView");
+  const galleryView=CV.ctx==="list" && S.tab==="make" && S.makeView==="gal";
+  viewer.classList.toggle("ga-viewer",galleryView);
+  if(galleryView){
+    document.documentElement.classList.add("ga-lock");
+    viewer.querySelector(".cv-info .row .row").insertAdjacentHTML("afterbegin",archiveStar(c,archiveStars()));
+  }
   $("#cardView").hidden = false;
   upgradeArt($("#cardView"));
 }
@@ -8775,7 +9016,7 @@ $("#deckPool").addEventListener("click", e => {
 });
 $("#gallery").addEventListener("click", e => {
   if (e.target.closest("button")) return;
-  const it = e.target.closest(".g-item"); if (!it || !e.target.closest(".card")) return;
+  const it = e.target.closest(".g-item"); if (!it || !e.target.closest(".card,.ga-info")) return;
   openCardView("list", S.galIds, [...$("#gallery").querySelectorAll(".g-item")].indexOf(it));
 });
 
@@ -15258,6 +15499,7 @@ const inviteURL = code => location.origin + location.pathname + "?room=" + encod
 async function boot(){
   buildStarters(); rebuildCards();
   initFilters("gal", () => renderGallery());
+  initArchive();
   initFilters("deck", () => renderDeck());
   initFilters("trade", () => renderTrade());
   S.name = ls.get("cb_name", "") || "プレイヤー";
