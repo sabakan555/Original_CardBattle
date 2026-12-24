@@ -48,6 +48,7 @@ const SFX = {
   lose: (c, o) => { [392, 311, 262].forEach((f, i) => tone(c, o, { type: "sine", f0: f, f1: f * .97, dur: i === 2 ? .8 : .3, gain: .2, at: i * .22 })); },
   tap: (c, o) => tone(c, o, { type: "sine", f0: 900, dur: .05, gain: .06 })
 };
+cinematicDurations.forEach((_, mode) => { SFX["cut"+mode] = (ctx, gain) => cutSound(ctx,gain,mode); });
 function sfx(name){
   const c = sndCtx(), fn = SFX[name]; if (!c || !fn || document.hidden) return;
   try{ const out = c.createGain(); out.gain.value = SND.vol; out.connect(c.destination); fn(c, out); }catch(e){}
@@ -56,8 +57,8 @@ function sfx(name){
 function sfxFor(e){
   const t = e && e.type; if (!t) return "";
   if (t === "turn") return G && !G.spectate && e.s === G.slot ? "turnMine" : "turnTheirs";
-  if (t === "fusion" || t === "evolve") return "ace";
-  if (t === "ace") return aceShown(e) ? "ace" : "";
+  if (t === "evolve") return "ace";
+  if (t === "fusion" || t === "ace") return aceShown(e) ? "cut" + cinematicMode(e) : "";
   if (t === "gain") return "heal";
   if (t === "blast") return "destroy";
   return SFX[t] ? t : "";

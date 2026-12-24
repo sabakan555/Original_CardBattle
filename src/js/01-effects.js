@@ -572,7 +572,7 @@ const sxK = c => sxOf(c) || (isCf(c) ? { k: "cf" } : null);
 // 重ねるだけエクシーズ: 重ねられるモンスター
 function ovText(o){ if (!o) return ""; if (o.m === "xyz") return `${o.lo === 1 && o.hi === 12 ? "" : o.lo === o.hi ? `ランク${o.lo}の` : `ランク${o.lo}〜${o.hi}の`}エクシーズモンスター`; if (o.m === "tag") return `タグ「${o.v}」のモンスター`; if (o.m === "name") return `「${o.v}」`; return "モンスター"; }
 // 切り札の演出（カットイン）: { on: "use"|"draw"|"both", t: セリフ, col: 色 }
-const aceOf = c => c && c.ace && ["use", "draw", "both"].includes(c.ace.on) ? { on: c.ace.on, t: String(c.ace.t || "").slice(0, 40), col: /^#[0-9a-f]{6}$/i.test(c.ace.col || "") ? c.ace.col : "#ffd34d" } : null;
+const aceOf = c => c && c.ace && ["use", "draw", "both"].includes(c.ace.on) ? { on: c.ace.on, style: c.ace.style === "ring" ? "ring" : "slash", t: String(c.ace.t || "").slice(0, 40), col: /^#[0-9a-f]{6}$/i.test(c.ace.col || "") ? c.ace.col : "#ffd34d" } : null;
 const aceOn = (c, w) => { const a = aceOf(c); return !!a && (a.on === "both" || a.on === w); };
 // 素材にするときのレベル（エクシーズモンスターにはレベルがない）
 const matLv = c => isXyz(c) ? 0 : lvOf(c);

@@ -26,7 +26,7 @@ function renderDeck(){
   setCount("deck", pool.length, pool0.length);
   fillChunked($("#deckPool"), JSON.stringify([S.filt.deck, deckKindNow()]), "", pool.map(c => {
     const k = famCount(c.id), lim = cardLimit(c), shown = k ? card(famPick(c.id)) : c;
-    return `<div class="pool-item${isBorrowed(c.id) ? " borrowed" : ""}">${isBorrowed(c.id) ? `<span class="borrow-tag" title="持っていないけど、このデッキでは借りて使える">借りもの</span>` : ""}${cardHTML(shown, "sm", "", { mana: $("#deckMana").checked })}<div class="cnt"><button class="small" data-dm="${esc(c.id)}" ${k ? "" : "disabled"} aria-label="へらす">−</button><b>${k}/${lim || "∞"}</b><button class="small" data-dp="${esc(c.id)}" ${lim && k >= lim ? "disabled" : ""} aria-label="ふやす">＋</button></div></div>`;
+    return `<div class="pool-item${k ? " in-deck" : ""}${isBorrowed(c.id) ? " borrowed" : ""}">${isBorrowed(c.id) ? `<span class="borrow-tag" title="持っていないけど、このデッキでは借りて使える">借りもの</span>` : ""}${cardHTML(shown, "sm", "", { mana: $("#deckMana").checked })}<div class="cnt"><button class="small" data-dm="${esc(c.id)}" ${k ? "" : "disabled"} aria-label="へらす">−</button><b>${k}/${lim || "∞"}</b><button class="small" data-dp="${esc(c.id)}" ${lim && k >= lim ? "disabled" : ""} aria-label="ふやす">＋</button></div></div>`;
   }), `<p class="muted">条件に合うカードがありません。</p>`);
 }
 $("#deckMana").addEventListener("change", renderDeck);
@@ -68,7 +68,21 @@ $("#deckPool").addEventListener("click", e => {
   const p = e.target.closest("[data-dp]"), m = e.target.closest("[data-dm]");
   if (p) famAdd(p.dataset.dp, 1);
   if (m) famAdd(m.dataset.dm, -1);
-  if (p || m) renderDeck();
+  if (!p && !m) return;
+  renderDeck();
+  const id = p ? p.dataset.dp : m.dataset.dm;
+  const plus = $("#deckPool").querySelector('[data-dp="' + CSS.escape(id) + '"]');
+  if (!plus) return;
+  const counter = plus.closest(".cnt"), minus = counter.querySelector("[data-dm]");
+  const target = p ? plus : minus;
+  if (!e.detail) (target.disabled ? (p ? minus : plus) : target).focus({preventScroll:true});
+  if (!lowMotion.matches && counter.animate){
+    counter.querySelector("b").animate([
+      { transform:"translateY(" + (p ? 6 : -6) + "px)", opacity:.4 },
+      { transform:"translateY(0) scale(1.2)", offset:.5 },
+      { transform:"scale(1)", opacity:1 }
+    ], {duration:260, easing:"ease-out"});
+  }
 });
 // 借りもの: 持っていないけど、このデッキの中でだけ使えるカード（ほかの人のデッキをコピーしたとき）
 const isBorrowed = id => !!(S.deckEdit && (S.deckEdit.borrow || []).includes(id) && !owns(id));
@@ -94,7 +108,7 @@ $("#btnDeckDel").addEventListener("click", async () => {
 // big card + details, opened by clicking a card in the deck editor or the card list; ‹ › moves through that list
 const CV = { ctx: null, ids: [], i: 0 };
 function openCardView(ctx, ids, i){ if (!ids || !ids.length || i < 0 || i >= ids.length) return; Object.assign(CV, { ctx, ids: ids.slice(), i }); renderCardView(); }
-function closeCardView(){ const v = $("#cardView"); v.hidden = true; v.innerHTML = ""; CV.ctx = null; }
+function closeCardView(){ const v = $("#cardView"); v.classList.remove("ga-viewer");document.documentElement.classList.remove("ga-lock"); v.hidden = true; v.innerHTML = ""; CV.ctx = null; }
 // 変更履歴（カード工房で直して保存したときに残る、直す前のすがた）
 function histHTML(c){
   const H = Array.isArray(c.hist) ? c.hist.filter(h => h && h.t) : []; if (!H.length) return "";
@@ -135,6 +149,13 @@ function renderCardView(){
     <div class="cv-info"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><h2>${rubyHTML(c.nameRuby || c.name)}</h2><div class="row" style="gap:6px">${blocksOf(c).length ? `<button class="small" data-cv="fxcopy" title="このカードの効果ブロックをコピーして、カード工房で貼りつける">効果をコピー</button>` : ""}<button class="small" data-cv="shot" title="このカードを画像（PNG）で保存">📷 画像で保存</button></div></div><dl class="cv-dl">${lvAttrRowsIn(rows, c).map(([k, v, h]) => `<dt>${k}</dt><dd>${h || tkLink(esc(v))}</dd>`).join("")}</dl><h3>テキスト</h3><div class="cv-text">${text}</div>${histHTML(c)}${foot}</div>
     <button class="cv-nav next" data-cv="next" ${CV.i < CV.ids.length - 1 ? "" : "disabled"} aria-label="次のカード">›</button>
     <div class="cv-pos">${CV.i + 1} / ${CV.ids.length}</div></div>`;
+  const viewer=$("#cardView");
+  const galleryView=CV.ctx==="list" && S.tab==="make" && S.makeView==="gal";
+  viewer.classList.toggle("ga-viewer",galleryView);
+  if(galleryView){
+    document.documentElement.classList.add("ga-lock");
+    viewer.querySelector(".cv-info .row .row").insertAdjacentHTML("afterbegin",archiveStar(c,archiveStars()));
+  }
   $("#cardView").hidden = false;
   upgradeArt($("#cardView"));
 }
@@ -167,7 +188,7 @@ $("#deckPool").addEventListener("click", e => {
 });
 $("#gallery").addEventListener("click", e => {
   if (e.target.closest("button")) return;
-  const it = e.target.closest(".g-item"); if (!it || !e.target.closest(".card")) return;
+  const it = e.target.closest(".g-item"); if (!it || !e.target.closest(".card,.ga-info")) return;
   openCardView("list", S.galIds, [...$("#gallery").querySelectorAll(".g-item")].indexOf(it));
 });
 
@@ -426,8 +447,111 @@ function copyDeckToEditor(d){
   $("#deckName").value = d.name.replace(/【コスト】/, "") + "のコピー"; $("#deckMana").checked = !!d.mana; $("#deckZone").checked = !!d.mz; $("#deckLand").checked = !!d.landOnly; syncDeckZone(); $("#deckSpire").checked = !!d.spire; $("#deckSpc").value = d.spc === "silent" ? "silent" : ""; $("#deckSpcRow").hidden = !d.spire; $("#deckShield").checked = !!(d.shield && !d.spire); $("#deckNolim").checked = !!d.nolim; $("#deckMull").checked = !!(d.mull && !d.spire); renderDeck();
   return miss;
 }
+// Mobile library keeps the list mounted while a deck is open.
+const dlMedia = matchMedia("(max-width:860px)");
+const dlState = { group:null, query:"", order:0, only:false, groups:[], open:false };
+const dlStarsKey = () => "cb_deck_stars:" + (S.uid || S.name);
+function dlStars(){
+  const ids = ls.get(dlStarsKey(), []);
+  return new Set(Array.isArray(ids) ? ids : []);
+}
+const dlStar = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L15 8.4 22 9.5 17 14.5 18.3 22 12 18.5 5.7 22 7 14.5 2 9.5 9 8.4Z"/></svg>';
+const dlColors = ['#23e7ff','#bf7aff','#ffcd67','#ff574c','#589bff','#53e9ae']
+const dlSymbols=['M3 1L35 19 88 2 65 24 92 21 71 38 95 39 75 54 90 90 55 67 32 98 45 64 61 49 36 53 15 69 3 46 25 26Z M21 35L41 31 28 41Z','M5 61L31 41 50 3 81 12 55 19 70 43 98 60 61 56 75 94 50 79 23 94 39 56Z M38 43L51 22 50 41Z','M46 4L56 4 56 26 86 18 75 38 58 37 58 78 50 97 42 78 42 37 25 38 14 18 46 26Z M47 34L53 34 50 60Z','M49 28L60 38 95 6 83 43 59 56 92 50 68 72 52 67 48 98 35 69 15 55 42 57 14 41 4 9 41 39 40 23 58 17Z','M50 3L85 32 74 71 50 97 25 71 15 32Z M50 13L32 38 50 84 68 38Z M7 50L17 74 35 99 8 76Z M92 50L83 74 65 99 92 76Z','M50 93Q-3 76 3 35Q26 40 32 55Q25 26 50 3Q75 26 68 55Q74 40 97 35Q103 76 50 93 M50 76L42 48 50 27 58 48Z']
+
+// An unavailable thumbnail keeps a deterministic emblem, even when offline.
+$("#deckList").addEventListener("error", e => {
+  if (e.target.matches?.(".dl-art img")) e.target.remove();
+}, true);
+function dlArt(d){
+  const k = deckKey(d);
+  const i = Array.from(String(d.id)).reduce((v,c) => (v * 31 + c.codePointAt(0)) % dlSymbols.length, 0);
+  return '<span class="dl-art" style="--tone:'+dlColors[i]+'"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-dasharray="26 4 1 3"/><path d="M0 77L70 0M0 93L93 0M27 100L100 24M60 100L100 60" stroke="white" opacity=".45"/><path d="'+dlSymbols[i]+'" fill-rule="evenodd" fill="#061325" stroke="currentColor" stroke-width="2"/><path d="'+dlSymbols[i]+'" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="17 38"/></svg>' + (k?.img ? `<img loading="lazy" src="${esc(k.img)}" alt="">` : "") + '</span>';
+}
+function dlMeta(d){
+  const mode = d.spire ? "スパイア" : d.mz ? "マナゾーン" : d.mana ? "コストあり" : "コストなし";
+  return `<span class="dl-meta"><b>${d.cards.length}</b> 枚<span class="${d.mz ? "mana" : d.mana ? "cost" : ""}">${mode}</span></span>`;
+}
+function dlRows(){
+  const stars = dlStars(), q = dlState.query.trim().toLowerCase();
+  const list = dlState.groups[dlState.group].filter(x => (!dlState.only || stars.has(x.id)) && dkQText(x).includes(q));
+  if (dlState.order === 1) list.sort((a,b) => String(a.name).localeCompare(b.name,"ja"));
+  else if (dlState.order === 2) list.sort((a,b) => b.cards.length - a.cards.length);
+  else list.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  $("#dlCount").innerHTML = `<b>${list.length}</b> デッキ`;
+  $("#dlRows").innerHTML = list.map(x => `<div class="dl-item">
+    <button class="dl-row" data-dpick="${esc(x.id)}" aria-haspopup="dialog">${dlArt(x)}
+      <span><span class="dl-title">${esc(x.name)}</span>${dlState.group === 2 ? `<span class="dl-owner">${esc(x.owner || "だれか")}</span>` : ""}${dlMeta(x)}</span>
+    </button><button class="dl-star" data-dstar="${esc(x.id)}" aria-pressed="${stars.has(x.id)}" aria-label="${esc(x.name)}のお気に入り">${dlStar}</button>
+  </div>`).join("") || (q || dlState.only ? '<p>該当するデッキはありません。</p><button data-dreset>条件をクリア</button>' : dlState.group === 0 ? '<p>まだデッキがありません。「新規作成」から作れます。</p>' : '<p>みんなのデッキはまだありません。</p>');
+}
+function dlGroup(i){
+  Object.assign(dlState,{group:i,only:false,query:""});
+}
+function dlClose(){
+  const shade = $("#dlShade");
+  dlState.open = false;
+  if (!shade) return;
+  shade.remove();
+  document.documentElement.classList.remove("dl-lock");
+  $("#dlList").removeAttribute("inert");
+  $("header.top").removeAttribute("inert");
+  S.thumbPick = false; S.dkDelArm = null;
+  const row = [...document.querySelectorAll(".dl-row")].find(b => b.dataset.dpick === S.deckPick);
+  row?.focus({preventScroll:true});
+}
+function dlRender(groups){
+  dlState.groups = groups;
+  if (dlState.group == null) dlGroup(groups[0].length ? 0 : 1);
+  const host = $("#deckList"), focused = document.activeElement.id === "dlQuery";
+  if (!$("#dlList")) host.innerHTML = '<div class="dl"><div id="dlList"></div></div>';
+  $("#dlList").innerHTML = `<div class="dl-head"><div><small>DECK LIBRARY</small><strong role="heading" aria-level="2">デッキ一覧</strong></div><button class="primary" data-dnew>＋ 新規作成</button></div>
+    <div class="dl-groups">${["自分","初期","みんな"].map((t,i)=>`<button data-dgroup="${i}" aria-pressed="${i===dlState.group}">${t}<b>${groups[i].length}</b></button>`).join("")}</div>
+    <div class="dl-search"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="dlQuery" placeholder="デッキ名・作者で検索" aria-label="デッキ名・作者で検索" value="${esc(dlState.query)}"></label>
+    <button class="dl-icon" data-dstar="" aria-label="お気に入りのみ" aria-pressed="${dlState.only}">${dlStar}</button></div>
+    <div class="dl-order"><span id="dlCount" aria-live="polite"></span><select id="dlSort" aria-label="並べ替え"><option>更新順</option><option>名前順</option><option>枚数が多い順</option></select></div><div id="dlRows"></div>`;
+  $("#dlSort").selectedIndex = dlState.order;
+  dlRows();
+  if (focused) $("#dlQuery").focus({preventScroll:true});
+}
+function dlDetail(d, key, cnt, chart, actions){
+  const colors = ["#42f8fd","#ba93ff","#ffce70","#ff629f"];
+  const parts = [cnt.monster,cnt.magic,cnt.equip,cnt.trap];
+  let panel = $("#dlPanel");
+  if (!panel){
+    $("#deckList .dl").insertAdjacentHTML("beforeend", '<div class="dl-shade" id="dlShade"><div class="dl-sheet enter" id="dlPanel" role="dialog" aria-modal="true" aria-label="デッキ詳細"><header><strong>デッキ詳細</strong><button class="dl-icon" data-dclose aria-label="閉じる">✕</button></header><div id="dlContent"></div></div></div>');
+    panel = $("#dlPanel");
+    document.documentElement.classList.add("dl-lock");
+    $("#dlList").setAttribute("inert","");
+    $("header.top").setAttribute("inert","");
+    $("[data-dclose]").focus({preventScroll:true});
+  }
+  const expanded = !!panel.querySelector("details[open]");
+  $("#dlContent").innerHTML = `<div class="dl-summary">${dlArt(d)}<div><strong>${esc(d.name)}</strong>${d.owner ? `<span class="dl-owner">${esc(d.owner)}</span>` : ""}${dlMeta(d)}</div></div>
+    ${key ? `<p class="note">キーカード　${esc(key.name)}</p>` : ""}
+    <strong>カードの内訳</strong>
+    <div class="dl-dist">${parts.map((n,i)=>`<span style="flex:${n};background:${colors[i]}"></span>`).join("")}</div>
+    <dl class="dk-types">${parts.map((n,i)=>`<dt style="--tone:${colors[i]}">${["モンスター","魔法","装備","罠"][i]}</dt><dd>${n}</dd>`).join("")}</dl>
+    ${actions}
+    <details ${expanded ? "open" : ""}><summary>分布を見る</summary>${chart}</details>
+    <h3>デッキの中身</h3>${deckViewHTML(d.cards,!!d.mana,true)}`;
+}
+dlMedia.addListener(() => {
+  dlClose();
+  if (S.tab === "deck" && S.deckView === "list") renderDeckList();
+});
+$("#deckList").addEventListener("change", e => {
+  if (e.target.id === "dlSort"){ dlState.order = e.target.selectedIndex; dlRows(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && dlState.open && $("#cardView").hidden) dlClose();
+}, true);
+
 function renderDeckList(){
+  const mobile = dlMedia.matches;
   const mine = myDecks(), built = [...builtinDecks()], others = otherDecks(), all = [...mine, ...built, ...others];
+  if (dlState.open && !all.some(d => d.id === S.deckPick)) dlClose();
+  if (mobile){ dlRender([mine,built,others]); if (!dlState.open) return; }
   if (!all.some(d => d.id === S.deckPick)) S.deckPick = (all.find(d => d.id === ls.get("cb_deck", "")) || all[0]).id;
   const d = all.find(x => x.id === S.deckPick), own = !d.builtin && isMine(d, "owner"), theirs = !d.builtin && !own;
   const miss = theirs ? d.cards.filter(id => !canUseCard(id)).length : 0;
@@ -439,6 +563,12 @@ function renderDeckList(){
   else { cap = "モンスターのATK分布"; const mons = cs.filter(c => cardType(c) === "monster"), lo = [0, 100, 200, 300, 400, 500]; buckets = lo.map((v, i) => [i === 5 ? "500〜" : `${v}〜`, mons.filter(c => { const a = baseAtk(c); return i === 5 ? a >= 500 : a >= v && a < lo[i + 1]; }).length]); }
   const mx = Math.max(1, ...buckets.map(b => b[1]));
   const picker = own && S.thumbPick ? `<div class="box" style="display:flex;flex-direction:column;gap:8px"><div class="row" style="justify-content:space-between"><b>サムネにするカードをえらんでね</b><button class="small ghost" data-dthumb>やめる</button></div><div class="dk-picker">${[...new Set(d.cards)].filter(id => S.cards.has(id)).map(id => `<div data-dkey="${esc(id)}">${cardHTML(S.cards.get(id), "", "", { mana: !!d.mana })}</div>`).join("")}</div></div>` : "";
+  const chart = `<div><div class="dk-cap">${cap}</div><div class="dk-bars">${buckets.map(([l, n]) => `<div class="dk-bar"><b>${n}</b><i style="height:${Math.round(n / mx * 82)}%"></i><span>${l}</span></div>`).join("")}</div></div>`;
+  const actions = `      ${picker}
+      ${theirs && miss ? `<p class="note dk-miss" style="margin:0">持っていないカードが ${miss} 枚あります。コピーすると「借りもの」としてそのまま使えます</p>` : ""}
+      <div class="dk-actions">${theirs ? `<button class="primary dk-play" data-dtake>コピーして自分のデッキにする</button>` : `<button class="primary dk-play" data-dplay>このデッキで対戦</button>`}</div>
+      <div class="dk-actions">${own ? `<button data-dedit>デッキ編集</button><button data-dthumb>${S.thumbPick ? "サムネ選びをやめる" : "サムネを変える"}</button><button class="danger small" data-ddel>${S.dkDelArm === d.id ? "本当に消す" : "デッキ削除"}</button>` : `<button data-dcopy>これをもとに作る</button>`}</div>`;
+  if (mobile){ dlDetail(d,key,cnt,chart,actions); return; }
   $("#deckList").innerHTML = `<div class="dk-wrap">
     <div class="box dk-left">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">デッキ一覧</h2><button class="small primary" data-dnew>＋ 新しいデッキ</button></div>
@@ -454,14 +584,11 @@ function renderDeckList(){
       <div class="box" style="display:flex;flex-direction:column;gap:12px">
         <div class="dk-title"><h2>${esc(d.name)}${d.mana ? `<span class="note">　${d.mz ? (d.landOnly ? "マナゾーンデッキ（MTG式）" : "マナゾーンデッキ（デュエマ式）") : "コストデッキ"}</span>` : ""}${theirs ? `<span class="note dk-owner">作った人：${esc(d.owner || "だれか")}</span>` : ""}</h2><span class="dk-total">${cs.length}<small> 枚</small></span></div>
         <div class="dk-stats">
-          <div><div class="dk-cap">${cap}</div><div class="dk-bars">${buckets.map(([l, n]) => `<div class="dk-bar"><b>${n}</b><i style="height:${Math.round(n / mx * 82)}%"></i><span>${l}</span></div>`).join("")}</div></div>
+          ${chart}
           <dl class="dk-types"><dt>モンスター</dt><dd>${cnt.monster}</dd><dt>魔法</dt><dd>${cnt.magic}</dd><dt>装備</dt><dd>${cnt.equip}</dd><dt>罠</dt><dd>${cnt.trap}</dd></dl>
         </div>
       </div>
-      ${picker}
-      ${theirs && miss ? `<p class="note dk-miss" style="margin:0">持っていないカードが ${miss} 枚あります。コピーすると「借りもの」としてそのまま使えます</p>` : ""}
-      <div class="dk-actions">${theirs ? `<button class="primary dk-play" data-dtake>コピーして自分のデッキにする</button>` : `<button class="primary dk-play" data-dplay>このデッキで対戦</button>`}</div>
-      <div class="dk-actions">${own ? `<button data-dedit>デッキ編集</button><button data-dthumb>${S.thumbPick ? "サムネ選びをやめる" : "サムネを変える"}</button><button class="danger small" data-ddel>${S.dkDelArm === d.id ? "本当に消す" : "デッキ削除"}</button>` : `<button data-dcopy>これをもとに作る</button>`}</div>
+      ${actions}
     </div>
   </div>`;
   $("#deckList").insertAdjacentHTML("beforeend", `<div class="box dk-strips-wrap"><h3 style="margin:0">デッキの中身 <span class="note">押すとくわしく見られる</span></h3>${deckViewHTML(d.cards, !!d.mana, true)}</div>`);
@@ -496,7 +623,30 @@ function openDeckEditor(id){
 $("#deckList").addEventListener("click", async e => {
   if (stripClick(e, "gal")) return;
   const g = s => e.target.closest(s), d = [...myDecks(), ...builtinDecks(), ...otherDecks()].find(x => x.id === S.deckPick);
-  if (g("[data-dpick]")){ S.deckPick = g("[data-dpick]").dataset.dpick; S.thumbPick = false; S.dkDelArm = null; renderDeckList(); if (matchMedia("(max-width:860px)").matches) $(".dk-right").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (g("[data-dclose]") || e.target.id === "dlShade"){ dlClose(); return; }
+  if (g("[data-dgroup]") || g("[data-dreset]")){
+    dlGroup(g("[data-dgroup]") ? +g("[data-dgroup]").dataset.dgroup : dlState.group);
+    dlRender(dlState.groups); return;
+  }
+  const star = g("[data-dstar]");
+  if (star){
+    const id = star.dataset.dstar;
+    if (id){
+      const ids = dlStars();
+      if (ids.has(id)) ids.delete(id); else ids.add(id);
+      ls.set(dlStarsKey(), [...ids]);
+      if (dlStars().has(id) !== ids.has(id)) toast("お気に入りを保存できませんでした");
+    } else {
+      dlState.only = !dlState.only;
+      star.setAttribute("aria-pressed",dlState.only);
+    }
+    dlRows(); return;
+  }
+  if (g("[data-dpick]")){
+    S.deckPick = g("[data-dpick]").dataset.dpick; S.thumbPick = false; S.dkDelArm = null;
+    dlState.open = dlMedia.matches;
+    renderDeckList(); return;
+  }
   if (g("[data-dnew]")){ openDeckEditor(""); return; }
   if (!d) return;
   if (g("[data-dplay]")){ ls.set("cb_deck", d.id); S.tab = "play"; ls.set("cb_tab", "play"); renderAll(); window.scrollTo(0, 0); toast(`「${d.name}」で対戦できます`); return; }
@@ -508,30 +658,32 @@ $("#deckList").addEventListener("click", async e => {
     const issue = (typeof deckLimitIssue === "function" ? deckLimitIssue(cards) : "") || (!d.spire && (main.length < MIN_DECK || !mons) ? `このままだと${!mons ? "モンスターが入っていない" : `${MIN_DECK}枚に足りない`}ので、編集してから保存してね` : "");
     if (!cards.length || issue){ copyDeckToEditor(d); toast(issue || "使えるカードがありませんでした"); return; }
     const id = uid("d"), name = d.name.replace(/【コスト】/, "") + "のコピー";
-    try{ await saveDeckDoc(id, { name, owner: S.name, ownerId: S.uid || null, cards, mana: !!d.mana, mz: d.mz || null, landOnly: d.landOnly || null, spire: !!d.spire, spc: d.spire && d.spc === "silent" ? "silent" : null, shield: d.shield && !d.spire ? true : null, nolim: d.nolim ? true : null, mull: d.mull && !d.spire ? true : null, key: d.key && cards.includes(d.key) ? d.key : null, borrow: bor.length ? bor : null, updatedAt: Date.now() }); S.deckPick = id; ls.set("cb_deck", id); toast(`「${name}」を自分のデッキに入れました${miss ? `（持っていないカード ${miss} 種類は借りています）` : ""}`); renderDeckList(); }
+    try{ await saveDeckDoc(id, { name, owner: S.name, ownerId: S.uid || null, cards, mana: !!d.mana, mz: d.mz || null, landOnly: d.landOnly || null, spire: !!d.spire, spc: d.spire && d.spc === "silent" ? "silent" : null, shield: d.shield && !d.spire ? true : null, nolim: d.nolim ? true : null, mull: d.mull && !d.spire ? true : null, key: d.key && cards.includes(d.key) ? d.key : null, borrow: bor.length ? bor : null, updatedAt: Date.now() }); dlClose(); dlGroup(0); S.deckPick = id; ls.set("cb_deck", id); toast(`「${name}」を自分のデッキに入れました${miss ? `（持っていないカード ${miss} 種類は借りています）` : ""}`); renderDeckList(); }
     catch(err){ writeErr(err); }
     return;
   }
   if (g("[data-dthumb]")){ S.thumbPick = !S.thumbPick; renderDeckList(); return; }
   if (g("[data-dkey]")){
     const key = g("[data-dkey]").dataset.dkey;
-    try{ await saveDeckDoc(d.id, { name: d.name, owner: d.owner || S.name, ownerId: d.ownerId || S.uid || null, cards: d.cards, mana: !!d.mana, mz: d.mz || null, landOnly: d.landOnly || null, key, updatedAt: Date.now() }); S.thumbPick = false; toast("サムネを変えました"); renderDeckList(); }
+    try{ if (S.db) await S.db.doc("decks/" + d.id).update({ key, updatedAt: Date.now() });
+      else { const {id, ...doc} = d; await saveDeckDoc(id, { ...doc, key, updatedAt: Date.now() }); } S.thumbPick = false; toast("サムネを変えました"); renderDeckList(); }
     catch(err){ writeErr(err); }
     return;
   }
   if (g("[data-ddel]")){
     if (S.dkDelArm !== d.id){ S.dkDelArm = d.id; renderDeckList(); setTimeout(() => { if (S.dkDelArm === d.id){ S.dkDelArm = null; if (S.tab === "deck" && S.deckView !== "edit") renderDeckList(); } }, 3000); return; }
     S.dkDelArm = null;
-    try{ await deleteDeckDoc(d.id); S.deckPick = null; toast("デッキを消しました"); renderDeckList(); } catch(err){ writeErr(err); }
+    try{ await deleteDeckDoc(d.id); dlClose(); S.deckPick = null; toast("デッキを消しました"); renderDeckList(); } catch(err){ writeErr(err); }
   }
 });
 $("#deckList").addEventListener("input", e => {
+  if (e.target.id === "dlQuery"){ dlState.query = e.target.value; dlRows(); return; }
   const q = e.target.closest("[data-dqin]"); if (!q) return;
   S.dkQ = q.value.trim(); const t = S.dkQ.toLowerCase(); let any = false;
   document.querySelectorAll("#deckList [data-dq]").forEach(b => { const hit = !t || b.dataset.dq.includes(t); b.hidden = !hit; any = any || hit; });
   const none = $("#deckList .dk-qnone"); if (none) none.hidden = any;
 });
-$("#btnDeckBack").addEventListener("click", () => { S.deckView = "list"; if (S.deckEdit.id) S.deckPick = S.deckEdit.id; renderAll(); window.scrollTo(0, 0); });
+$("#btnDeckBack").addEventListener("click", () => { S.deckView = "list"; if (S.deckEdit.id){ S.deckPick = S.deckEdit.id; dlGroup(0); } renderAll(); window.scrollTo(0, 0); });
 
 /* ================= account (ID + password, optional) ================= */
 // Guests play with an anonymous account in this browser. Making an ID links a password to that same
