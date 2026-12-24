@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#191c33">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Dela+Gothic+One&family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&family=Hachi+Maru+Pop&family=DotGothic16&family=Kaisei+Decol:wght@700&family=Reggae+One&family=Yomogi&family=M+PLUS+Rounded+1c:wght@800&family=WDXL+Lubrifont+JP+N&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=RocknRoll+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rampart+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Train+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stick&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Potta+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darumadrop+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;600;700&family=Rajdhani:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;600;700&family=Rajdhani:wght@700&family=Zen+Dots&family=Quantico:wght@700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" media="(max-width:860px)">
 <style>
 {{STYLE}}</style>
@@ -123,27 +123,38 @@
   <!-- PLAY -->
   <section id="tab-play">
     <div id="lobby">
-      <div class="grid2">
-        <div class="box" style="display:flex;flex-direction:column;gap:12px">
-          <h2>対戦のじゅんび</h2>
+      <div class="lobby-grid">
+        <div class="box lb-deck z-pink">
+          <h2>使うデッキ</h2>
+          <div id="deckPick" class="deck-pick" role="radiogroup" aria-label="使うデッキ"></div>
+          <select id="deckSel" hidden aria-label="使うデッキ"></select>
+          <div class="row"><button type="button" class="small" data-go="deck">デッキを作る・直す</button></div>
           <label class="f">プレイヤー名<input type="text" id="pname" maxlength="16"></label>
-          <label class="f">使うデッキ<select id="deckSel"></select></label>
-          <div class="row sealed-row"><button type="button" id="btnSealed">📦 開封バトル</button><span class="note">パックを開けて出た40枚だけでデッキを作って対戦（CPUも別のパックを開けます）</span></div>
           <label class="row" style="gap:6px;font-size:13px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="optManual" style="flex:none;margin-top:3px"> 対戦中に「手動で効果を処理」のボタンを出す（LP±・1枚引く・墓地から手札へなど。自由に書いた効果を手で処理するとき用）</label>
-          <div id="offlineNote" class="offline" hidden>サーバーにつながっていないので、オンライン対戦とカードの共有は使えません（config.js の設定を確認してね）。いまはこのブラウザだけに保存され、CPU練習ができます。</div>
         </div>
-        <div class="box" style="display:flex;flex-direction:column;gap:14px">
-          <h2>オンライン対戦</h2>
-          <div class="row"><button class="primary" id="btnCreate">部屋を作る</button><span class="note">部屋一覧に出るので、だれでも入れます</span></div>
-          <label class="row" style="gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" id="roomPrivate"> 部屋一覧に出さない（部屋コードを知ってる人だけ）</label>
-          <div class="row"><input type="text" class="code-in" id="joinCode" maxlength="4" placeholder="ABCD" autocomplete="off"><button id="btnJoin">部屋に入る</button></div>
+        <div class="box lb-online z-blue">
+          <h2>オンラインで対戦</h2>
+          <div id="offlineNote" class="offline" hidden>サーバーにつながっていないので、オンライン対戦とカードの共有は使えません（config.js の設定を確認してね）。いまはこのブラウザだけに保存され、CPU練習ができます。</div>
+          <div class="lb-two">
+            <div class="lb-way"><h3>部屋を作って待つ</h3>
+              <label class="row" style="gap:6px;font-size:13px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="roomPrivate" style="flex:none;margin-top:3px"> 部屋一覧に出さない（部屋コードを知ってる人だけ）</label>
+              <button class="primary" id="btnCreate">部屋を作る</button></div>
+            <div class="lb-way"><h3>部屋コードで入る</h3>
+              <div class="row"><input type="text" class="code-in" id="joinCode" maxlength="4" placeholder="ABCD" autocomplete="off" aria-label="部屋コード"><button id="btnJoin">部屋に入る</button></div></div>
+          </div>
           <div id="rejoin" class="row" hidden></div>
           <div id="roomList" class="roomlist"></div>
-          <hr style="border:none;border-top:2px dashed var(--line);width:100%;margin:2px 0">
-          <div class="row"><button data-tut="battle">練習バトル（チュートリアル）</button><span class="note">はじめての人はこちら。遊び方を順番に案内します</span></div>
-          <div class="row"><button data-testmode>🧪 テストモード</button><span class="note">好きなカードを手札や場に出して、効果を試せる</span></div>
-          <div class="row"><button id="btnCpu">CPUと練習する</button><span class="note">ルールやカードのお試しに</span></div>
+        </div>
+        <div class="box lb-cpu z-green">
+          <h2>CPUと対戦</h2>
           <label class="f">CPUが使うデッキ<select id="cpuDeckSel"></select></label>
+          <button class="primary" id="btnCpu">CPUと対戦する</button>
+          <div class="lb-more sealed-row"><button type="button" id="btnSealed">開封バトル</button><span class="note">パックを開けて出た40枚だけでデッキを作って対戦（CPUも別のパックを開けます）</span></div>
+        </div>
+        <div class="box lb-learn z-blue">
+          <h2>練習する</h2>
+          <div class="lb-more"><button data-tut="battle">チュートリアル</button><span class="note">はじめての人はこちら。遊び方を順番に案内します</span></div>
+          <div class="lb-more"><button data-testmode>テストモード</button><span class="note">好きなカードを手札や場に出して、効果を試せる</span></div>
         </div>
       </div>
     </div>

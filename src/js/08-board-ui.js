@@ -631,6 +631,9 @@ function renderBoard0(){
   const mdock = `<div class="mdock ${mSh ? "sheet" : ""}">${mSh ? msheet : `${fbActs || gsActs ? `<div class="mfb">${fbActs}${gsActs}</div>` : ""}${mN && myTurn && free ? `<div class="mhint">タップで選ぶ ・ 上にスワイプで使う</div>` : ""}${mhand}`}</div>`;
   const mEnd = !st.winner && !G.spectate && myTurn && free && atkFrom == null ? `<button type="button" class="mend" data-act="endTurn">ターン<br>終了</button>` : "";
 
+  const recentHTML = (st.recent || []).length ? `<div class="recent"><span class="note">最近使われたカード</span><div class="rc-list">${st.recent.slice().reverse().map(r => `<div class="rc ${r.s === me ? "mine" : "theirs"}">${cardHTML(card(r.c), "xs pick", `data-cid="${esc(r.c)}" data-where="${r.s === me ? "あなた" : esc(P(st, r.s).name)}が使った" tabindex="0" role="button"`, mOpt(r.s))}<small>${r.s === me ? "あなた" : esc(P(st, r.s).name)}</small></div>`).join("")}</div></div>` : "";
+  // 描き直しても、盤面とログの見ている位置を保つ
+  const keepTop = [".table", ".sd-a", ".sd-b"].map(q => [q, ($("#board " + q) || {}).scrollTop || 0]);
   $("#board").innerHTML = `
   <div class="board">
     <div class="table">
@@ -649,7 +652,7 @@ function renderBoard0(){
         <div class="turnline">ターン${st.turnNo}・${G.spectate ? `<span class="me">${esc(P(st, st.turn).name)} のターン</span>` : myTurn ? `<span class="me">あなたのターン</span>` : `<span class="op">${esc(po.name)} のターン</span>`}${myTurn && !pm.mana && !st.summoned ? "（召喚できる）" : ""}</div>
         ${st.chain && st.chain.length ? `<div class="chainrow onboard"><span class="note">チェーン中：</span>${st.chain.map((l, k) => `<button type="button" class="link ${l.s === me ? "mine" : ""}" data-cid="${esc(l.c)}" data-where="チェーン${k + 1}">${k + 1}. ${l.summon ? (l.special ? "特殊召喚：" : "召喚：") : ""}${esc(card(l.c).name)}<small>${l.s === me ? "あなた" : esc(P(st, l.s).name)}</small></button>`).join('<span class="arr">→</span>')}</div>` : ""}
         <div class="lastlog">${st.log.filter(l => !/^ターン\d+：/.test(l.m || "")).slice(-3).reverse().map((l, k) => `<div class="${k ? "older" : ""}">${logLinks(esc((l.s ? nm(st, l.s) + "：" : "") + l.m))}</div>`).join("")}</div>
-        ${(st.recent || []).length ? `<div class="recent"><span class="note">最近使われたカード</span><div class="rc-list">${st.recent.slice().reverse().map(r => `<div class="rc ${r.s === me ? "mine" : "theirs"}">${cardHTML(card(r.c), "xs pick", `data-cid="${esc(r.c)}" data-where="${r.s === me ? "あなた" : esc(P(st, r.s).name)}が使った" tabindex="0" role="button"`, mOpt(r.s))}<small>${r.s === me ? "あなた" : esc(P(st, r.s).name)}</small></div>`).join("")}</div></div>` : ""}
+        ${recentHTML}
         <div id="turnTimer" class="turn-timer">${timerHTML()}</div>
         <div class="msg">${hint}</div>
         <div class="mainbar">${mb}</div>
@@ -663,15 +666,16 @@ function renderBoard0(){
       ${standingEqHTML(st, me, true)}
       <div class="mstat"><span class="who">${esc(pm.name)}${G.spectate ? "" : "（あなた）"}</span><button class="chip" data-grave="me:deck">山札 ${pm.deck.length}</button>${(pm.ex || []).length ? `<button class="chip exchip" data-exopen>EX ${pm.ex.length}</button>` : ""}<button class="chip" data-grave="me:grave">墓地 ${pm.grave.length}</button>${(pm.exile || []).length ? `<button class="chip" data-grave="me:exile">廃棄 ${pm.exile.length}</button>` : ""}${lpv(pm, "me")}${noLoseBy(st, me) ? `<span class="nolose" title="「${esc(noLoseBy(st, me))}」の効果で負けない">負けない</span>` : ""}</div>
       <span class="zlabel">手札</span>
-      <div class="hand">${handHTML}</div>
+      <div class="hand" style="--n:${pm.hand.length}">${handHTML}</div>
       ${handActs ? `<div class="actions hand-acts">${handActs}</div>` : ""}
       ${fbActs || gsActs ? `<div class="actions hand-acts fb-acts">${fbActs}${gsActs}</div>` : ""}
       ${shieldBox(pm, "me")}${manaBox(pm, "あなた")}${blockBox(pm, "あなた")}
       ${mdock}
     </div>
     <aside class="side">
+      <div class="sd-a">
       <div class="box" style="display:flex;flex-direction:column;gap:12px">
-        <div class="pl"><div><div class="nm">${esc(po.name)}</div><div class="pile">山札 ${po.deck.length}${(po.ex || []).length ? ` EX ${po.ex.length}` : ""}<button class="chip" data-grave="op:grave">墓地 ${po.grave.length}</button>${(po.exile || []).length ? `<button class="chip" data-grave="op:exile">廃棄 ${po.exile.length}</button>` : ""}</div></div>${lpBox(po, "op")}</div>${potRow(po, false)}
+        <div class="pl"><div><div class="nm">${esc(po.name)}</div><div class="pile">手札 ${po.hand.length - (exTempOk(po) ? 1 : 0)}・山札 ${po.deck.length}${(po.ex || []).length ? ` EX ${po.ex.length}` : ""}<button class="chip" data-grave="op:grave">墓地 ${po.grave.length}</button>${(po.exile || []).length ? `<button class="chip" data-grave="op:exile">廃棄 ${po.exile.length}</button>` : ""}</div></div>${lpBox(po, "op")}</div>${potRow(po, false)}
         <div class="pl"><div><div class="nm">${esc(pm.name)}${G.spectate ? "" : "（あなた）"}</div><div class="pile"><button class="chip" data-grave="me:deck">山札 ${pm.deck.length}</button>${(pm.ex || []).length ? `<button class="chip exchip" data-exopen>EX ${pm.ex.length}</button>` : ""}<button class="chip" data-grave="me:grave">墓地 ${pm.grave.length}</button>${(pm.exile || []).length ? `<button class="chip" data-grave="me:exile">廃棄 ${pm.exile.length}</button>` : ""}</div></div>${lpBox(pm, "me")}</div>${potRow(pm, !G.spectate, !G.spectate)}
         ${G.mode === "online" ? `<div class="note">部屋 ${esc(G.code)}</div>` : ""}
         ${boptOpenHTML()}${G.mode === "cpu" ? `<label class="row cpuspd" style="gap:8px">CPUの速さ<select data-cpuspd aria-label="CPUの速さ">${Object.entries(CPU_SPD).map(([k, v]) => `<option value="${k}"${cpuSpd() === k ? " selected" : ""}>${v[1]}</option>`).join("")}</select></label><label class="row cpuspd" style="gap:8px">CPUのつよさ<select data-cpulv aria-label="CPUのつよさ">${Object.entries(CPU_LV).map(([k, v]) => `<option value="${k}"${cpuLv() === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : ""}${boptCloseHTML()}
@@ -687,10 +691,12 @@ function renderBoard0(){
         <label class="row" style="gap:6px;margin-top:8px;cursor:pointer;flex-wrap:nowrap;align-items:center"><input type="checkbox" style="flex:none;width:auto" data-manualtog ${manualOn() ? "checked" : ""}> 場のカードに手動ボタン（ATK±・墓地へ送る）を出す</label>
         <div class="row" style="margin-top:8px"><button class="small danger" data-act="surrender" ${st.winner ? "disabled" : ""}>${G.surArm ? "本当に投了" : "投了"}</button><button class="small ghost" data-act="leave">ぬける</button>${soundBtnHTML()}</div>
       </div>` : `<div class="box"><div class="row"><button class="small danger" data-act="surrender" ${st.winner ? "disabled" : ""}>${G.surArm ? "本当に投了" : "投了"}</button><button class="small ghost" data-act="leave">ぬける</button>${soundBtnHTML()}<button class="small ghost" data-act="manualOn" title="LP±・1枚引く・墓地から手札へ・場のカードの手動ボタン">手動ボタンを出す</button></div></div>`}
-      <div class="box"><h3>ログ</h3><ul class="log">${logHTML}</ul></div>
+      </div>
+      <div class="sd-b">${recentHTML}<div class="box"><h3>ログ</h3><ul class="log">${logHTML}</ul></div></div>
       ${mb ? `<div class="mainbar pc">${mb}</div>` : ""}
     </aside>
   </div>`;
+  keepTop.forEach(([q, y]) => { const e = y && $("#board " + q); if (e) e.scrollTop = y; });
   renderDetail(currentDetail());
   playEvents(prev, { me: pm.lp, op: po.lp });
 }
