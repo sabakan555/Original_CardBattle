@@ -588,6 +588,8 @@ function renderBoard0(){
   const shieldBox = (p, key) => p.shieldOn ? `<div class="shieldz" data-shd="${key}" title="シールド（ブレイクされると手札へ。0枚のときに直接攻撃を受けると負け）"><span class="lbl">シールド</span><span class="shs">${(p.shields || []).map(() => `<i></i>`).join("") || `<span class="note">なし</span>`}</span><b>${(p.shields || []).length}</b></div>` : "";
   const lpv = (p, key) => p.shieldOn ? `<span class="lpv shd ${(p.shields || []).length ? "" : "low"}" title="シールドの枚数"><small>シールド</small>${(p.shields || []).length}</span>` : `<span class="lpv ${p.lp <= 300 ? "low" : ""}" data-lp="${key}"><small>LP</small>${p.lp}</span>`;
   const lpBox = (p, key) => p.shieldOn ? `<div id="lp-${key}" class="lp shd ${(p.shields || []).length ? "" : "low"}"><small>シールド</small><b>${(p.shields || []).length}</b></div>` : `<div id="lp-${key}" data-lp="${key}" class="lp ${p.lp <= 300 ? "low" : ""} ${prev[key] != null && p.lp < prev[key] ? "hurt" : ""}"><small>LP</small><b>${p.lp}</b></div>`;
+  // LPの目もり: 1つ100。10こを超えたぶんは数字だけで見せる
+  const lpPips = p => p.shieldOn ? "" : `<span class="lp-pips ${p.lp <= 300 ? "low" : ""}" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => `<i class="${p.lp > k * 100 ? "on" : ""}"></i>`).join("")}</span>`;
   // ---- メインボタン（アリーナ風）: 状況でラベルが変わる。PCは右下、スマホはバトルゾーンの右 ----
   const atkL = atkReady(st, me);
   if (G.atkMode && (!atkL.length || atkFrom != null)) G.atkMode = false;
@@ -674,9 +676,10 @@ function renderBoard0(){
     </div>
     <aside class="side">
       <div class="sd-a">
+      <div class="wh in"><span class="wh-en" aria-hidden="true">STATUS</span><b class="wh-jp">プレイヤー</b></div>
       <div class="box" style="display:flex;flex-direction:column;gap:12px">
-        <div class="pl"><div><div class="nm">${esc(po.name)}</div><div class="pile">手札 ${po.hand.length - (exTempOk(po) ? 1 : 0)}・山札 ${po.deck.length}${(po.ex || []).length ? ` EX ${po.ex.length}` : ""}<button class="chip" data-grave="op:grave">墓地 ${po.grave.length}</button>${(po.exile || []).length ? `<button class="chip" data-grave="op:exile">廃棄 ${po.exile.length}</button>` : ""}</div></div>${lpBox(po, "op")}</div>${potRow(po, false)}
-        <div class="pl"><div><div class="nm">${esc(pm.name)}${G.spectate ? "" : "（あなた）"}</div><div class="pile"><button class="chip" data-grave="me:deck">山札 ${pm.deck.length}</button>${(pm.ex || []).length ? `<button class="chip exchip" data-exopen>EX ${pm.ex.length}</button>` : ""}<button class="chip" data-grave="me:grave">墓地 ${pm.grave.length}</button>${(pm.exile || []).length ? `<button class="chip" data-grave="me:exile">廃棄 ${pm.exile.length}</button>` : ""}</div></div>${lpBox(pm, "me")}</div>${potRow(pm, !G.spectate, !G.spectate)}
+        <div class="pl"><div><div class="nm">${esc(po.name)}</div><div class="pile">手札 ${po.hand.length - (exTempOk(po) ? 1 : 0)}・山札 ${po.deck.length}${(po.ex || []).length ? ` EX ${po.ex.length}` : ""}<button class="chip" data-grave="op:grave">墓地 ${po.grave.length}</button>${(po.exile || []).length ? `<button class="chip" data-grave="op:exile">廃棄 ${po.exile.length}</button>` : ""}</div></div>${lpBox(po, "op")}${lpPips(po)}</div>${potRow(po, false)}
+        <div class="pl"><div><div class="nm">${esc(pm.name)}${G.spectate ? "" : "（あなた）"}</div><div class="pile"><button class="chip" data-grave="me:deck">山札 ${pm.deck.length}</button>${(pm.ex || []).length ? `<button class="chip exchip" data-exopen>EX ${pm.ex.length}</button>` : ""}<button class="chip" data-grave="me:grave">墓地 ${pm.grave.length}</button>${(pm.exile || []).length ? `<button class="chip" data-grave="me:exile">廃棄 ${pm.exile.length}</button>` : ""}</div></div>${lpBox(pm, "me")}${lpPips(pm)}</div>${potRow(pm, !G.spectate, !G.spectate)}
         ${G.mode === "online" ? `<div class="note">部屋 ${esc(G.code)}</div>` : ""}
         ${boptOpenHTML()}${G.mode === "cpu" ? `<label class="row cpuspd" style="gap:8px">CPUの速さ<select data-cpuspd aria-label="CPUの速さ">${Object.entries(CPU_SPD).map(([k, v]) => `<option value="${k}"${cpuSpd() === k ? " selected" : ""}>${v[1]}</option>`).join("")}</select></label><label class="row cpuspd" style="gap:8px">CPUのつよさ<select data-cpulv aria-label="CPUのつよさ">${Object.entries(CPU_LV).map(([k, v]) => `<option value="${k}"${cpuLv() === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : ""}${boptCloseHTML()}
       </div>
@@ -692,7 +695,7 @@ function renderBoard0(){
         <div class="row" style="margin-top:8px"><button class="small danger" data-act="surrender" ${st.winner ? "disabled" : ""}>${G.surArm ? "本当に投了" : "投了"}</button><button class="small ghost" data-act="leave">ぬける</button>${soundBtnHTML()}</div>
       </div>` : `<div class="box"><div class="row"><button class="small danger" data-act="surrender" ${st.winner ? "disabled" : ""}>${G.surArm ? "本当に投了" : "投了"}</button><button class="small ghost" data-act="leave">ぬける</button>${soundBtnHTML()}<button class="small ghost" data-act="manualOn" title="LP±・1枚引く・墓地から手札へ・場のカードの手動ボタン">手動ボタンを出す</button></div></div>`}
       </div>
-      <div class="sd-b">${recentHTML}<div class="box"><h3>ログ</h3><ul class="log">${logHTML}</ul></div></div>
+      <div class="sd-b"><div class="wh in"><span class="wh-en" aria-hidden="true">LOG</span><b class="wh-jp">対戦の記録</b></div>${recentHTML}<div class="box"><h3>ログ</h3><ul class="log">${logHTML}</ul></div></div>
       ${mb ? `<div class="mainbar pc">${mb}</div>` : ""}
     </aside>
   </div>`;
