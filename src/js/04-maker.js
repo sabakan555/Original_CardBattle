@@ -72,7 +72,26 @@ $("#mkTEdge").addEventListener("change", e => setTEdge(e.target.checked));
 $("#mkFrameless").addEventListener("change", e => setFrameless(e.target.checked));
 function syncRarity(){ const sp = $("#mkFrame").value === "spire", r = $("#mkRarity").value; $("#rarityRow").hidden = !sp; $("#spcRow").hidden = !sp; $("#editCard").classList.toggle("spc-silent", sp && $("#mkSpc").value === "silent"); ["common", "uncommon", "rare"].forEach(k => $("#editCard").classList.toggle("rar-" + k, sp && r === k)); }
 $("#mkRarity").addEventListener("change", syncRarity); $("#mkSpc").addEventListener("change", syncRarity);
-function syncFrame(){ { const ec = $("#editCard"); ec.classList.remove("dmg-l", "dmg-r", "dmg-lr"); const g = $("#mkFrame").value === "dm" && typeof mkGlVal === "function" ? mkGlVal() : null; if (g) ec.classList.add(glFrameCls({ type: "monster", gl: g })); } if (typeof updateSecs === "function") setTimeout(updateSecs); setTimeout(fitCanvas); $("#editCard").classList.toggle("mtg", $("#mkFrame").value === "mtg"); $("#editCard").classList.toggle("fut", $("#mkFrame").value === "future"); $("#editCard").classList.toggle("ygo", $("#mkFrame").value === "ygo"); $("#editCard").classList.toggle("dm", $("#mkFrame").value === "dm"); $("#editCard").classList.toggle("dot", $("#mkFrame").value === "dot"); $("#editCard").classList.toggle("dfld", MK.type === "magic" && $("#mkField").checked); $("#editCard").classList.toggle("socra", $("#mkFrame").value === "socra"); $("#editCard").classList.toggle("spire", $("#mkFrame").value === "spire"); syncRarity(); $("#flAlphaRow").hidden = !MK.frameless || $("#mkFrame").value === "future"; if ($("#mkFrame").value === "spire" && MK.frameless) setFrameless(false); $("#mkFrameless").closest("label").hidden = $("#mkFrame").value === "spire"; if (typeof syncTypeNames === "function") syncTypeNames(); if (MK.deck) syncCost(); $("#capRow").hidden = MK.type !== "monster" || $("#mkFrame").value !== "socra"; }
+const frameShelf = $("#frameShelf");
+for (const option of $("#mkFrame").options){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.dataset.frame = option.value;
+  b.textContent = option.textContent.split("（")[0].replace(/風$/, "");
+  b.title = option.textContent;
+  b.setAttribute("aria-pressed", String(option.selected));
+  frameShelf.appendChild(b);
+}
+frameShelf.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  const select = $("#mkFrame");
+  if (!b || select.disabled || select.value === b.dataset.frame) return;
+  select.value = b.dataset.frame;
+  select.dispatchEvent(new Event("change", {bubbles:true}));
+});
+function syncFrame(){
+  for (const b of frameShelf.children) b.setAttribute("aria-pressed", String(b.dataset.frame === $("#mkFrame").value));
+  { const ec = $("#editCard"); ec.classList.remove("dmg-l", "dmg-r", "dmg-lr"); const g = $("#mkFrame").value === "dm" && typeof mkGlVal === "function" ? mkGlVal() : null; if (g) ec.classList.add(glFrameCls({ type: "monster", gl: g })); } if (typeof updateSecs === "function") setTimeout(updateSecs); setTimeout(fitCanvas); $("#editCard").classList.toggle("mtg", $("#mkFrame").value === "mtg"); $("#editCard").classList.toggle("fut", $("#mkFrame").value === "future"); $("#editCard").classList.toggle("ygo", $("#mkFrame").value === "ygo"); $("#editCard").classList.toggle("dm", $("#mkFrame").value === "dm"); $("#editCard").classList.toggle("dot", $("#mkFrame").value === "dot"); $("#editCard").classList.toggle("dfld", MK.type === "magic" && $("#mkField").checked); $("#editCard").classList.toggle("socra", $("#mkFrame").value === "socra"); $("#editCard").classList.toggle("spire", $("#mkFrame").value === "spire"); syncRarity(); $("#flAlphaRow").hidden = !MK.frameless || $("#mkFrame").value === "future"; if ($("#mkFrame").value === "spire" && MK.frameless) setFrameless(false); $("#mkFrameless").closest("label").hidden = $("#mkFrame").value === "spire"; if (typeof syncTypeNames === "function") syncTypeNames(); if (MK.deck) syncCost(); $("#capRow").hidden = MK.type !== "monster" || $("#mkFrame").value !== "socra"; }
 $("#mkFrame").addEventListener("change", () => { if ($("#mkFrame").value === "future" && !MK.frameless) setFrameless(true); syncFrame(); syncFont(); });
 function clearCanvas(){ ik.clearRect(0, 0, ink.width, ink.height); photo = null; setMode("draw"); composite(); }
 $("#swatches").innerHTML = COLORS.map(c => `<button class="sw" style="background:${c}" data-c="${c}" aria-label="色 ${c}" aria-pressed="${c === pen.color}"></button>`).join("");
@@ -80,7 +99,14 @@ $("#sizes").innerHTML = SIZES.map(([l, s]) => `<button data-s="${s}" aria-presse
 $("#swatches").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pen.color = b.dataset.c; pen.erase = false; syncTools(); });
 $("#sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pen.size = +b.dataset.s; syncTools(); });
 $("#btnErase").addEventListener("click", () => { pen.erase = !pen.erase; syncTools(); });
+$("#studioInk").addEventListener("input", e => {
+  pen.color = e.target.value;
+  pen.erase = false;
+  syncTools();
+});
 function syncTools(){
+  $("#studioInk").value = pen.color;
+  $("#studioHex").textContent = pen.color.toUpperCase();
   document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-pressed", !pen.erase && b.dataset.c === pen.color));
   document.querySelectorAll("#sizes button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === pen.size));
   $("#btnErase").setAttribute("aria-pressed", pen.erase); $("#btnErase").classList.toggle("primary", pen.erase);
@@ -198,10 +224,10 @@ function syncEqLine(){
   $("#mkFxLine").innerHTML = kwLink(esc([MK.type === "equip" ? eqText(c) : monAbsText(c), fxText(c)].filter(Boolean).join("。")));
 }
 // 能力のなかま分け（しぼりこみ用）
-const ABS_CAT = { breaker: "atk", twice: "atk", haste: "atk", direct: "atk", noAttack: "atk", topOnly: "atk", pierce: "atk", lifelink: "atk", flying: "atk", reach: "atk", bane: "atk",
+const ABS_CAT = { rush:"atk", first:"atk", atkAttr:"atk", burnBrk:"atk", noBreak:"atk", vigil:"atk", unblock:"atk", exLife:"def", saver:"def", noNegSummon:"def", breaker: "atk", twice: "atk", haste: "atk", direct: "atk", noAttack: "atk", topOnly: "atk", pierce: "atk", lifelink: "atk", flying: "atk", reach: "atk", bane: "atk",
   guard: "def", noEffect: "def", taunt: "def", dmgCut: "def", reflect: "def", shield: "def", stealth: "def", reborn: "def", blocker: "def", justDiver: "def", ward: "def", unaffected: "def", leaveMorph: "def",
   evoAtk: "grow", evoTurn: "grow", evolve: "grow", sbAtk: "grow", sympathy: "cost", substitute: "eq", negateOnce: "eq", double: "eq", eqBonus: "eq" };
-const ABS_CATS = [["all", "すべて"], ["card", "カード（天賦など）"], ["def", "守り・耐性"], ["grow", "成長・進化"], ["cost", "コスト"], ["eq", "装備"], ["other", "その他"]];
+const ABS_CATS = [["all", "すべて"], ["card", "共通"], ["atk", "攻撃"], ["def", "守り・耐性"], ["grow", "成長・進化"], ["cost", "コスト"], ["eq", "装備"], ["other", "その他"]];
 const absCatOf = k => ABS_CAT[k] || "other";
 // このカードでは使えない「カード」の能力
 function absNA(l){
@@ -211,19 +237,122 @@ function absNA(l){
   if (id === "mkInnate" || id === "mkRetain" || id === "mkEthereal") return !mkSpireOn();
   return false;
 }
-function absFilter(){
-  const box = $("#absBox"); if (!box) return;
-  const q = normQ($("#absQ").value || "").trim(), cat = MK.absCat || "all";
-  const labs = [...box.querySelectorAll(".abs-list label[data-cat]")].filter(l => !l.closest("[hidden]") || l.parentElement.id !== "mkAbs" || !$("#mkAbs").hidden);
-  const have = new Set(labs.filter(l => !l.parentElement.hidden && !absNA(l)).map(l => l.dataset.cat));
-  if (cat !== "all" && !have.has(cat)){ MK.absCat = "all"; return absFilter(); }
-  $("#absCats").innerHTML = ABS_CATS.filter(([k]) => k === "all" || have.has(k)).map(([k, l]) => `<button type="button" class="small ghost${k === cat ? " on" : ""}" data-abscat="${k}">${l}</button>`).join("");
-  let shown = 0;
-  labs.forEach(l => { const on = l.querySelector("input[type=checkbox]") && l.querySelector("input[type=checkbox]").checked; const ok = on || (!absNA(l) && (cat === "all" || l.dataset.cat === cat) && (!q || normQ(l.textContent + " " + (l.dataset.q || "")).includes(q))); l.hidden = !ok; if (ok && !l.parentElement.hidden) shown++; });
-  $("#absNone").hidden = shown > 0;
+// Keep the original editor inputs as the single source of truth, including
+// per-ability settings and the existing input/change listeners.
+const abilityDialog = $("#abilityLibrary");
+const abilityTitles = {
+  evoAtk:"成長・攻撃", evoTurn:"成長・ターン", atkAttr:"攻撃対象の属性",
+  substitute:"装備の身代わり", negateOnce:"打ち消し", double:"装備効果を倍に", eqBonus:"装備ボーナス"
+};
+function prepareAbilityRows(){
+  for (const label of document.querySelectorAll("#absBox label[data-cat]")){
+    const check = label.querySelector("input[type=checkbox]"), key = check.dataset.ab;
+    const def = ABS[key], raw = def ? def.label : check.nextSibling.textContent.trim();
+    const title = abilityTitles[key] || def?.kw || raw.split("（")[0];
+    const desc = raw.startsWith(title + "（") && raw.endsWith("）") ? raw.slice(title.length + 1,-1) : raw;
+    const row = document.createElement("div");
+    row.className = "al-row";
+    Object.assign(row.dataset, label.dataset, {title,desc, key:key || check.id});
+    row.innerHTML = `<b>${esc(title)}</b><button type="button" class="al-remove" aria-label="${esc(title)}を外す">×</button>`;
+    check.hidden = true;
+    row.appendChild(check);
+    const settings = document.createElement("div");
+    settings.className = "al-settings";
+    for (const field of label.querySelectorAll("select,input")){
+      const name = field.getAttribute("aria-label") || (field.type === "number" ?
+        ({dmgCut:"軽減量",breaker:"枚数",evoAtk:"攻撃回数",evoTurn:"ターン数",ward:"必要LP",sympathy:"軽減量"}[key] || "数値") :
+        field.placeholder || "名前");
+      field.setAttribute("aria-label", title + " " + name);
+      if (field.type === "number"){
+        const unit = document.createElement("span");
+        unit.textContent = name;
+        settings.appendChild(unit);
+      }
+      settings.appendChild(field);
+    }
+    if (settings.childElementCount) row.appendChild(settings);
+    label.replaceWith(row);
+  }
 }
-$("#absQ").addEventListener("input", absFilter);
-$("#absCats").addEventListener("click", e => { const b = e.target.closest("[data-abscat]"); if (!b) return; MK.absCat = b.dataset.abscat; absFilter(); });
+function abilityRows(){
+  return Array.from(document.querySelectorAll("#absBox .al-row")).filter(r => !r.parentElement.hidden);
+}
+function absFilter(){
+  prepareAbilityRows();
+  const rows = abilityRows();
+  let total = 0;
+  for (const row of rows){
+    row.hidden = !row.querySelector("input[type=checkbox]").checked;
+    if (!row.hidden) total++;
+  }
+  $("#absHead").hidden = MK.type !== "equip" || $("#mkAbs").hidden || !$("#mkAbs .al-row:not([hidden])");
+  $("#alCount").textContent = "付与中 " + total + "件";
+  if (!abilityDialog.open) return;
+  const q = normQ($("#absQ").value).trim();
+  const available = rows.filter(r => !absNA(r) || !r.hidden);
+  const cats = ABS_CATS.filter(([k]) => k === "all" || available.some(r => r.dataset.cat === k));
+  if (!cats.some(([k]) => k === MK.absCat)) MK.absCat = "all";
+  const focus = document.activeElement;
+  const activeKey = focus?.dataset.alKey, activeCat = focus?.dataset.abscat;
+  $("#absCats").innerHTML = cats.map(([k,l]) => `<button type="button" data-abscat="${k}" aria-pressed="${k === MK.absCat}">${esc(l)}</button>`).join("");
+  const visible = available.filter(r => (MK.absCat === "all" || MK.absCat === r.dataset.cat) &&
+    (!q || normQ([r.dataset.title,r.dataset.desc,r.dataset.q || "",r.textContent].join(" ")).includes(q)));
+  $("#alHits").textContent = visible.length + "件" + (MK.type === "equip" ? " ・ 装備カード" : "");
+  $("#alResults").innerHTML = visible.map(r => {
+    const {title,desc,key,cat} = r.dataset;
+    const category = cats.find(([k]) => k === cat)[1];
+    return `<button type="button" class="al-choice" data-al-key="${esc(key)}" data-cat="${cat}" aria-pressed="${!r.hidden}">
+      <span class="al-label">${esc(category)}</span><b>${esc(title)}</b>
+      <span class="al-desc">${esc(desc)}</span>
+      <span class="al-mark" aria-hidden="true">${r.hidden ? "＋" : "✓"}</span></button>`;
+  }).join("") || '<p class="al-empty">該当する能力がありません。<br>検索語やカテゴリを変えてみてください。</p>';
+  const next = activeKey ? $("#alResults [data-al-key='" + activeKey + "']") : activeCat ? $("#absCats [data-abscat='" + activeCat + "']") : null;
+  if (next) next.focus({preventScroll:true});
+}
+function toggleAbility(row){
+  if (!row) return;
+  row.querySelector("input[type=checkbox]").click();
+  absFilter();
+  updateSecs();
+}
+$("#openAbilities").addEventListener("click", () => {
+  MK.absCat = "all";
+  $("#absQ").value = "";
+  abilityDialog.showModal();
+  document.body.classList.add("al-lock");
+  absFilter();
+  $("#alResults").scrollTop = 0;
+  if (matchMedia("(pointer:fine)").matches) $("#absQ").focus();
+});
+abilityDialog.addEventListener("close", () => {
+  if (abilityDialog.open) return;
+  document.body.classList.remove("al-lock");
+  $("#openAbilities").focus({preventScroll:true});
+});
+abilityDialog.addEventListener("click", e => {
+  if (e.target.closest("[data-al-close]")) return abilityDialog.close();
+  if (e.target === abilityDialog){
+    const r = abilityDialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) abilityDialog.close();
+    return;
+  }
+  const b = e.target.closest("[data-al-key]");
+  if (b) toggleAbility(abilityRows().find(r => r.dataset.key === b.dataset.alKey));
+});
+$("#absBox").addEventListener("click", e => {
+  const b = e.target.closest(".al-remove");
+  if (!b) return;
+  toggleAbility(b.closest(".al-row"));
+  $("#openAbilities").focus({preventScroll:true});
+});
+$("#absQ").addEventListener("input", () => { absFilter(); $("#alResults").scrollTop = 0; });
+$("#absCats").addEventListener("click", e => {
+  const b = e.target.closest("[data-abscat]");
+  if (!b) return;
+  MK.absCat = b.dataset.abscat;
+  absFilter();
+  $("#alResults").scrollTop = 0;
+});
 ["#mkStartOnField", "#mkCannotLeave", "#mkNoNeg", "#mkInnate", "#mkRetain", "#mkEthereal", "#mkSly"].forEach(q => $(q).addEventListener("change", () => { if (typeof updateSecs === "function") updateSecs(); }));
 ["#mkCascade", "#mkCascT", "#mkGl", "#mkGlSide", "#mkGlW"].forEach(q => $(q).addEventListener("input", () => updateBkText()));
 // フュージョン: つけた・外したら、条件と「1枚につき」の一覧（「フュージョンしたカードの枚数」）を出しなおす
@@ -235,7 +364,7 @@ function renderAbsForm(t){
   const cur = readAbs();
   $("#mkAbs").innerHTML = Object.entries(ABS).filter(([, v]) => !v.only || v.only === (t === "equip" ? "eq" : "mon")).map(([k, v]) =>
     `<label data-cat="${absCatOf(k)}" data-q="${esc((v.kw || "") + " " + (ABS_CATS.find(c => c[0] === absCatOf(k)) || [])[1])}"><input type="checkbox" data-ab="${k}"> ${v.label}${(v.sel || []).map(([f, l, o]) => ` <select data-absel="${k}" data-f="${f}" aria-label="${l}">${o.map(([ov, ol]) => `<option value="${ov}">${ol}</option>`).join("")}</select>`).join("")}${v.name ? ` ${v.ph ? "" : "名前"}<input type="text" data-abname="${k}" maxlength="40" ${v.ph ? `list="cardNames" placeholder="${v.ph}"` : `placeholder="例: ただの"`}>` : ""}${v.n ? ` 数<input type="number" data-abn="${k}" min="1" max="9999" value="${v.n}">` : ""}</label>`).join("");
-  loadAbs(cur); absFilter();
+  loadAbs(cur);
 }
 function readAbs(){
   if (!document.querySelector("#mkAbs [data-ab]")) return [];
@@ -256,12 +385,15 @@ function loadAbs(list){
     document.querySelectorAll(`#mkAbs [data-absel="${a.k}"]`).forEach(el => { if (a[el.dataset.f] && [...el.options].some(o => o.value === a[el.dataset.f])) el.value = a[el.dataset.f]; });
   });
   syncEqLine();
+  absFilter();
 }
 $("#mkAbs").addEventListener("input", syncEqLine); $("#mkAbs").addEventListener("change", syncEqLine);
 $("#fxAskOn").addEventListener("change", () => { $("#fxAskWrap").hidden = !$("#fxAskOn").checked; syncFxForm(); });
 $("#fxAsk").addEventListener("input", () => syncFxForm());
 MK.deck = "normal";
 function syncCost(){
+  const mode = $("#mkMode [aria-pressed=true]");
+  $("#studioCost").textContent = (mode ? mode.textContent : "コストなし") + (MK.deck && MK.deck !== "normal" ? "  ·  " + $("#mkCost").value : "");
   const v = MK.deck === "normal" ? "" : $("#mkCost").value;
   const fu = $("#mkFrame").value === "future" && MK.kind !== "potion" && MK.kind !== "relic";
   $("#mkCostBadge").textContent = v === "" && fu ? "‐" : v; $("#mkCostBadge").hidden = v === "" && !fu;
@@ -499,6 +631,7 @@ function potionModeUI(){
   $("#useCondRow").hidden = pot;
   if (!pot) $("#payRow").hidden = false;
   const fr = $("#mkFrame").closest("label"); if (fr) fr.hidden = pot;
+  $("#frameShelf").hidden = pot;
   const fl = $("#mkFrameless").closest("label"); if (fl) fl.hidden = pot;
   if (pot && MK.frameless) setFrameless(false);
   if (typeof composite === "function") composite();
@@ -759,21 +892,44 @@ $("#mkField").addEventListener("change", () => { if ($("#mkField").checked){ $("
 ["#mkPayLp", "#mkPayDisc", "#mkPayMax"].forEach(q => $(q).addEventListener("input", () => updateBkText()));
 MK.useConds = [];
 function renderUseConds(){
-  const rows = MK.useConds || [], opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;
-  $("#mkUseConds").innerHTML = rows.map((x, i) => `<div class="cost-line" data-usecond="${i}" style="flex-wrap:wrap;gap:6px;margin-bottom:8px">
-    <select data-uc="where" aria-label="発動条件を数える場所">${Object.entries(USE_COND_WHERE).map(([v,l]) => opt(v,l,x.where)).join("")}</select><span>に</span>
-    <select data-uc="attr" aria-label="発動条件の属性">${opt("", "属性を問わない", x.attr)}${[...new Set([...attrList(), ...(x.attr ? [x.attr] : [])])].map(a => opt(a, a + "属性", x.attr)).join("")}</select>
-    <span>カードが</span><input data-uc="n" type="number" min="1" step="1" value="${esc(x.n)}" aria-label="発動条件の必要枚数" style="width:72px"><span>枚以上</span>
-    <button type="button" class="small ghost" data-uc-remove="${i}" aria-label="発動条件${i + 1}を削除">削除</button></div>`).join("");
-  $("#mkUseCondAdd").disabled = rows.length >= 12;
+  const rows = MK.useConds || [];
+  const opt = (v,label,cur) => `<option value="${esc(v)}"${v===cur ? " selected" : ""}>${esc(label)}</option>`;
+  $("#mkUseConds").innerHTML = rows.map((x,i) => `
+    ${i ? '<div class="uc-and">かつ</div>' : ""}
+    <div class="uc-rule" data-usecond="${i}">
+      <div class="uc-top"><b>条件 ${i+1}</b><button type="button" data-uc-remove="${i}" aria-label="条件${i+1}を外す">×</button></div>
+      <div class="uc-fields">
+        <label>場所<select data-uc="where">${Object.entries(USE_COND_WHERE).map(([v,l])=>opt(v,l,x.where)).join("")}</select></label>
+        <label>属性<select data-uc="attr">${opt("", "指定なし", x.attr)}${[...new Set([...attrList(),...(x.attr?[x.attr]:[])])].map(a=>opt(a,a+"属性",x.attr)).join("")}</select></label>
+        <div>必要枚数<div class="uc-number"><button type="button" data-delta="-1" aria-label="1枚減らす">−</button>
+          <input data-uc="n" type="number" inputmode="numeric" min="1" step="1" value="${esc(x.n)}" aria-label="必要枚数">
+          <button type="button" data-delta="1" aria-label="1枚増やす">＋</button></div></div>
+      </div>
+      <div class="uc-preview">${esc(useCondPart(x))}</div>
+    </div>`).join("");
+  const add = $("#mkUseCondAdd");
+  add.disabled = rows.length >= 12;
+  add.textContent = add.disabled ? "上限の12件に達しました" : "＋ 発動条件を追加";
 }
+$("#mkUseConds").addEventListener("click", e => {
+  const b = e.target.closest("[data-delta]");
+  if (!b) return;
+  const input = b.parentElement.querySelector("input");
+  input.value = Math.max(1, Math.floor(Number(input.value) || 1) + Number(b.dataset.delta));
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+});
+$("#mkUseConds").addEventListener("change", e => {
+  if (e.target.dataset.uc === "n") e.target.value = MK.useConds[e.target.closest("[data-usecond]").dataset.usecond].n;
+});
 function setUseConds(c){ MK.useConds = useCondsOf(c); renderUseConds(); }
 $("#mkUseCondAdd").addEventListener("click", () => { if (MK.useConds.length >= 12) return; MK.useConds.push({ where: "grave", attr: "", n: 3 }); renderUseConds(); updateBkText(); });
 $("#mkUseConds").addEventListener("click", e => { const b = e.target.closest("[data-uc-remove]"); if (!b) return; MK.useConds.splice(+b.dataset.ucRemove, 1); renderUseConds(); updateBkText(); });
 $("#mkUseConds").addEventListener("input", e => {
   const el = e.target, row = el.closest("[data-usecond]"); if (!row || !el.dataset.uc) return;
   const x = MK.useConds[+row.dataset.usecond]; if (!x) return;
-  x[el.dataset.uc] = el.dataset.uc === "n" ? Math.max(1, Math.floor(+el.value || 1)) : el.value; updateBkText();
+  x[el.dataset.uc] = el.dataset.uc === "n" ? Math.max(1, Math.floor(+el.value || 1)) : el.value;
+  row.querySelector(".uc-preview").textContent = useCondPart(x);
+  updateBkText();
 });
 renderUseConds();
 function mkPays(save){ const v = q => Math.max(0, Math.round(+$(q).value || 0)) || (save ? null : 0); return { useConds: useCondsOf({ useConds: MK.useConds }), payLp: v("#mkPayLp"), payDisc: $("#mkPayDiscAll").checked ? -1 : v("#mkPayDisc"), payDiscTag: $("#mkPayDiscTag").value.trim() || null, payMax: v("#mkPayMax"), payCtr: mkPayCtrVal(), ...mkCostMech(save) }; }
@@ -846,11 +1002,113 @@ MK.blocks = [];
 function isEasyKind(k){ if (FX_FORMS[k]) return FX_FORMS[k].easy !== false; return ["fusion", "destroySt", "destroyStAll", "dmg", "destroy", "killAtk", "atkDownAtk", "vuln", "charm", "atkDown", "selfAtk", "atkUp", "atkAll", "heal", "block", "draw", "mill", "discard", "revive", "reborn", "cancel", "negate", "manaNow", "manaMax"].includes(k); }
 MK.easy = ls.get("cb_fxmode") !== "pro";
 function easyKinds(){ const ks = mkKinds(), e = ks.filter(isEasyKind); return e.length ? e : ks; }
+// Each entry points at the original control. Type-dependent visibility stays in syncCostUI.
+const costGroups = ["支払い","軽減・無料","特殊な出し方","その他"];
+const payHints = {
+  mkPayLp:"指定したLPを支払う", mkPayDisc:"手札を指定枚数、またはすべて捨てる",
+  mkPayMax:"最大マナを減らす", mkPayCtrN:"自分かモンスターのカウンターを取り除く",
+  mkSbCost:"手札にある間、魔法を使うたびにコストを下げる"
+};
+const payEntries = Array.from(document.querySelectorAll("#payRow .cost-grp")).flatMap((group,index) =>
+  Array.from(group.querySelectorAll(".cost-line")).map(row => {
+    const field = row.querySelector("#mkPayDisc, #mkPayLp, #mkPayMax, #mkPayCtrN, #mkSbCost") || row.querySelector("input[type=checkbox]");
+    const name = row.querySelector(".cost-k").textContent;
+    const hint = payHints[field.id] || row.querySelector(".cost-on").textContent.trim();
+    const remove = document.createElement("button");
+    remove.type = "button"; remove.className = "pay-remove"; remove.textContent = "×";
+    remove.setAttribute("aria-label", name + "を外す");
+    remove.addEventListener("click", () => { togglePay(entry,false); $("#openCosts").focus({preventScroll:true}); });
+    row.appendChild(remove);
+    const entry = {field,row,group,index,name,hint};
+    if (field.type === "checkbox") field.hidden = true;
+    return entry;
+  })
+);
+function payChosen({field}){
+  return field.type === "checkbox" ? field.checked : +field.value > 0 || (field.id === "mkPayDisc" && $("#mkPayDiscAll").checked);
+}
+function refreshPayRows(){
+  let count = 0;
+  for (const entry of payEntries){
+    const {field,row,group} = entry;
+    const chosen = payChosen(entry);
+    row.classList.toggle("pay-inactive", !chosen && document.activeElement !== field);
+    if (chosen && !row.hidden && !group.hidden) count++;
+  }
+  for (const group of document.querySelectorAll("#payRow .cost-grp")){
+    group.classList.toggle("pay-empty", !group.querySelector(".cost-line:not([hidden]):not(.pay-inactive)"));
+  }
+  $("#payCount").textContent = "設定中 " + count + "件";
+  $("#sumCost").textContent = count ? count + "件" : "なし";
+  $("#sumCost").classList.toggle("on", count > 0);
+}
+function togglePay({field},on){
+  if (field.type === "checkbox"){
+    if (field.checked !== on) field.click();
+  } else {
+    if (field.id === "mkPayDisc" && !on){
+      $("#mkPayDiscAll").checked = false;
+      field.disabled = false;
+      $("#mkPayDiscTag").value = "";
+    }
+    field.value = on ? (field.id === "mkPayLp" ? 100 : 1) : 0;
+    field.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  syncCostUI();
+  updateBkText();
+  refreshPayRows();
+}
+const payDialog = $("#payLibrary");
+let payGroup = -1;
+function renderPayChoices(reset){
+  const q = normQ($("#payQuery").value).trim();
+  const entries = payEntries.filter(x => !x.row.hidden && !x.group.hidden);
+  const active = document.activeElement;
+  const focusedId = active?.dataset.payChoice;
+  const focusedGroup = active?.dataset.payGroup;
+  $("#payTabs").innerHTML = ["すべて",...costGroups].map((name,i) => i && !entries.some(x => x.index===i-1) ? "" :
+    `<button type="button" data-pay-group="${i-1}" aria-pressed="${payGroup===i-1}">${name}</button>`).join("");
+  const list = entries.filter(x => (payGroup < 0 || x.index === payGroup) && normQ(x.name+x.hint+costGroups[x.index]).includes(q));
+  const results = $("#payResults");
+  results.innerHTML = list.map(x => `<button type="button" class="al-choice" data-group="${x.index}" data-pay-choice="${x.field.id}" aria-pressed="${payChosen(x)}">
+    <span class="al-label">${costGroups[x.index]}</span><b>${esc(x.name)}</b><small class="al-desc">${esc(x.hint)}</small><i class="al-mark" aria-hidden="true">${payChosen(x)?"✓":"＋"}</i></button>`).join("") || '<p class="al-empty">該当するコストがありません</p>';
+  if (reset) results.scrollTop = 0;
+  const next = focusedId ? $("#payResults [data-pay-choice="+focusedId+"]") : focusedGroup ? $("#payTabs [data-pay-group='"+focusedGroup+"']") : null;
+  if (next) next.focus({preventScroll:true});
+}
+$("#openCosts").addEventListener("click", () => {
+  syncCostUI(); refreshPayRows(); payGroup = -1;
+  $("#payQuery").value = "";
+  renderPayChoices(true);
+  payDialog.showModal();
+  document.body.classList.add("al-lock");
+  if (matchMedia("(pointer:fine)").matches) $("#payQuery").focus();
+});
+$("#payQuery").addEventListener("input", () => renderPayChoices(true));
+payDialog.addEventListener("click", e => {
+  const tab = e.target.closest("[data-pay-group]"), button = e.target.closest("[data-pay-choice]");
+  if (tab){ payGroup = Number(tab.dataset.payGroup); renderPayChoices(true); }
+  if (button){
+    const entry = payEntries.find(x => x.field.id === button.dataset.payChoice);
+    togglePay(entry,!payChosen(entry)); renderPayChoices(false);
+  }
+  if (e.target.closest("[data-pay-close]")) payDialog.close();
+  if (e.target === payDialog){
+    const r = payDialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) payDialog.close();
+  }
+});
+payDialog.addEventListener("close", () => {
+  if (payDialog.open) return;
+  document.body.classList.remove("al-lock");
+  $("#openCosts").focus({preventScroll:true});
+});
+$("#payRow").addEventListener("focusout", () => setTimeout(refreshPayRows));
+$("#payRow").addEventListener("toggle", refreshPayRows);
 function syncProOn(){
-  { const text = useCondText(mkPreviewCard()).replace(/^【発動条件】/, ""), el = $("#sumUseCond"); el.textContent = text || "なし"; el.classList.toggle("on", !!text); }
+  { const text = useCondText(mkPreviewCard()).replace(/^【発動条件】/, ""), el = $("#sumUseCond"); el.title = text; el.textContent = text ? `${useCondsOf(MK).length}件` : "なし"; el.classList.toggle("on", !!text); }
   const on = (q, v) => { const el = $(q); if (el) el.classList.toggle("pro-on", !!v); };
-  { const c = mkPreviewCard(), tx = [c.strig ? "S・トリガー" : "", extraCostText(c).replace(/^【コスト】/, "")].filter(Boolean).join("・"), el = $("#sumCost"); if (el){ el.textContent = tx || "なし"; el.classList.toggle("on", !!tx); } }
-  on("#payRow", (+$("#mkPayLp").value || 0) || (+$("#mkPayDisc").value || 0) || $("#mkPayDiscAll").checked || (+$("#mkPayMax").value || 0) || (+$("#mkPayCtrN").value || 0) || (+$("#mkSbCost").value || 0) || $("#mkGz").checked || $("#mkDelve").checked || ($("#mkRevG") && $("#mkRevG").checked) || $("#mkRevo").checked || ($("#mkDmEvo") && $("#mkDmEvo").checked) || ($("#mkMug") && $("#mkMug").checked));
+  refreshPayRows();
   on("#secAtk", (MK.atkConds || []).length);
   on("#secSs", (+$("#mkTrib").value || 0) || $("#ssOn").checked || $("#mkGl").checked);
   on("#tokenRow", $("#mkToken").checked);
@@ -859,7 +1117,7 @@ function syncProOn(){
 function applyFxMode(){
   document.body.classList.toggle("fx-easy", !!MK.easy);
   document.querySelectorAll("#mkFxMode button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.m === "easy") === !!MK.easy)));
-  const n = $("#fxModeNote"); if (n) n.textContent = MK.easy ? "よく使う効果だけ出しています。条件・くり返し・追加コスト・生贄などは「こだわり」で" : "ぜんぶの効果・条件・コストが使えます";
+  const n = $("#fxModeNote"); if (n) n.textContent = MK.easy ? "よく使う効果だけ出しています。条件・くり返し・生贄などは「こだわり」で" : "ぜんぶの効果・条件・コストが使えます";
   syncProOn(); renderBlocksUI();
 }
 $("#mkToken").addEventListener("change", syncProOn);
@@ -947,10 +1205,17 @@ function mkLvAttrVal(){ const lv = Math.max(0, Math.min(12, Math.round(+$("#mkLv
 $("#mkTwSide").addEventListener("click", e => { const b = e.target.closest("[data-tw]"); if (b) mkTwSide(b.dataset.tw === "sp"); });
 $("#mkType").addEventListener("click", () => { if (MK.twSide) mkTwSide(false); }, true);
 $("#mkIsLand").addEventListener("change", () => updateBkText());
-function mkAceVal(){ const on = $("#mkAceOn").value; if (!on) return null; const t = $("#mkAceT").value.trim().slice(0, 40); return { on, ...(t ? { t } : {}), col: $("#mkAceCol").value }; }
+function mkAceVal(){ const on = $("#mkAceOn").value; if (!on) return null; const t = $("#mkAceT").value.trim().slice(0, 40); return { on, style: $("#mkAceStyle").value, ...(t ? { t } : {}), col: $("#mkAceCol").value }; }
 function syncAce(){ const v = mkAceVal(), sm = $("#sumAce"); if (sm){ sm.textContent = v ? { use: "使ったとき", draw: "引いたとき", both: "使ったとき・引いたとき" }[v.on] : "なし"; sm.classList.toggle("on", !!v); } }
 ["#mkAceOn", "#mkAceT", "#mkAceCol"].forEach(q => ["input", "change"].forEach(t => $(q).addEventListener(t, syncAce)));
-$("#mkAcePrev").addEventListener("click", () => { const c = { ...mkPreviewCard(), id: "__acePrev", name: $("#mkName") ? $("#mkName").value || "（カード名）" : "（カード名）", ace: mkAceVal() || { on: "use", col: $("#mkAceCol").value, t: $("#mkAceT").value.trim() } }; const had = S.cards.get("__acePrev"); S.cards.set("__acePrev", c); const g0 = G; try{ G = null; aceFx({ type: "ace", s: "a", c: "__acePrev", draw: $("#mkAceOn").value === "draw" }); } finally { G = g0; } setTimeout(() => { if (had) S.cards.set("__acePrev", had); else S.cards.delete("__acePrev"); }, 2000); });
+function previewCut(mode){
+  const hero = { ...mkPreviewCard(), name: $("#mkName").value || "（カード名）", atk: +$("#mkAtk").value || 0,
+    ace: mkAceVal() || { on: "use", col: $("#mkAceCol").value, t: $("#mkAceT").value.trim() } };
+  showCut({draw:mode < 2 && $("#mkAceOn").value === "draw"},hero,mode,true);
+  sfx("cut"+mode);
+}
+$("#mkAcePrev").addEventListener("click",()=>previewCut($("#mkAceStyle").value === "ring" ? 1 : 0));
+document.querySelectorAll("[data-ex-preview]").forEach(b=>b.addEventListener("click",()=>previewCut(+b.dataset.exPreview)));
 $("#mkFusFree").addEventListener("change", () => updateBkText());
 // シンクロ・エクシーズ
 function mkSxVal(){ if (MK.type !== "monster" || MK.kind === "potion" || MK.kind === "relic" || !MK.sx) return null; if (MK.sx === "syn") return { k: "syn", t: { m: $("#sxTM").value, v: $("#sxTV").value.trim() }, o: { m: $("#sxOM").value, v: $("#sxOV").value.trim() } }; return { k: "xyz", n: +$("#sxXN").value || 2, m: $("#sxXM").value, v: $("#sxXV").value.trim(), ...($("#sxOvOn").checked ? { ov: { m: $("#sxOvM").value, v: $("#sxOvV").value.trim(), lo: +$("#sxOvLo").value || 1, hi: +$("#sxOvHi").value || 12 } } : {}) }; }
@@ -967,7 +1232,7 @@ function renderSx(){
 }
 function mkSetSx(c){ const x = c ? sxOf(c) : null, y = x && x.k === "syn", z = x && x.k === "xyz"; MK.sx = x ? x.k : ""; $("#sxTM").value = y ? x.t.m : "tag"; $("#sxTV").value = y ? x.t.v : "チューナー"; $("#sxOM").value = y ? x.o.m : "nott"; $("#sxOV").value = y ? x.o.v : ""; $("#sxXM").value = z ? x.m : "any"; $("#sxXV").value = z ? x.v : ""; $("#sxXN").value = String(z ? x.n : 2); const ov = z && x.ov; $("#sxOvOn").checked = !!ov; $("#sxOvM").value = ov ? ov.m : "xyz"; $("#sxOvV").value = ov ? ov.v : ""; $("#sxOvLo").value = String(ov ? ov.lo : 1); $("#sxOvHi").value = String(ov ? ov.hi : 12);
   $("#mkFusFree").checked = !!(c && c.fusFree); $("#mkIsLand").checked = !!(c && c.mland); $("#mkCascT").value = c && (c.cascT === "monster" || c.cascT === "magic") ? c.cascT : "all";
-  { MK.twSide = false; MK._twMon = null; const tw = c ? twOf(c) : null; $("#mkTw").checked = !!tw; $("#mkTwName").value = tw ? tw.name || "" : ""; $("#mkTwCost").value = String(tw && tw.cost != null ? tw.cost : 1); $("#mkTwAccel").checked = !!(tw && tw.accel); MK.twBlocks = tw ? JSON.parse(JSON.stringify(blocksOf({ type: "magic", blocks: tw.blocks || [] }))) : []; document.querySelectorAll("#mkTwSide [data-tw]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tw === "mon"))); syncTwUI(); } const a = c ? aceOf(c) : null; $("#mkAceOn").value = a ? a.on : ""; $("#mkAceT").value = a ? a.t : ""; $("#mkAceCol").value = a ? a.col : "#ffd34d"; syncAce(); renderSx(); }
+  { MK.twSide = false; MK._twMon = null; const tw = c ? twOf(c) : null; $("#mkTw").checked = !!tw; $("#mkTwName").value = tw ? tw.name || "" : ""; $("#mkTwCost").value = String(tw && tw.cost != null ? tw.cost : 1); $("#mkTwAccel").checked = !!(tw && tw.accel); MK.twBlocks = tw ? JSON.parse(JSON.stringify(blocksOf({ type: "magic", blocks: tw.blocks || [] }))) : []; document.querySelectorAll("#mkTwSide [data-tw]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tw === "mon"))); syncTwUI(); } const a = c ? aceOf(c) : null; $("#mkAceStyle").value = a ? a.style : "slash"; $("#mkAceOn").value = a ? a.on : ""; $("#mkAceT").value = a ? a.t : ""; $("#mkAceCol").value = a ? a.col : "#ffd34d"; syncAce(); renderSx(); }
 $("#mkSx").addEventListener("click", e => { const b = e.target.closest("[data-sx]"); if (!b) return; MK.sx = b.dataset.sx; if (MK.sx) $("#mkEx").checked = true; renderSx(); renderBlocksUI(); updateBkText(); });
 ["#sxTM", "#sxTV", "#sxOM", "#sxOV", "#sxXM", "#sxXV", "#sxXN", "#sxOvOn", "#sxOvM", "#sxOvV", "#sxOvLo", "#sxOvHi"].forEach(q => ["input", "change"].forEach(t => $(q).addEventListener(t, () => { renderSx(); updateBkText(); })));
 function renderAttrPick(){
@@ -1488,8 +1753,23 @@ function resetMaker(){
 }
 setMkType("monster"); loadFxForm(null);
 /* ---- maker tabs + folding effect boxes (a line on each box says what's set) ---- */
+// Workspace lighting is local to this browser and never becomes part of the card.
+function setStudioLight(key){
+  const buttons = document.querySelectorAll(".studio-lights button");
+  const current = Array.from(buttons).find(b => b.dataset.light === key) || buttons[0];
+  buttons.forEach(b => b.setAttribute("aria-pressed", String(b === current)));
+  $(".mk-left").dataset.light = current.dataset.light;
+}
+setStudioLight(ls.get("cb_studioLight","mint"));
+$(".studio-lights").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setStudioLight(b.dataset.light);
+  ls.set("cb_studioLight", b.dataset.light);
+});
 function setMkPane(p){
-  document.querySelectorAll("#mkTabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pane === p));
+  const tabs = document.querySelectorAll("#mkTabs button");
+  selectTab(tabs, "aria-pressed", Array.from(tabs).find(b => b.dataset.pane === p));
   document.querySelectorAll(".tools-col .mk-pane").forEach(x => { x.hidden = x.dataset.pane !== p; });
   ls.set("cb_mkpane", p); $("#editCard").classList.toggle("pane-draw", p === "draw");
 }
@@ -1663,6 +1943,7 @@ function mkBuildDoc(){
 }
 // 完成を見る: 保存したときのカード（図鑑の大きさ・対戦の小さいサイズ）を、保存しないで表示する
 function closeMkPreview(){ const v = document.getElementById("mkPreview"); if (v) v.remove(); }
+$("#studioPreview").addEventListener("click", () => $("#btnPreview").click());
 $("#btnPreview").addEventListener("click", () => {
   const nm = $("#mkName"), empty = !nm.value.trim(); if (empty) nm.value = "（カード名）";
   const B = mkBuildDoc(); if (empty) nm.value = ""; if (!B) return;
@@ -1697,7 +1978,7 @@ $("#btnSave").addEventListener("click", async () => {
   catch(e){ writeErr(e); }
   finally{ $("#btnSave").disabled = false; }
 });
-$("#galFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.galF = b.dataset.f; document.querySelectorAll("#galFilter button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderGallery(); });
+$("#galFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.galF = b.dataset.f; if(S.galF==="stars" && archiveTools.includes(S.filt.gal.type)) return $("#galType button").click(); document.querySelectorAll("#galFilter button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderGallery(); });
 let delArm = null;
 // the 7 built-in ポーション, shown like home-made ones
 const POTION_COL = { fire: "#e0533a", blast: "#f29b38", block: "#3d8bd9", energy: "#f2c94c", speed: "#4caf6e", fear: "#8e5bc9", heal: "#f28fb5" };
@@ -1787,29 +2068,160 @@ async function bulkTag(add = true){
 $("#btnBulkTag").addEventListener("click", () => bulkTag(true));
 $("#btnBulkUntag").addEventListener("click", () => bulkTag(false));
 $("#bulkTag").addEventListener("input", () => { BULK_ARM = null; });
+// Card archive: keep the existing card renderer, filters and permission checks.
+const archiveKey = () => "cb_card_stars:" + (S.uid || S.name);
+function archiveStars(){
+  const ids = ls.get(archiveKey(), []);
+  return new Set(Array.isArray(ids) ? ids : []);
+}
+const archiveTools = ["counter","potion","relic"];
+const archiveSvg = path => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+function archiveStar(c,stars){
+  return `<button type="button" class="ga-fav" data-ga-star="${esc(c.id)}" aria-label="${esc(c.name)}のお気に入り" aria-pressed="${stars.has(c.id)}">${archiveSvg("M12 2L15 8.4 22 9.5 17 14.5 18.3 22 12 18.5 5.7 22 7 14.5 2 9.5 9 8.4Z")}</button>`;
+}
+function archiveSize(){
+  const g = $("#gallery"), width = g.clientWidth;
+  if (!width) return;
+  const row = g.classList.contains("list");
+  const cols = row ? (width >= 660 ? 2 : 1) : Math.max(2,Math.min(6,Math.floor((width+12)/194)));
+  g.style.setProperty("--ga-cols",cols);
+  g.style.setProperty("--ga-width",(row ? (width<340?64:78) : Math.floor((width-12*(cols-1))/cols))+"px");
+}
+function initArchive(){
+  const box = $("#galFilters"), f = S.filt.gal, g = $("#gallery"), dialog = $("#galDialog");
+  $("#galQ").placeholder = "カード名・効果・作者";
+  $("#galQ").insertAdjacentHTML("beforebegin",`<label class="ga-search">${archiveSvg("M17 10A7 7 0 1 0 3 10A7 7 0 0 0 17 10M15 15L22 22")}</label>
+    <button id="gaOpen" aria-haspopup="dialog">${archiveSvg("M2 7H6M11 7H22M2 17H13M18 17H22M11 7A2.5 2.5 0 1 0 6 7A2.5 2.5 0 1 0 11 7M18 17A2.5 2.5 0 1 0 13 17A2.5 2.5 0 1 0 18 17")}<span>絞り込み</span></button>`);
+  $(".ga-search").append($("#galQ"));
+  const more = $("#galMore .flt-more-in");
+  dialog.querySelector("header").after(more);
+  $("#galMore").remove();
+  const buttons = [...document.querySelectorAll("#galType button")];
+  more.insertAdjacentHTML("afterbegin",`<select id="gaKind" aria-label="カードの種類">${buttons.map(b=>`<option value="${b.dataset.v}">種類：${b.textContent}</option>`).join("")}</select>
+    <select id="gaCost" aria-label="コスト"><option value="">コスト：すべて</option><option value="low">コスト 0〜2</option><option value="mid">コスト 3〜4</option><option value="high">コスト 5以上</option><option value="none">コストなし</option><option value="x">コスト X</option></select>`);
+  buttons.forEach(b=>{ if (["quick",...archiveTools].includes(b.dataset.v)) b.hidden = true; });
+  $("#gaKind").onchange = e => buttons.find(b=>b.dataset.v===e.target.value).click();
+  $("#gaCost").onchange = e => { f.range=e.target.value; renderGallery(); };
+  $("#galCount").insertAdjacentHTML("beforebegin",'<div class="ga-count"><button id="gaClear" hidden>クリア</button></div>');
+  $(".ga-count").prepend($("#galCount"));
+  const clear = () => {
+    for(const key of ["q","dm","tag","author","attr","fx","ctr","range"]) f[key]="";
+    for(const el of more.querySelectorAll("select")) el.selectedIndex=0;
+    $("#galQ").value="";
+    buttons[0].click();
+  };
+  $("#gaClear").onclick = $("#gaReset").onclick = clear;
+  $("#gaOpen").onclick = () => { dialog.showModal(); document.documentElement.classList.add("ga-lock"); };
+  $("#gaDone").onclick = $("#gaClose").onclick = () => dialog.close();
+  dialog.addEventListener("close",()=>document.documentElement.classList.remove("ga-lock"));
+  dialog.onclick = e=>{ if(e.target===dialog && e.clientY<dialog.getBoundingClientRect().top) dialog.close(); };
+  const layout = list => {
+    g.classList.toggle("list",list);
+    document.querySelectorAll("[data-ga-view]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.gaView==="list")===list));
+    archiveSize();
+  };
+  $(".ga-view").onclick = e=>{
+    const b=e.target.closest("button"); if(!b)return;
+    layout(b.dataset.gaView==="list");ls.set("cb_gallery_layout",b.dataset.gaView);
+  };
+  layout(ls.get("cb_gallery_layout","grid")==="list");
+  if(typeof ResizeObserver !== "undefined") new ResizeObserver(archiveSize).observe(g);
+  else window.addEventListener("resize",archiveSize);
+  g.addEventListener("click",e=>{
+    const btn=e.target.closest(".ga-tools");
+    if(btn){
+      const menu=btn.closest(".g-item").querySelector(".ga-actions");
+      menu.hidden=!menu.hidden;btn.setAttribute("aria-expanded",!menu.hidden);
+    }
+  });
+  g.addEventListener("keydown",e=>{
+    if(e.target.matches(".g-item>.card") && ["Enter"," "].includes(e.key)){e.preventDefault();e.target.click();}
+  });
+  const star = e=>{
+    const b=e.target.closest("[data-ga-star]");if(!b)return;
+    const id=b.dataset.gaStar, stars=archiveStars();
+    if(stars.has(id))stars.delete(id);else stars.add(id);
+    ls.set(archiveKey(),[...stars]);
+    if(archiveStars().has(id)!==stars.has(id)){toast("お気に入りを保存できませんでした");return;}
+    b.setAttribute("aria-pressed",stars.has(id));
+    renderGallery();
+  };
+  g.addEventListener("click",star);
+  const v=$("#cardView");
+  v.addEventListener("click",star);
+  let start=null,swiped=0;
+  v.addEventListener("touchstart",e=>{
+    start=v.classList.contains("ga-viewer") && e.touches.length===1 && !e.target.closest("button") ? e.touches[0] : null;
+  },{passive:true});
+  v.addEventListener("touchend",e=>{
+    const a=start,b=e.changedTouches[0];start=null;
+    if(!a||!b||e.touches.length||CV.ctx!=="list")return;
+    const dx=b.clientX-a.clientX;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(b.clientY-a.clientY)*1.6){
+      swiped=Date.now();v.querySelector(dx<0?".next":".prev")?.click();
+    }
+  },{passive:true});
+  v.addEventListener("click",e=>{
+    const face=e.target.closest(".cv-card");
+    if(!v.classList.contains("ga-viewer") || !face || Date.now()-swiped<350 || e.target.closest("button,a,.tk-link"))return;
+    face.classList.toggle("zoom");
+  });
+}
+function archiveMatch(c,k){
+  if(!k)return true;
+  if(k==="none")return !hasCost(c);
+  if(k==="x")return !!c.costX;
+  if(!hasCost(c)||c.costX)return false;
+  const n=costOf(c);
+  return k==="low"?n<=2:k==="mid"?n>=3&&n<=4:n>=5;
+}
+function archiveItem(c,galOpt,stars){
+  const mine = isMine(c), t = cardType(c), by=authorOf(c);
+  const tone = {monster:"#51f5ff",magic:"#c794ff",equip:"#ffd169",trap:"#ff698d"}[t] || "#94b9d3";
+  const power = t==="monster" ? "ATK "+fmtN(baseAtk(c)) : t==="equip" && c.eqN ? "ATK "+(c.eqN>0?"+":"")+c.eqN : "";
+  const tools = c.starter ? `${isAdmin() ? `<div class="row g-btns"><button class="small" data-edit="${esc(c.id)}" title="はじめからあるカードを編集（管理者）">編集</button></div>` : ""}` : `${!mine && S.db ? tradeBtnHTML(c) : ""}${mine ? `<div class="row" style="gap:6px"><button class="small" data-edit="${esc(c.id)}">編集</button><button class="small" data-copy="${esc(c.id)}" title="このカードをもとに新しいカードを作る">コピー</button><button class="small danger" data-del="${esc(c.id)}">${delArm === c.id ? "本当に消す" : "消す"}</button></div>${isAdmin() && S.starters.some(b => b.name === c.name) ? `<button class="small g-wide" data-toBuiltin="${esc(c.id)}">${delArm === "b:" + c.id ? "本当に？（このカードは消えます）" : "はじめからあるカードと入れ替え"}</button>` : ""}` : ""}`;
+  const expanded = delArm===c.id || delArm==="b:"+c.id || delArm==="r:"+c.id;
+  return `<div class="g-item" style="--ga-tone:${tone}">
+    ${cardHTML(c,"sm",`tabindex="0" role="button" aria-label="${esc(c.name)}の詳細"`,galOpt)}
+    <div class="ga-info"><strong>${esc(c.name)}</strong><div>${esc(TYPE_LABEL[t])}<b>${esc(power)}</b></div></div>
+    <div class="ga-foot"><div class="meta">${by?`<button class="by-link" data-by="${esc(by)}" title="この人のカードだけ見る">${esc(by)}</button>`:"<span>作者不明</span>"}</div>
+    ${archiveStar(c,stars)}${tools?`<button class="ga-tools" aria-expanded="${expanded}" aria-label="${esc(c.name)}の操作">•••</button>`:""}</div>
+    ${tools?`<div class="ga-actions" ${expanded?"":"hidden"}>${tools}</div>`:""}
+  </div>`;
+}
 function renderGallery(){
   $("#adminTagRow").hidden = !isAdmin(); $("#adminArtRow").hidden = !isAdmin() || !S.db;
-  let list = [...S.userCards].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  if (S.galF === "mine") list = list.filter(c => isMine(c));
-  const items = list.map(c => {
-    return "";
+  const f=S.filt.gal, stars=archiveStars(), users=[...S.userCards].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  const all=users.concat(S.starters), groups={all,mine:users.filter(c=>isMine(c)),stars:all.filter(c=>stars.has(c.id))};
+  const special=archiveTools.includes(f.type);
+  if(special && S.galF==="stars") S.galF="all";
+  $("#gallery").classList.toggle("archive",!special);
+  $(".ga-view").hidden=special;
+  archiveSize();
+  document.querySelectorAll("#galFilter button").forEach(b=>{
+    b.querySelector("b").textContent=groups[b.dataset.f].length;
+    b.setAttribute("aria-pressed",b.dataset.f===S.galF);
   });
-  if (S.galF === "all") list = list.concat(S.starters);
-  const total = list.length;
-  list = sortCards(list.filter(c => matchCard(c, S.filt.gal)), S.filt.gal.sort);
-  S.galIds = list.map(c => c.id);
-  setCount("gal", list.length, total);
-  const galOpt = (S.filt.gal || {}).dm === "normal" ? { mana: false } : {};
-  const items2 = list.map(c => {
-    if (c.starter) return `<div class="g-item">${cardHTML(c, "sm", "", galOpt)}<div class="meta">${esc(c.author)}</div>${isAdmin() ? `<div class="row g-btns"><button class="small" data-edit="${esc(c.id)}" title="はじめからあるカードを編集（管理者）">編集</button></div>` : ""}</div>`;
-    const mine = isMine(c);
-    return `<div class="g-item">${cardHTML(c, "sm", "", galOpt)}<div class="meta">by ${authorOf(c) ? `<button type="button" class="by-link" data-by="${esc(authorOf(c))}" title="この人のカードだけ見る">${esc(authorOf(c))}</button>` : "？"}</div>${!mine && S.db ? tradeBtnHTML(c) : ""}${mine ? `<div class="row" style="gap:6px"><button class="small" data-edit="${esc(c.id)}">編集</button><button class="small" data-copy="${esc(c.id)}" title="このカードをもとに新しいカードを作る">コピー</button><button class="small danger" data-del="${esc(c.id)}">${delArm === c.id ? "本当に消す" : "消す"}</button></div>${isAdmin() && S.starters.some(b => b.name === c.name) ? `<button class="small g-wide" data-toBuiltin="${esc(c.id)}">${delArm === "b:" + c.id ? "本当に？（このカードは消えます）" : "はじめからあるカードと入れ替え"}</button>` : ""}` : ""}</div>`;
-  });
+  if($("#gaKind")){
+    $("#gaKind").value=f.type;
+    const extra=[f.range,f.author,f.attr,f.fx,f.dm,f.tag,f.ctr].filter(Boolean).length;
+    const sub=special || f.type==="quick";
+    $("#gaOpen span").textContent=(sub ? $("#gaKind").selectedOptions[0].textContent.slice(3) : "絞り込み")+(extra?" "+extra:"");
+    $("#gaOpen").classList.toggle("active",!!extra||sub);
+    $("#gaClear").hidden=!(extra||f.q||f.type!=="all");
+  }
+  let list=groups[S.galF], total=list.length;
+  list=sortCards(list.filter(c=>matchCard(c,f)&&archiveMatch(c,f.range)),f.sort);
+  S.galIds=list.map(c=>c.id);
+  setCount("gal",list.length,total);
+  const galOpt = f.dm === "normal" ? { mana: false } : {};
+  const items2=special?[]:list.map(c=>archiveItem(c,galOpt,stars));
   renderPotGallery();
+  if(S.galF==="stars" || f.range) $("#potWrap").hidden=$("#relWrap").hidden=true;
   if ((S.filt.gal || {}).type === "counter"){ const L = ctrGalList(); setCount("gal", L.length, L.length); $("#gallery").innerHTML = L.map(ctrTileHTML).join("") + `<div class="ctr-tile ctr-new"><button type="button" class="primary" data-ctrnewg>＋ 新しいカウンターを作る</button><span class="note">カード工房の「カード以外 → カウンター」で作れます</span></div>`; return; }
   if ((S.filt.gal || {}).type === "relic"){ const L = relicList(); setCount("gal", L.length, L.length); $("#gallery").innerHTML = L.map(relItemHTML).join("") || `<p class="muted">レリックがありません。</p>`; return; }
   if ((S.filt.gal || {}).type === "potion"){ const L = potionList(); setCount("gal", L.length, L.length); $("#gallery").innerHTML = L.map(potItemHTML).join("") || `<p class="muted">ポーションがありません。上の「つくるもの」で「カード以外」をえらぶと作れます。</p>`; return; }
-  fillChunked($("#gallery"), JSON.stringify([S.galF, S.filt.gal]), ctrBanner(S.filt.gal), items2, total ? `<p class="muted">条件に合うカードがありません。</p>` : `<p class="muted">まだ自分のカードはありません。上で描いてみよう！</p>`);
+  fillChunked($("#gallery"), JSON.stringify([S.galF, S.filt.gal]), ctrBanner(S.filt.gal), items2, !total && S.galF==="stars" ? `<p class="muted">カード下の☆でお気に入りに追加できます。</p>` : total ? `<p class="muted">条件に合うカードがありません。</p>` : `<p class="muted">まだ自分のカードはありません。上で描いてみよう！</p>`);
 }
 $("#gallery").addEventListener("click", e => {
   const by = e.target.closest("[data-by]"); if (!by) return;

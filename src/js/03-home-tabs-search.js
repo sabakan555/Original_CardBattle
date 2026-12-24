@@ -30,18 +30,64 @@ function buildTheme(){
 }
 let showIdx = 0, showTimer = null;
 function showcasePool(){ const mine = S.userCards.filter(c => c.img); return mine.length ? mine : S.starters.filter(c => c.type === "monster" && c.img); }
-function renderShowcase(anim){
-  const pool = showcasePool(); if (!pool.length) return;
-  const c = pool[showIdx % pool.length];
-  const box = $("#showcase");
-  const draw = () => { box.innerHTML = `${cardHTML(c, "")}<div class="cap">${c.starter ? esc(c.author) : "by " + esc(c.author || "？")}</div>`; };
-  if (anim && box.firstChild){ box.firstChild.classList.add("fade"); setTimeout(draw, 450); } else draw();
+const lowMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let showPaused = lowMotion.matches;
+function syncShowPlayback(){
+  const btn = $("#showPause");
+  btn.textContent = showPaused ? "▶" : "Ⅱ";
+  btn.title = showPaused ? "自動再生する" : "自動再生を止める";
+  btn.setAttribute("aria-label", btn.title);
+  clearInterval(showTimer);
+  showTimer = null;
+  if (!showPaused && S.tab === "home") showTimer = setInterval(() => {
+    if (S.tab !== "home" || document.hidden || !$("#gate").hidden || $("#showcase").matches(":hover")) return;
+    renderShowcase(1);
+  }, 6000);
+}
+function renderShowcase(step = 0){
+  const pool = showcasePool(), n = pool.length;
+  $("#showcase").hidden = !n;
+  if (!n) return;
+  showIdx = (showIdx + step + n) % n;
+  const c = pool[showIdx], stage = $("#showStage");
+  stage.style.setProperty("--slide", step < 0 ? "-28px" : "28px");
+  const markup = cardHTML(c, "");
+  if (step || stage._markup !== markup){
+    stage.innerHTML = markup;
+    stage._markup = markup;
+  }
+  $("#showCredit").textContent = (c.starter ? "" : "by ") + (c.author || "？");
+  $("#showNumber").textContent = (showIdx + 1) + " / " + n;
+  $("#showControls").hidden = n < 2;
+}
+$("#showControls").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  if (btn.dataset.step){
+    showPaused = true;
+    renderShowcase(Number(btn.dataset.step));
+  } else showPaused = !showPaused;
+  syncShowPlayback();
+});
+lowMotion.addEventListener("change", () => {
+  if (lowMotion.matches){ showPaused = true; syncShowPlayback(); }
+});
+
+// Move the underline between tab centers, even when tabs have different widths.
+function selectTab(buttons, attr, next){
+  const prev = Array.from(buttons).find(b => b.getAttribute(attr) === "true");
+  if (prev && next && prev !== next){
+    const a = prev.getBoundingClientRect(), b = next.getBoundingClientRect();
+    const dx = a.width && b.width && Math.abs(a.top - b.top) < 10 ? a.left + a.width/2 - b.left - b.width/2 : 0;
+    next.style.setProperty("--travel", dx + "px");
+  }
+  buttons.forEach(b => b.setAttribute(attr, String(b === next)));
 }
 function renderHome(){
   $("#meName").textContent = S.name || "Player";
   $("#meAv").innerHTML = myIcon() ? `<img alt="" src="${esc(myIcon())}">` : `<svg width="60%" height="60%" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="#3b4166" stroke-width="2"/><path d="M3.8 21c.8-4.4 4.2-6.6 8.2-6.6s7.4 2.2 8.2 6.6" fill="none" stroke="#3b4166" stroke-width="2" stroke-linecap="round"/></svg>`;
-  if (!$("#showcase").firstChild) renderShowcase(false);
-  if (!showTimer) showTimer = setInterval(() => { if (S.tab !== "home") return; const n = showcasePool().length; if (n > 1){ showIdx = (showIdx + 1) % n; renderShowcase(true); } }, 6000);
+  renderShowcase();
+  syncShowPlayback();
 }
 
 /* ================= tabs ================= */
@@ -93,11 +139,14 @@ function renderRulesKw(){
   const n = $("#rulesKwN"); if (n) n.textContent = `${L.length}こ`;
 }
 function renderAll(){
+  if ($("#dlShade") && (S.tab !== "deck" || S.deckView === "edit")) dlClose();
   { const a = document.getElementById("tutAsk"); if (a) a.hidden = S.tab !== "home" || (typeof G !== "undefined" && !!G); document.body.classList.toggle("has-tutask", !!a && !a.hidden); }
   watchRooms(S.tab === "play" && !G && !!S.db);
   $("#home").hidden = S.tab !== "home"; $("#sheet").hidden = S.tab === "home";
   if (S.tab === "home"){ renderHome(); renderOverlay(); return; }
-  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === S.tab));
+  clearInterval(showTimer);
+  const tabs = document.querySelectorAll("nav.tabs button");
+  selectTab(tabs, "aria-selected", Array.from(tabs).find(b => b.dataset.tab === S.tab));
   for (const t of ["play", "make", "deck", "pack", "trade", "me", "rules"]) $("#tab-" + t).hidden = S.tab !== t;
   if (S.tab === "me") renderMe();
   if (S.tab === "play") renderPlay();
@@ -240,5 +289,5 @@ function syncMakeView(){ const v = S.makeView === "gal" ? "gal" : "draw", mk = d
 function setMakeView(v){ S.makeView = v === "gal" ? "gal" : "draw"; ls.set("cb_makeView", S.makeView); syncMakeView(); }
 // くわしく絞り込む: えらんでいる数を見出しに出す
 function fltMoreSync(key){ const f = S.filt[key] || {}, n = ["fx", "dm", "tag", "attr", "author", "ctr"].filter(k => f[k]).length, el = $("#" + key + "MoreOn"); if (el) el.textContent = n ? `（${n}つ指定中）` : ""; }
-function setCount(key, shown, total){ fltMoreSync(key); const el = $("#" + key + "Count"); if (el) el.textContent = shown === total ? `${total}枚` : `${shown} / ${total}枚`; }
+function setCount(key, shown, total){ if(key==="gal") $("#gaDone").textContent=shown+"件を表示"; fltMoreSync(key); const el = $("#" + key + "Count"); if (el) el.textContent = shown === total ? `${total}枚` : `${shown} / ${total}枚`; }
 

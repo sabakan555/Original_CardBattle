@@ -1,6 +1,22 @@
 /* ================= lobby ================= */
 $("#pname").addEventListener("change", e => { S.name = e.target.value.trim() || "プレイヤー"; e.target.value = S.name; ls.set("cb_name", S.name); saveProfile(); renderAll(); });
 $("#deckSel").addEventListener("change", e => ls.set("cb_deck", e.target.value));
+// 使うデッキは絵を見てえらぶ。えらんだ結果は #deckSel に入れる
+const DECK_TAGS = [["コスト", d => d.mana && !d.mz], ["デュエマ式", d => d.mana && d.mz], ["シールド", d => d.shield && !d.spire], ["上限なし", d => d.nolim], ["マリガン", d => d.mull && !d.spire]];
+function renderDeckPick(opts){
+  const box = $("#deckPick"), cur = $("#deckSel").value, y = box.scrollTop, had = box.contains(document.activeElement);
+  box.innerHTML = opts.map(d => { const on = d.id === cur; return `<button type="button" role="radio" aria-checked="${on}" tabindex="${on ? 0 : -1}" data-pick="${esc(d.id)}"><span class="dp-art" style="${bgUrl(deckKey(d))}"></span><span class="dp-txt"><b>${esc(d.name)}</b><small>${d.cards.length}枚${DECK_TAGS.filter(([, f]) => f(d)).map(([t]) => `<i>${t}</i>`).join("")}</small></span></button>`; }).join("");
+  box.scrollTop = y;
+  if (had){ const b = box.querySelector("[aria-checked=true]"); if (b) b.focus({ preventScroll: true }); }
+}
+function pickDeck(id){ const sel = $("#deckSel"); sel.value = id; sel.dispatchEvent(new Event("change")); renderDeckPick(allDeckOptions()); }
+$("#deckPick").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) pickDeck(b.dataset.pick); });
+$("#deckPick").addEventListener("keydown", e => {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!step) return;
+  const all = [...e.currentTarget.querySelectorAll("[data-pick]")], i = all.indexOf(e.target.closest("[data-pick]")); if (i < 0) return;
+  e.preventDefault(); pickDeck(all[(i + step + all.length) % all.length].dataset.pick);
+  const b = $("#deckPick [aria-checked=true]"); if (b) b.scrollIntoView({ block: "nearest" });
+});
 $("#cpuDeckSel").addEventListener("change", e => ls.set("cb_cpudeck", e.target.value));
 // decks the CPU can play: built-in ones, yours, and everyone else's (ownership doesn't matter for practice)
 function cpuDeckOptions(){ return [...builtinDecks(), ...S.decks.filter(d => d && Array.isArray(d.cards) && d.cards.length)]; }
@@ -40,6 +56,7 @@ function renderPlay(){
   const opts = allDeckOptions(); const want = ls.get("cb_deck", "starter");
   $("#deckSel").innerHTML = opts.map(d => `<option value="${esc(d.id)}">${esc(d.name)}${d.mana && !d.builtin ? (d.mz ? "【デュエマ式】" : "【コスト】") : ""}${d.shield && !d.spire ? "【シールド】" : ""}${d.nolim ? "【上限なし】" : ""}${d.mull && !d.spire ? "【マリガン】" : ""}（${d.cards.length}枚）</option>`).join("");
   $("#deckSel").value = opts.some(d => d.id === want) ? want : "starter";
+  renderDeckPick(opts);
   if (document.activeElement !== $("#cpuDeckSel")) renderCpuDeckSel();
   $("#offlineNote").hidden = !!S.db;
   if (!S.db) $("#offlineNote").innerHTML = esc(S.connecting ? "サーバーに接続中…（10秒ほどかかることがあります）" : (S.connErr ? "⚠ " + S.connErr + "。" : "サーバーにつながっていません。") + "いまはこのブラウザだけに保存され、CPU練習ができます。") + (S.connecting ? "" : ` <button type="button" class="small" data-reconnect>もう一度つなぐ</button>`);

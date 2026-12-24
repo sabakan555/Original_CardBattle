@@ -412,7 +412,7 @@ function sxSummon(st, s, id, picks){
   const mats = [];
   if (x.k === "xyz") L.forEach(i => { const m = p.mz[i]; leaveEquips(st, m); sealsOut(st, m); if (!m.cp) (m.owner && m.owner !== s ? P(st, m.owner).grave : mats).push(m.c); mats.push(...(m.mats || [])); p.mz[i] = null; ev(st, { type: "destroy", s, z: i }); });
   else L.forEach(i => sendToGrave(st, s, i));
-  ev(st, { type: "fusion", s, mats: matIds, c: id, lbl: how + "！" });
+  ev(st, { type: "fusion", kind: x.k, s, mats: matIds, c: id, lbl: how + "！" });
   const z = freeZone(p.mz, p), paid = `${names}を${x.k === "xyz" ? "重ねて" : "墓地へ送って"}`;
   if (sumWin(st, s, id)){
     st.chain = [{ s, c: id, summon: true, special: true, z, ctx: { zone: z }, mats }];

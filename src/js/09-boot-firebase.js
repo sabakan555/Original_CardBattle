@@ -178,6 +178,7 @@ const inviteURL = code => location.origin + location.pathname + "?room=" + encod
 async function boot(){
   buildStarters(); rebuildCards();
   initFilters("gal", () => renderGallery());
+  initArchive();
   initFilters("deck", () => renderDeck());
   initFilters("trade", () => renderTrade());
   S.name = ls.get("cb_name", "") || "プレイヤー";

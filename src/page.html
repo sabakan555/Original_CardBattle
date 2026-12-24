@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#191c33">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,16 +16,37 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Dela+Gothic+One&family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&family=Hachi+Maru+Pop&family=DotGothic16&family=Kaisei+Decol:wght@700&family=Reggae+One&family=Yomogi&family=M+PLUS+Rounded+1c:wght@800&family=WDXL+Lubrifont+JP+N&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=RocknRoll+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rampart+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Train+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stick&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Potta+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darumadrop+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=RocknRoll+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rampart+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Train+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stick&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Potta+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darumadrop+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;600;700&family=Rajdhani:wght@700&family=Zen+Dots&family=Quantico:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" media="(max-width:860px)">
 <style>
 {{STYLE}}</style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 
+<dialog class="studio-library" id="payLibrary" aria-labelledby="payTitle">
+  <header>
+    <div class="al-head"><h2 id="payTitle">使うときのコスト</h2><button type="button" data-pay-close aria-label="閉じる">×</button></div>
+    <input type="search" id="payQuery" placeholder="LP、手札、G・ゼロなど" aria-label="コストを検索" autocomplete="off">
+    <div class="abs-cats" id="payTabs" role="group" aria-label="コストの種類"></div>
+  </header>
+  <div class="library-results" id="payResults"></div>
+  <footer><span id="payCount" aria-live="polite"></span><button type="button" data-pay-close>編集に戻る</button></footer>
+</dialog>
+<dialog class="studio-library" id="abilityLibrary" aria-labelledby="abilityTitle">
+  <header>
+    <div class="al-head"><h2 id="abilityTitle">能力ライブラリ</h2><button type="button" data-al-close aria-label="閉じる">×</button></div>
+    <input type="search" id="absQ" placeholder="能力名や効果で検索" aria-label="能力を検索" autocomplete="off">
+    <div class="abs-cats" id="absCats" role="group" aria-label="能力のカテゴリ"></div>
+    <div id="alHits" role="status"></div>
+  </header>
+  <div class="library-results" id="alResults" aria-label="検索結果"></div>
+  <footer><span id="alCount" aria-live="polite"></span><button type="button" data-al-close>編集に戻る</button></footer>
+</dialog>
 <div id="gate" class="gate" hidden>
   <form class="gate-box" id="gateForm">
-    <h1 class="logo" style="font-size:clamp(28px,5vw,48px)">ORIGINAL  CARD BATTLE</h1>
+    <h1 class="logo" style="font-size:clamp(28px,5vw,48px)">ORIGINAL <em>CARD</em> BATTLE</h1>
     <p>メンバー専用です。合言葉を入れてね。</p>
     <input type="password" id="gateKey" autocomplete="current-password" placeholder="合言葉" aria-label="合言葉">
     <button class="primary" type="submit" id="gateBtn">入る</button>
@@ -33,14 +54,23 @@
   </form>
 </div>
 <section class="home" id="home" hidden>
-  <div class="home-title"><h1 class="logo">ORIGINAL  CARD BATTLE</h1><p class="sub">みんなでカード描いてバトルしようぜの会</p></div>
+  <div class="home-title"><h1 class="logo">ORIGINAL <em>CARD</em> BATTLE</h1><p class="sub">みんなでカード描いてバトルしようぜの会</p></div>
   <nav class="home-menu" aria-label="メニュー">
-    <button class="hbtn" data-go="play" aria-label="Battle（対戦）"><span class="en">Battle</span><span class="jp">対戦</span></button>
-    <button class="hbtn" data-go="make" aria-label="Card（カード工房）"><span class="en">Card</span><span class="jp">カード工房</span></button>
-    <button class="hbtn" data-go="deck" aria-label="Deck（デッキ）"><span class="en">Deck</span><span class="jp">デッキ</span></button>
-    <button class="hbtn" data-go="pack" aria-label="Pack（カードパック）"><span class="en">Pack</span><span class="jp">カードパック</span></button>
+    <button class="hbtn" data-go="play" aria-label="Battle（対戦）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3l4 1 12 13-2 2L4 7z M14 20l6-6m-2 4 3 3M14 8l3-4 4-1-1 4-4 4M4 14l6 6m-4-2-3 3m5-7 2-2"/></svg><span class="en">Battle</span><span class="jp">対戦</span></button>
+    <button class="hbtn" data-go="make" aria-label="Card（カード工房）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 12l10-10 3 3-10 10-4 1zM16 5l3 3"/></svg><span class="en">Card</span><span class="jp">カード工房</span></button>
+    <button class="hbtn" data-go="deck" aria-label="Deck（デッキ）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span class="en">Deck</span><span class="jp">デッキ</span></button>
+    <button class="hbtn" data-go="pack" aria-label="Pack（カードパック）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h14v20H5zM5 5h14M5 19h14M12 8l3 4-3 4-3-4z"/></svg><span class="en">Pack</span><span class="jp">カードパック</span></button>
   </nav>
-  <div class="showcase" id="showcase" aria-live="polite"></div>
+  <div class="showcase" id="showcase" role="group" aria-label="カード紹介">
+    <div class="show-stage" id="showStage"></div>
+    <div class="cap" id="showCredit"></div>
+    <div class="show-controls" id="showControls">
+      <button data-step="-1" aria-label="前のカード">←</button>
+      <span id="showNumber"></span>
+      <button data-step="1" aria-label="次のカード">→</button>
+      <button class="pause" id="showPause" aria-label="自動再生を止める">Ⅱ</button>
+    </div>
+  </div>
   <div class="home-foot">
     <button class="me-chip" data-go="me" title="マイページをひらく"><span class="av" id="meAv"></span><span class="nm" id="meName">Player</span></button>
     <div class="home-acts">
@@ -64,42 +94,67 @@
 </div>
 <div class="sheet" id="sheet">
   <header class="top">
-    <button class="logo-btn" data-go="home" title="タイトルにもどる">ORIGINAL CARD BATTLE<small>みんなでカード描いてバトルしようぜの会</small></button>
+    <button class="logo-btn" data-go="home" title="タイトルにもどる">ORIGINAL <em>CARD</em> BATTLE<small>みんなでカード描いてバトルしようぜの会</small></button>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="play" aria-selected="true">Battle<small>対戦</small></button>
-      <button role="tab" data-tab="make" aria-selected="false">Card<small>カード工房</small></button>
-      <button role="tab" data-tab="deck" aria-selected="false">Deck<small>デッキ</small></button>
-      <button role="tab" data-tab="pack" aria-selected="false">Pack<small>カードパック</small></button>
-      <button role="tab" data-tab="trade" aria-selected="false">Trade<small>交換</small><span class="tbadge" id="tradeBadge" hidden></span></button>
-      <button role="tab" data-tab="me" aria-selected="false">My<small>マイページ</small></button>
-      <button role="tab" data-tab="rules" aria-selected="false">Guide<small>ルール</small></button>
+      <button role="tab" data-tab="play" aria-selected="true" aria-label="対戦（Battle）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /> </svg>
+        <span class="tab-en">Battle</span><small>対戦</small></button>
+      <button role="tab" data-tab="make" aria-selected="false" aria-label="カード工房（Card）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13" /> <path d="m8 6 2-2" /> <path d="m18 16 2-2" /> <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg>
+        <span class="tab-en">Card</span><small><span class="tab-long">カード工房</span><span class="tab-short">工房</span></small></button>
+      <button role="tab" data-tab="deck" aria-selected="false" aria-label="デッキ（Deck）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg>
+        <span class="tab-en">Deck</span><small>デッキ</small></button>
+      <button role="tab" data-tab="pack" aria-selected="false" aria-label="カードパック（Pack）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /> </svg>
+        <span class="tab-en">Pack</span><small><span class="tab-long">カードパック</span><span class="tab-short">パック</span></small></button>
+      <button role="tab" data-tab="trade" aria-selected="false" aria-label="交換（Trade）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /> </svg>
+        <span class="tab-en">Trade</span><small>交換</small><span class="tbadge" id="tradeBadge" hidden></span></button>
+      <button role="tab" data-tab="me" aria-selected="false" aria-label="マイページ（My）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.925 20.056a6 6 0 0 0-11.851.001" /> <circle cx="12" cy="11" r="4" /> <circle cx="12" cy="12" r="10" /> </svg>
+        <span class="tab-en">My</span><small><span class="tab-long">マイページ</span><span class="tab-short">マイ</span></small></button>
+      <button role="tab" data-tab="rules" aria-selected="false" aria-label="ルール（Guide）">
+        <svg class="tab-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>
+        <span class="tab-en">Guide</span><small>ルール</small></button>
     </nav>
   </header>
 
   <!-- PLAY -->
   <section id="tab-play">
     <div id="lobby">
-      <div class="grid2">
-        <div class="box" style="display:flex;flex-direction:column;gap:12px">
-          <h2>対戦のじゅんび</h2>
+      <div class="lobby-grid">
+        <div class="box lb-deck z-pink">
+          <div class="wh"><span class="wh-en" aria-hidden="true">LOADOUT</span><h2>使うデッキ</h2><span class="wh-no" aria-hidden="true">01</span></div>
+          <div id="deckPick" class="deck-pick" role="radiogroup" aria-label="使うデッキ"></div>
+          <select id="deckSel" hidden aria-label="使うデッキ"></select>
+          <div class="row"><button type="button" class="small" data-go="deck">デッキを作る・直す</button></div>
           <label class="f">プレイヤー名<input type="text" id="pname" maxlength="16"></label>
-          <label class="f">使うデッキ<select id="deckSel"></select></label>
-          <div class="row sealed-row"><button type="button" id="btnSealed">📦 開封バトル</button><span class="note">パックを開けて出た40枚だけでデッキを作って対戦（CPUも別のパックを開けます）</span></div>
           <label class="row" style="gap:6px;font-size:13px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="optManual" style="flex:none;margin-top:3px"> 対戦中に「手動で効果を処理」のボタンを出す（LP±・1枚引く・墓地から手札へなど。自由に書いた効果を手で処理するとき用）</label>
-          <div id="offlineNote" class="offline" hidden>サーバーにつながっていないので、オンライン対戦とカードの共有は使えません（config.js の設定を確認してね）。いまはこのブラウザだけに保存され、CPU練習ができます。</div>
         </div>
-        <div class="box" style="display:flex;flex-direction:column;gap:14px">
-          <h2>オンライン対戦</h2>
-          <div class="row"><button class="primary" id="btnCreate">部屋を作る</button><span class="note">部屋一覧に出るので、だれでも入れます</span></div>
-          <label class="row" style="gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" id="roomPrivate"> 部屋一覧に出さない（部屋コードを知ってる人だけ）</label>
-          <div class="row"><input type="text" class="code-in" id="joinCode" maxlength="4" placeholder="ABCD" autocomplete="off"><button id="btnJoin">部屋に入る</button></div>
+        <div class="box lb-online z-blue">
+          <div class="wh"><span class="wh-en" aria-hidden="true">ONLINE</span><h2>オンラインで対戦</h2><span class="wh-no" aria-hidden="true">02</span></div>
+          <div id="offlineNote" class="offline" hidden>サーバーにつながっていないので、オンライン対戦とカードの共有は使えません（config.js の設定を確認してね）。いまはこのブラウザだけに保存され、CPU練習ができます。</div>
+          <div class="lb-two">
+            <div class="lb-way"><h3>部屋を作って待つ</h3>
+              <label class="row" style="gap:6px;font-size:13px;cursor:pointer;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="roomPrivate" style="flex:none;margin-top:3px"> 部屋一覧に出さない（部屋コードを知ってる人だけ）</label>
+              <button class="primary" id="btnCreate">部屋を作る</button></div>
+            <div class="lb-way"><h3>部屋コードで入る</h3>
+              <div class="row"><input type="text" class="code-in" id="joinCode" maxlength="4" placeholder="ABCD" autocomplete="off" aria-label="部屋コード"><button id="btnJoin">部屋に入る</button></div></div>
+          </div>
           <div id="rejoin" class="row" hidden></div>
           <div id="roomList" class="roomlist"></div>
-          <hr style="border:none;border-top:2px dashed var(--line);width:100%;margin:2px 0">
-          <div class="row"><button data-tut="battle">練習バトル（チュートリアル）</button><span class="note">はじめての人はこちら。遊び方を順番に案内します</span></div>
-          <div class="row"><button data-testmode>🧪 テストモード</button><span class="note">好きなカードを手札や場に出して、効果を試せる</span></div>
-          <div class="row"><button id="btnCpu">CPUと練習する</button><span class="note">ルールやカードのお試しに</span></div>
+        </div>
+        <div class="box lb-cpu z-green">
+          <div class="wh"><span class="wh-en" aria-hidden="true">VS CPU</span><h2>CPUと対戦</h2><span class="wh-no" aria-hidden="true">03</span></div>
           <label class="f">CPUが使うデッキ<select id="cpuDeckSel"></select></label>
+          <button class="primary" id="btnCpu">CPUと対戦する</button>
+          <div class="lb-more sealed-row"><button type="button" id="btnSealed">開封バトル</button><span class="note">パックを開けて出た40枚だけでデッキを作って対戦（CPUも別のパックを開けます）</span></div>
+        </div>
+        <div class="box lb-learn z-blue">
+          <div class="wh"><span class="wh-en" aria-hidden="true">TRAINING</span><h2>練習する</h2><span class="wh-no" aria-hidden="true">04</span></div>
+          <div class="lb-more"><button data-tut="battle">チュートリアル</button><span class="note">はじめての人はこちら。遊び方を順番に案内します</span></div>
+          <div class="lb-more"><button data-testmode>テストモード</button><span class="note">好きなカードを手札や場に出して、効果を試せる</span></div>
         </div>
       </div>
     </div>
@@ -109,9 +164,19 @@
 
   <!-- MAKE -->
   <section id="tab-make" hidden>
-    <div class="seg mk-view" id="makeView" role="tablist" aria-label="カード工房とカード図鑑"><button type="button" role="tab" data-mv="draw" aria-pressed="true">カードを描く</button><button type="button" role="tab" data-mv="gal" aria-pressed="false">カード図鑑</button></div>
+    <div class="seg mk-view" id="makeView" role="tablist" aria-label="カード工房とカード図鑑"><button type="button" role="tab" data-mv="draw" aria-pressed="true"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13" /> <path d="m8 6 2-2" /> <path d="m18 16 2-2" /> <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg>カードを描く</button><button type="button" role="tab" data-mv="gal" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 7v10" /> <path d="M6 5v14" /> <rect width="12" height="18" x="10" y="3" rx="2" /> </svg>カード図鑑</button></div>
     <div class="maker">
-      <div class="mk-left"><div class="card editor" id="editCard"><span class="holo-fx" aria-hidden="true"></span><span class="m-gem" aria-hidden="true"></span><div class="c-in">
+      <div class="mk-left">
+        <div class="studio-bar">
+          <span class="studio-label"><b>カード工房</b>CARD STUDIO</span>
+          <div class="studio-lights" role="group" aria-label="作業台の背景光（カードには反映されません）">
+            <button type="button" data-light="mint" style="--light:#72f4d4" aria-label="背景光をミントに変更" title="背景光をミントに変更" aria-pressed="true"></button>
+            <button type="button" data-light="violet" style="--light:#be9dff" aria-label="背景光を紫に変更" title="背景光を紫に変更" aria-pressed="false"></button>
+            <button type="button" data-light="amber" style="--light:#ffb967" aria-label="背景光を琥珀に変更" title="背景光を琥珀に変更" aria-pressed="false"></button>
+            <button type="button" data-light="slate" style="--light:#a4bad4" aria-label="背景光をグレーに変更" title="背景光をグレーに変更" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="card editor" id="editCard"><span class="holo-fx" aria-hidden="true"></span><span class="m-gem" aria-hidden="true"></span><div class="c-in">
         <span class="c-cost" id="mkCostBadge" hidden></span><span class="y-attrs" id="mkAttrY"></span><div class="c-name"><input type="text" id="mkName" maxlength="1000" placeholder="カード名"><span class="c-tribe-n" id="mkTribeN" hidden></span></div>
         <div class="c-art"><span class="c-tribe" id="mkTribe" hidden></span><span class="c-meta" id="mkAttrArt"></span><canvas id="cv" width="560" height="400" aria-label="イラストを描くところ"></canvas><div class="fl-guide" id="flGuide" hidden>ここから下は半透明の文字の欄</div><div class="c-tab" id="mkTab">モンスター</div></div>
         <div class="c-text">
@@ -122,7 +187,8 @@
           <div class="c-atk" id="eqRow" hidden>ATK ± <input type="number" id="mkEq" step="1" value="200"></div>
         </div>
       </div></div>
-      <div class="row" style="justify-content:center"><button type="button" class="small" id="btnPreview" title="保存したときに、図鑑や対戦でどう見えるかを確かめる">👀 完成を見る</button><span id="infRow"><button class="small" id="mkInf" type="button" title="ATKは上限なし。カードのATKの欄に「∞」と打ってもOK">ATKを∞にする</button></span></div>
+      <div class="studio-base" aria-hidden="true"></div>
+      <div class="row" style="justify-content:center"><button type="button" class="small" id="btnPreview" title="保存したときに、図鑑や対戦でどう見えるかを確かめる"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /> </svg>完成を見る</button><span id="infRow"><button class="small" id="mkInf" type="button" title="ATKは上限なし。カードのATKの欄に「∞」と打ってもOK">ATKを∞にする</button></span></div>
       <div class="row" id="mkViewRow" hidden style="justify-content:center;gap:8px"><span class="note">見ているのは：</span><div class="seg" id="mkView"><button data-v="cost" aria-pressed="false">コストデッキ版</button><button data-v="free" aria-pressed="true">コストなし版</button></div></div>
       <p class="note" id="mkViewNote" hidden style="margin:0;max-width:340px;text-align:center">生贄召喚と攻撃の条件は、コストデッキとコストなしデッキで別々に決められます（効果のちがいは「もし：自分がコストデッキを使っている」で）</p>
       </div>
@@ -140,13 +206,13 @@
             <div class="seg" id="mkTwSide" role="group" aria-label="どちらの効果を作る"><button type="button" data-tw="mon" aria-pressed="true">モンスター側の効果</button><button type="button" data-tw="sp" aria-pressed="false">魔法側の効果</button></div>
             <p class="note" style="margin:0">手札から、モンスターとして出すか、魔法として使うか選べる。「魔法側の効果」を押すと、効果の欄で魔法側の効果を作れる（「モンスター側の効果」で戻る）。魔法として使ったあとはカードごと墓地へ</p>
           </div></div>
-        <div id="mkCostWrap"><h3>コスト</h3><div class="row" style="gap:8px 14px;flex-wrap:wrap;align-items:center"><div class="seg" id="mkMode"><button data-m="normal" aria-pressed="true">コストなし</button><button data-m="cost" aria-pressed="false">コストあり</button><button data-m="both" aria-pressed="false">どちらでも</button><button data-m="zone" aria-pressed="false">デュエマ式</button></div><label class="row" id="costRow" style="gap:8px;font-weight:700" hidden>マナ<select id="mkCost"></select></label></div>
+        <details id="mkCostWrap"><summary><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /> </svg>コスト・属性・レベル<span id="studioCost"></span></summary><div class="row" style="gap:8px 14px;flex-wrap:wrap;align-items:center"><div class="seg" id="mkMode"><button data-m="normal" aria-pressed="true">コストなし</button><button data-m="cost" aria-pressed="false">コストあり</button><button data-m="both" aria-pressed="false">どちらでも</button><button data-m="zone" aria-pressed="false">デュエマ式</button></div><label class="row" id="costRow" style="gap:8px;font-weight:700" hidden>マナ<select id="mkCost"></select></label></div>
           <p class="note" id="modeNote" style="margin:4px 0 0"></p>
           <div class="lv-attr" id="lvAttrBox">
             <div class="row" id="lvRow"><b style="font-size:13px">レベル</b><input type="number" id="mkLv" min="0" max="12" step="1" value="0" style="width:64px" aria-label="レベル"><span class="note">0ならなし</span><label class="row" id="lvTribLbl" style="gap:4px;font-size:13px;cursor:pointer"><input type="checkbox" id="mkLvTrib" checked> レベルで生贄の数を決める（5〜6は1体・7以上は2体）</label></div>
             <div class="row"><b style="font-size:13px">属性</b><div class="attr-pick" id="mkAttrPick"></div><button type="button" class="small ghost" id="attrNewBtn">＋ 属性を作る</button><label class="row" style="gap:4px;font-size:13px;cursor:pointer"><input type="checkbox" id="mkAttrHide"> カードに属性のマークを出さない</label></div>
             <div class="row" id="attrNewRow" hidden><input type="text" id="attrNewName" maxlength="10" placeholder="属性の名前（例: 雷）" style="width:150px"><input type="color" id="attrNewColor" value="#9b59b6" aria-label="属性の色"><input type="text" id="attrNewMark" maxlength="2" placeholder="マークの字" style="width:84px" aria-label="マークの字（1字）"><input type="text" id="attrNewRuby" maxlength="8" placeholder="ふりがな" style="width:90px" aria-label="ふりがな"><button type="button" class="small primary" id="attrNewOk">作る</button><span class="note">作った属性は、このカードを保存すると、みんなの工房の一覧にも出ます</span></div>
-          </div></div>
+          </div></details>
         <details class="mk-sec" id="secSpOpt" hidden><summary><span class="mk-st" id="secSpOptTitle">魔法の細かい設定</span><span class="mk-sum" id="sumSpOpt"></span></summary><div class="fxform sp-opts">
         <label class="row" id="quickRow" hidden style="gap:6px;font-weight:700;cursor:pointer"><input type="checkbox" id="mkQuick"> 速攻魔法（相手のターンにも使える）</label>
         <label class="row" id="whenRow" hidden style="gap:6px;font-weight:700;flex-wrap:wrap">発動タイミング<select id="mkWhen" aria-label="発動タイミング"><option value="">いつでも</option><option value="attacked">相手が攻撃してきたとき</option><option value="oppSummon">相手がモンスターを召喚・特殊召喚したとき</option><option value="oppUse">相手がカードを発動したとき</option><option value="oppEnd">相手のターンの終わり</option></select><span class="note" style="font-weight:400">決めると、そのときにしか発動できない</span></label>
@@ -159,18 +225,18 @@
         <div class="row" id="spOptRow" hidden style="gap:6px 16px;flex-wrap:wrap;align-items:center;font-weight:700"><label class="row" id="flashLbl" style="gap:6px;cursor:pointer"><input type="checkbox" id="mkFlash"> フラッシュバック（墓地からもう1回使える。使ったら廃棄）</label><label class="row" style="gap:6px">キッカー<input type="number" id="mkKick" min="0" max="99" step="1" value="0" style="width:64px">マナ<span class="muted" style="font-size:13px;font-weight:400">0ならなし。コストデッキで多く払うと「もし：キッカーを払った」が成立</span></label><label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" id="mkKickAuto"> エンハンス（払えるときは自動で払う）</label></div>
         </div></details>
         <div class="mk-tabs" id="mkTabs" role="tablist">
-          <button data-pane="draw" aria-pressed="true">絵</button><button data-pane="look" aria-pressed="false">見た目</button><button data-pane="fx" aria-pressed="false">効果・能力</button><button data-pane="deck" aria-pressed="false">デッキ</button>
+          <button data-pane="draw" aria-pressed="true"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 10 3 3" /> <path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z" /> <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031" /> </svg>絵</button><button data-pane="look" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg>見た目</button><button data-pane="fx" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg>効果・能力</button><button data-pane="deck" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg>デッキ</button>
         </div>
 
         <div class="mk-pane" data-pane="draw">
-          <div><h3>ペンの色</h3><div class="swatches" id="swatches"></div></div>
+          <div><div class="ink-title"><h3>ペンの色</h3><label class="custom-ink"><input type="color" value="#1e2328" id="studioInk" aria-label="ペンの色を自由に選択"><span id="studioHex">#1E2328</span></label></div><div class="swatches" id="swatches"></div></div>
           <div><h3>太さ</h3><div class="seg" id="sizes"></div></div>
-          <div class="row">
-            <button class="small" id="btnErase" aria-pressed="false">消しゴム</button>
-            <button class="small" id="btnUndo">1つ戻す</button>
+          <div class="row studio-actions">
+            <button class="small" id="btnErase" aria-pressed="false"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /> <path d="m5.082 11.09 8.828 8.828" /> </svg>消しゴム</button>
+            <button class="small" id="btnUndo"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /> </svg>1つ戻す</button>
             <button class="small danger" id="btnClear">ぜんぶ消す</button>
-            <button class="small primary" id="btnBigDraw" type="button">大きく描く</button>
-            <span class="btn filebtn small" style="box-shadow:0 2px 0 var(--ink);padding:3px 10px;font-size:13px;border-radius:9px">写真を読みこむ<input type="file" id="mkFile" accept="image/*"></span>
+            <button class="small primary" id="btnBigDraw" type="button"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 15 6 6" /> <path d="m15 9 6-6" /> <path d="M21 16v5h-5" /> <path d="M21 8V3h-5" /> <path d="M3 16v5h5" /> <path d="m3 21 6-6" /> <path d="M3 8V3h5" /> <path d="M9 9 3 3" /> </svg>大きく描く</button>
+            <label class="btn filebtn small"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </svg>画像を読み込む<input type="file" id="mkFile" accept="image/*"></label>
             <button class="small" id="phEdit" hidden>写真の位置を変える</button>
           </div>
           <div class="fxform" id="photoPanel" hidden>
@@ -185,6 +251,7 @@
         <div class="mk-pane" data-pane="look" hidden>
           <div class="row" id="skinRow" style="gap:6px;align-items:center;flex-wrap:wrap"><b style="font-size:13px">スキン</b><select id="mkSkin" aria-label="スキン"></select><input type="text" id="mkSkinName" maxlength="20" placeholder="スキンの名前" style="width:130px" hidden><button type="button" class="small ghost danger" id="mkSkinDel" hidden>このスキンを消す</button><span class="note">同じカードの別の見た目（絵・枠・キャラ・色）。デッキ編集でえらべます</span></div>
           <label class="f">カードの枠<select id="mkFrame"><option value="">ふつう</option><option value="socra">ソクラテスラ（紙っぽい・矢印の名前）</option><option value="spire">スパイア風（宝石のコスト・リボンの名前）</option><option value="mtg">MTG風（石の枠・名前とタイプの帯）</option><option value="future">近未来（白黒のメカっぽい枠）</option><option value="ygo">遊戯王風（モンスター・魔法・罠で色が変わる・コストは星）</option><option value="dm">デュエマ旧枠風（石の枠・魔法と罠はアーチの絵）</option><option value="dot">ドット風（ピクセルの枠・種類ごとに色がかわる）</option></select></label>
+          <div id="frameShelf" role="group" aria-label="枠を選ぶ"></div>
           <label class="f" id="spcRow" hidden>キャラ（枠の色）<select id="mkSpc"><option value="">アイアンクラッド（赤）</option><option value="silent">サイレント（緑）</option></select></label>
           <label class="f" id="rarityRow" hidden>レアリティ（リボンの色）<select id="mkRarity"><option value="common">コモン（鉄色）</option><option value="uncommon">アンコモン（青緑）</option><option value="rare">レア（金）</option></select></label>
           <label class="row" style="gap:6px;font-weight:700;cursor:pointer"><input type="checkbox" id="mkFrameless"> 半フレームレス（絵を下の文字の欄まで広げる）</label>
@@ -203,46 +270,67 @@
         <div class="mk-pane" data-pane="fx" hidden>
           <div class="row" id="fxModeRow"><div class="seg" id="mkFxMode"><button type="button" data-m="easy" aria-pressed="true">かんたん</button><button type="button" data-m="pro" aria-pressed="false">こだわり</button></div><span class="note" id="fxModeNote"></span></div>
           <details class="mk-sec" id="useCondRow">
-            <summary><span class="mk-st">発動コスト（発動できる条件）</span><span class="mk-sum" id="sumUseCond">なし</span></summary>
+            <summary><span class="mk-st">発動コスト</span><span class="mk-sum" id="sumUseCond">なし</span></summary>
             <div class="fxform cost-box">
-              <p class="note">すべての条件を満たすと使えます。カードは消費しません。召喚・装備・発動に適用され、コスト0で使う場合も必要です。</p>
+              <p class="note"><strong>条件を確認</strong>　すべて満たすと使えます。カードは消費しません。召喚・装備・発動時はコスト0でも必要です。</p>
               <div id="mkUseConds"></div>
               <button type="button" class="small" id="mkUseCondAdd">＋ 発動条件を追加</button>
             </div>
           </details>
-          <details class="mk-sec pro-only" id="payRow">
-            <summary><span class="mk-st">使うときのコスト（追加コスト）</span><span class="mk-sum" id="sumCost"></span></summary>
+          <details class="mk-sec" id="payRow">
+            <summary><span class="mk-st">使うときのコスト</span><span class="mk-sum" id="sumCost"></span></summary>
             <div class="fxform cost-box">
-              <div class="cost-grp"><div class="cost-gh">払うもの <span class="note">（0ならなし。払えないと使えない）</span></div>
-                <div class="cost-line"><span class="cost-k">LP</span><div class="cost-in"><input type="number" id="mkPayLp" min="0" step="10" value="0" style="width:84px" aria-label="払うLP"><span>払う</span></div></div>
-                <div class="cost-line"><span class="cost-k">手札</span><div class="cost-in"><input type="number" id="mkPayDisc" min="0" max="5" step="1" value="0" style="width:56px" aria-label="捨てる枚数"><span>枚捨てる</span><label class="row" style="gap:4px;cursor:pointer"><input type="checkbox" id="mkPayDiscAll">全部</label><span class="note">タグ</span><input type="text" id="mkPayDiscTag" list="tagNames" maxlength="40" placeholder="なんでも" style="width:96px" aria-label="捨てるカードのタグ"></div></div>
+              <p class="note"><strong>追加の支払い</strong>　払えないと使えません。コストの軽減や特殊な出し方もここで設定できます。</p>
+              <div class="cost-grp"><div class="cost-gh">支払い</div>
+                <div class="cost-line pay-lp"><span class="cost-k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 5.5C18.2 3 14 3 12 6 10 3 5.8 3 3.5 5.5S1 12 12 21C23 12 23 8 20.5 5.5ZM2 12H8L10 9 13 15 15 12H22"/></svg>LP</span><div class="cost-in"><input type="number" id="mkPayLp" min="0" step="10" value="0" style="width:84px" aria-label="払うLP"><span>払う</span></div></div>
+                <div class="cost-line"><span class="cost-k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 18 2 7 9 4M10 3H22V20H10Z M13 7H19"/></svg>手札</span><div class="cost-in"><input type="number" id="mkPayDisc" min="0" max="5" step="1" value="0" style="width:56px" aria-label="捨てる枚数"><span>枚捨てる</span><label class="row" style="gap:4px;cursor:pointer"><input type="checkbox" id="mkPayDiscAll">全部</label><span class="note">タグ</span><input type="text" id="mkPayDiscTag" list="tagNames" maxlength="40" placeholder="なんでも" style="width:96px" aria-label="捨てるカードのタグ"></div></div>
                 <div class="cost-line"><span class="cost-k">最大マナ</span><div class="cost-in"><input type="number" id="mkPayMax" min="0" max="5" step="1" value="0" style="width:56px" aria-label="減らす最大マナ"><span>減らす</span></div></div>
                 <div class="cost-line"><span class="cost-k">カウンター</span><div class="cost-in"><select id="mkPayCtrW" aria-label="どこのカウンター"><option value="me">自分の</option><option value="field">自分のモンスターの</option></select><select id="mkPayCtr" aria-label="カウンター"></select><input type="number" id="mkPayCtrN" min="0" max="99" step="1" value="0" style="width:56px" aria-label="取り除く数"><span>個取り除く</span></div></div>
               </div>
               <div class="cost-grp"><div class="cost-gh">コストが下がる・タダになる</div>
-                <div class="cost-line" id="strigRow"><span class="cost-k">S・トリガー</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkStrig">直接攻撃されるとき、山札の一番上にあればダメージ前にタダで使う</label><span class="note">モンスターは召喚、魔法・罠は発動</span></div></div>
+                <div class="cost-line" id="strigRow"><span class="cost-k">S・トリガー</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkStrig">直接攻撃されるとき、山札の一番上にあればダメージ前にタダで使う</div><span class="note">モンスターは召喚、魔法・罠は発動</span></div></div>
                 <div class="cost-line"><span class="cost-k">スペルブースト</span><div class="cost-in"><span>魔法を使うたびにコスト−</span><input type="number" id="mkSbCost" min="0" max="20" step="1" value="0" style="width:56px" aria-label="下がる数"><span class="note">手札にある間・0ならなし</span></div></div>
-                <div class="cost-line"><span class="cost-k">G・ゼロ</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkGz">あれば0コスト</label><span class="cost-sub" data-sub="mkGz"><select id="mkGzWhere" aria-label="どこに"><option value="field">自分の場に</option><option value="grave">自分の墓地に</option><option value="hand">自分の手札に</option><option value="none">条件なし（いつでも）</option></select><select id="mkGzMatch" class="gz-c" aria-label="合わせ方"><option value="tag">タグ</option><option value="exact">カード名</option><option value="part">名前に入る文字</option></select><input type="text" id="mkGzName" class="gz-c" list="tagNames" maxlength="40" placeholder="例: 竜" style="width:96px" aria-label="タグか名前"><input type="number" id="mkGzCnt" class="gz-c" min="1" max="20" value="1" style="width:52px" aria-label="枚数"><span class="gz-c">枚以上</span></span></div></div>
-                <div class="cost-line"><span class="cost-k">マスターG・G・G</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkMgg">手札が少なければ0コスト</label><span class="cost-sub" data-sub="mkMgg"><span>手札がこのカードをふくめて</span><input type="number" id="mkMggN" min="1" max="10" value="1" style="width:52px" aria-label="手札の枚数"><span>枚以下</span><span class="note">1なら「このカードだけ」</span></span></div></div>
-                <div class="cost-line"><span class="cost-k">探査</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkDelve">墓地を除外してコストを下げる</label><span class="note">払いきれないぶん、1枚につき−1</span></div></div>
+                <div class="cost-line"><span class="cost-k">G・ゼロ</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkGz">あれば0コスト</div><span class="cost-sub" data-sub="mkGz"><select id="mkGzWhere" aria-label="どこに"><option value="field">自分の場に</option><option value="grave">自分の墓地に</option><option value="hand">自分の手札に</option><option value="none">条件なし（いつでも）</option></select><select id="mkGzMatch" class="gz-c" aria-label="合わせ方"><option value="tag">タグ</option><option value="exact">カード名</option><option value="part">名前に入る文字</option></select><input type="text" id="mkGzName" class="gz-c" list="tagNames" maxlength="40" placeholder="例: 竜" style="width:96px" aria-label="タグか名前"><input type="number" id="mkGzCnt" class="gz-c" min="1" max="20" value="1" style="width:52px" aria-label="枚数"><span class="gz-c">枚以上</span></span></div></div>
+                <div class="cost-line"><span class="cost-k">マスターG・G・G</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkMgg">手札が少なければ0コスト</div><span class="cost-sub" data-sub="mkMgg"><span>手札がこのカードをふくめて</span><input type="number" id="mkMggN" min="1" max="10" value="1" style="width:52px" aria-label="手札の枚数"><span>枚以下</span><span class="note">1なら「このカードだけ」</span></span></div></div>
+                <div class="cost-line"><span class="cost-k">探査</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkDelve">墓地を除外してコストを下げる</div><span class="note">払いきれないぶん、1枚につき−1</span></div></div>
               </div>
               <div class="cost-grp" id="costSpGrp"><div class="cost-gh">特別な出し方</div>
-                <div class="cost-line" id="revGLine"><span class="cost-k">逆転劇</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkRevG">直接攻撃されたら手札からタダで</label><span class="cost-sub" data-sub="mkRevG"><span>次のターンにマナを</span><input type="number" id="mkRevGN" min="0" max="20" value="3" style="width:52px" aria-label="あとで払うマナ"><span>払う</span><span class="note">払えないと負け</span></span></div></div>
-                <div class="cost-line" id="dmEvoLine"><span class="cost-k">進化</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkDmEvo">モンスターの上に重ねて召喚</label><span class="cost-sub" data-sub="mkDmEvo"><select id="mkDmEvoMatch" aria-label="進化元の合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkDmEvoName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="進化元のタグか名前"><span>のモンスターから</span></span></div></div>
-                <div class="cost-line" id="mugLine"><span class="cost-k">無月の門</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkMug">仲間が出たら、重ねてタダで召喚</label><span class="cost-sub" data-sub="mkMug"><select id="mkMugMatch" aria-label="重ねるカードの合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkMugName" list="tagNames" maxlength="40" value="魔導具" placeholder="例: 魔導具" style="width:96px" aria-label="重ねるカードのタグか名前"><span>の、場</span><input type="number" id="mkMugF" min="0" max="5" value="2" style="width:48px" aria-label="場から選ぶ数"><span>体＋墓地</span><input type="number" id="mkMugG" min="0" max="10" value="2" style="width:48px" aria-label="墓地から選ぶ数"><span>枚</span></span></div></div>
-                <div class="cost-line" id="revoLine"><span class="cost-k">革命チェンジ</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkRevo">攻撃するモンスターと入れかえ</label><span class="cost-sub" data-sub="mkRevo"><select id="mkRevoMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkRevoName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスター</span></span></div></div>
+                <div class="cost-line" id="revGLine"><span class="cost-k">逆転劇</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkRevG">直接攻撃されたら手札からタダで</div><span class="cost-sub" data-sub="mkRevG"><span>次のターンにマナを</span><input type="number" id="mkRevGN" min="0" max="20" value="3" style="width:52px" aria-label="あとで払うマナ"><span>払う</span><span class="note">払えないと負け</span></span></div></div>
+                <div class="cost-line" id="dmEvoLine"><span class="cost-k">進化</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkDmEvo">モンスターの上に重ねて召喚</div><span class="cost-sub" data-sub="mkDmEvo"><select id="mkDmEvoMatch" aria-label="進化元の合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkDmEvoName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="進化元のタグか名前"><span>のモンスターから</span></span></div></div>
+                <div class="cost-line" id="mugLine"><span class="cost-k">無月の門</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkMug">仲間が出たら、重ねてタダで召喚</div><span class="cost-sub" data-sub="mkMug"><select id="mkMugMatch" aria-label="重ねるカードの合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkMugName" list="tagNames" maxlength="40" value="魔導具" placeholder="例: 魔導具" style="width:96px" aria-label="重ねるカードのタグか名前"><span>の、場</span><input type="number" id="mkMugF" min="0" max="5" value="2" style="width:48px" aria-label="場から選ぶ数"><span>体＋墓地</span><input type="number" id="mkMugG" min="0" max="10" value="2" style="width:48px" aria-label="墓地から選ぶ数"><span>枚</span></span></div></div>
+                <div class="cost-line" id="revoLine"><span class="cost-k">革命チェンジ</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkRevo">攻撃するモンスターと入れかえ</div><span class="cost-sub" data-sub="mkRevo"><select id="mkRevoMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkRevoName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスター</span></span></div></div>
               </div>
               <div class="cost-grp" id="costMoreGrp"><div class="cost-gh">そのほかの使い方</div>
-                <div class="cost-line" id="cycleLine"><span class="cost-k">サイクリング</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkCycle">手札から捨てて1枚引ける</label><span class="cost-sub" data-sub="mkCycle"><span>マナ</span><input type="number" id="mkCycleN" min="0" max="20" value="1" style="width:52px" aria-label="サイクリングのマナ"><span class="note">マナのないデッキではタダ</span></span></div></div>
-                <div class="cost-line" id="invadeLine"><span class="cost-k">侵略</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkInvade">攻撃するモンスターの上に重ねて出る</label><span class="cost-sub" data-sub="mkInvade"><select id="mkInvadeMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkInvadeName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスターが攻撃するとき</span><span class="note">どこから：</span><label class="row" style="gap:4px"><input type="checkbox" id="mkInvH" checked>手札</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvG">墓地</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvM">マナゾーン</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvF">場</label><span class="note">手札以外もえらぶとS級侵略</span></span></div></div>
-                <div class="cost-line" id="achLine"><span class="cost-k">アタック・チャンス</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkAch">攻撃するとき、手札からタダで使える</label><span class="cost-sub" data-sub="mkAch"><select id="mkAchMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkAchName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスターが攻撃するとき</span></span></div></div>
-                <div class="cost-line" id="gsumLine"><span class="cost-k">墓地から出る</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkGSum">墓地からマナを払って特殊召喚できる</label><span class="cost-sub" data-sub="mkGSum"><span>マナ</span><input type="number" id="mkGSumN" min="0" max="20" value="3" style="width:52px" aria-label="墓地から出すマナ"></span></div></div>
-                <div class="cost-line" id="crystLine"><span class="cost-k">結晶</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkCryst">安く置いて、時間がたつと場に出る</label><span class="cost-sub" data-sub="mkCryst"><span>マナ</span><input type="number" id="mkCrystN" min="0" max="20" value="1" style="width:52px" aria-label="結晶のマナ"><span>で魔法・罠ゾーンに置き、カウントダウン</span><input type="number" id="mkCrystK" min="1" max="9" value="2" style="width:52px" aria-label="カウントダウン"></span></div></div>
-                <div class="cost-line" id="cdLine"><span class="cost-k">カウントダウン</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkCd">自分のターンのはじめに1減り、0で破壊</label><span class="cost-sub" data-sub="mkCd"><input type="number" id="mkCdK" min="1" max="9" value="3" style="width:52px" aria-label="カウントダウン"><span class="note">0になったときの効果は「いつ：カウントダウンが0になったとき」</span></span></div></div>
-                <div class="cost-line" id="psyLine"><span class="cost-k">超次元</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkPsy">EXデッキに入り、場を離れるとEXデッキに戻る</label></div></div>
-                <div class="cost-line" id="taxLine"><span class="cost-k">コスト増加</span><div class="cost-in"><label class="row cost-on"><input type="checkbox" id="mkTax">場にある間、相手のカードのコストが上がる</label><span class="cost-sub" data-sub="mkTax"><span>相手の</span><select id="mkTaxWhat" aria-label="どのカード"><option value="any">カード</option><option value="magic">魔法</option><option value="monster">モンスター</option><option value="trap">罠</option></select><span>のコスト+</span><input type="number" id="mkTaxN" min="1" max="9" value="1" style="width:52px" aria-label="上がる数"></span></div></div>
+                <div class="cost-line" id="cycleLine"><span class="cost-k">サイクリング</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkCycle">手札から捨てて1枚引ける</div><span class="cost-sub" data-sub="mkCycle"><span>マナ</span><input type="number" id="mkCycleN" min="0" max="20" value="1" style="width:52px" aria-label="サイクリングのマナ"><span class="note">マナのないデッキではタダ</span></span></div></div>
+                <div class="cost-line" id="invadeLine"><span class="cost-k">侵略</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkInvade">攻撃するモンスターの上に重ねて出る</div><span class="cost-sub" data-sub="mkInvade"><select id="mkInvadeMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkInvadeName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスターが攻撃するとき</span><span class="note">どこから：</span><label class="row" style="gap:4px"><input type="checkbox" id="mkInvH" checked>手札</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvG">墓地</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvM">マナゾーン</label><label class="row" style="gap:4px"><input type="checkbox" id="mkInvF">場</label><span class="note">手札以外もえらぶとS級侵略</span></span></div></div>
+                <div class="cost-line" id="achLine"><span class="cost-k">アタック・チャンス</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkAch">攻撃するとき、手札からタダで使える</div><span class="cost-sub" data-sub="mkAch"><select id="mkAchMatch" aria-label="合わせ方"><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="exact">名前がぴったり</option></select><input type="text" id="mkAchName" list="tagNames" maxlength="40" placeholder="例: ドラゴン" style="width:96px" aria-label="タグか名前"><span>のモンスターが攻撃するとき</span></span></div></div>
+                <div class="cost-line" id="gsumLine"><span class="cost-k">墓地から出る</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkGSum">墓地からマナを払って特殊召喚できる</div><span class="cost-sub" data-sub="mkGSum"><span>マナ</span><input type="number" id="mkGSumN" min="0" max="20" value="3" style="width:52px" aria-label="墓地から出すマナ"></span></div></div>
+                <div class="cost-line" id="crystLine"><span class="cost-k">結晶</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkCryst">安く置いて、時間がたつと場に出る</div><span class="cost-sub" data-sub="mkCryst"><span>マナ</span><input type="number" id="mkCrystN" min="0" max="20" value="1" style="width:52px" aria-label="結晶のマナ"><span>で魔法・罠ゾーンに置き、カウントダウン</span><input type="number" id="mkCrystK" min="1" max="9" value="2" style="width:52px" aria-label="カウントダウン"></span></div></div>
+                <div class="cost-line" id="cdLine"><span class="cost-k">カウントダウン</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkCd">自分のターンのはじめに1減り、0で破壊</div><span class="cost-sub" data-sub="mkCd"><input type="number" id="mkCdK" min="1" max="9" value="3" style="width:52px" aria-label="カウントダウン"><span class="note">0になったときの効果は「いつ：カウントダウンが0になったとき」</span></span></div></div>
+                <div class="cost-line" id="psyLine"><span class="cost-k">超次元</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkPsy">EXデッキに入り、場を離れるとEXデッキに戻る</div></div></div>
+                <div class="cost-line" id="taxLine"><span class="cost-k">コスト増加</span><div class="cost-in"><div class="row cost-on"><input type="checkbox" id="mkTax">場にある間、相手のカードのコストが上がる</div><span class="cost-sub" data-sub="mkTax"><span>相手の</span><select id="mkTaxWhat" aria-label="どのカード"><option value="any">カード</option><option value="magic">魔法</option><option value="monster">モンスター</option><option value="trap">罠</option></select><span>のコスト+</span><input type="number" id="mkTaxN" min="1" max="9" value="1" style="width:52px" aria-label="上がる数"></span></div></div>
               </div>
+              <button type="button" id="openCosts" aria-haspopup="dialog" aria-controls="payLibrary">＋ コスト・使い方を追加</button>
               <p class="note" style="margin:0">起動効果だけのコストは、効果ブロックの「コスト」で決められます</p>
+            </div>
+          </details>
+          <details class="mk-sec" id="secAbs" open>
+            <summary><span class="mk-st" id="secAbsTitle">能力</span><span class="mk-sum" id="sumAbs"></span></summary>
+            <div class="fxform" id="absBox">
+              <div class="abs-list" id="mkAbsCard">
+                <label data-cat="card"><input type="checkbox" id="mkStartOnField"> ゲーム開始時に場へ置く（空きがなければ山札・EXデッキに残す）</label>
+                <label data-cat="card"><input type="checkbox" id="mkCannotLeave"> 場から離れない（破壊・手札戻し・除外・生贄でも場に残る）</label>
+                <label data-cat="card"><input type="checkbox" id="mkNoNeg"> 打ち消されない（このカードの発動・召喚は、打ち消し・跳ね返しで無効にされない）</label>
+                <label data-cat="card"><input type="checkbox" id="mkInnate"> 天賦（ゲーム開始時と自分のターンのはじめ、山札にあれば一番上に置く）</label>
+                <label data-cat="card"><input type="checkbox" id="mkRetain"> 保留（ターンの終わりに手札から捨てられない・スパイアデッキ）</label>
+                <label data-cat="card"><input type="checkbox" id="mkEthereal"> エセリアル（ターンの終わりに手札にあると廃棄される）</label>
+                <label data-cat="card"><input type="checkbox" id="mkCascade"> 続唱（コストを払って使ったとき、山札からコストが小さいカードを1枚タダで使える・コストデッキ用）<select id="mkCascT" aria-label="続唱でめくって使えるもの" style="margin-left:6px"><option value="all">モンスターと魔法（すべて）</option><option value="monster">モンスターだけ</option><option value="magic">魔法だけ</option></select></label>
+                <label data-cat="card" data-q="ゆうごう 融合 ふゅーじょん シャドバ"><input type="checkbox" id="mkHf"> フュージョン（シャドバの融合風・EXデッキの「融合モンスター」とは別・手札のこのカードに、ほかの手札をフュージョンできる・モンスターと魔法）<select id="mkHfM" aria-label="フュージョンできるカード" hidden><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="name">名前がぴったり</option><option value="monster">モンスターなら何でも</option><option value="magic">魔法なら何でも</option><option value="any">どのカードでも</option></select><input type="text" id="mkHfW" list="tagNames" maxlength="40" placeholder="タグ・名前" aria-label="フュージョンできるカードの名前・タグ" style="width:120px" hidden></label>
+                <label data-cat="card"><input type="checkbox" id="mkSly"> スライ／マッドネス（手札から捨てられたら、タダで使う・モンスターは特殊召喚）</label>
+              </div>
+              <h3 style="margin:0" id="absHead" hidden>能力</h3>
+              <div class="abs-list" id="mkAbs"></div>
+              <button type="button" id="openAbilities" aria-haspopup="dialog" aria-controls="abilityLibrary">＋ 能力を追加</button>
             </div>
           </details>
           <details class="mk-sec" id="secFx" open>
@@ -280,26 +368,6 @@
               </details>
               <datalist id="cardNames"></datalist><datalist id="tagNames"></datalist>
               <p class="note" style="margin:0">カードに自由に書いた効果は、これまでどおりバトル中に手動ボタンで処理します。</p>
-            </div>
-          </details>
-          <details class="mk-sec" id="secAbs">
-            <summary><span class="mk-st" id="secAbsTitle">能力</span><span class="mk-sum" id="sumAbs"></span></summary>
-            <div class="fxform" id="absBox">
-              <div class="abs-tools"><input type="search" id="absQ" placeholder="能力をさがす（例: 攻撃・破壊・成長）" aria-label="能力をさがす"><div class="abs-cats" id="absCats"></div></div>
-              <div class="abs-list" id="mkAbsCard">
-                <label data-cat="card"><input type="checkbox" id="mkStartOnField"> ゲーム開始時に場へ置く（空きがなければ山札・EXデッキに残す）</label>
-                <label data-cat="card"><input type="checkbox" id="mkCannotLeave"> 場から離れない（破壊・手札戻し・除外・生贄でも場に残る）</label>
-                <label data-cat="card"><input type="checkbox" id="mkNoNeg"> 打ち消されない（このカードの発動・召喚は、打ち消し・跳ね返しで無効にされない）</label>
-                <label data-cat="card"><input type="checkbox" id="mkInnate"> 天賦（ゲーム開始時と自分のターンのはじめ、山札にあれば一番上に置く）</label>
-                <label data-cat="card"><input type="checkbox" id="mkRetain"> 保留（ターンの終わりに手札から捨てられない・スパイアデッキ）</label>
-                <label data-cat="card"><input type="checkbox" id="mkEthereal"> エセリアル（ターンの終わりに手札にあると廃棄される）</label>
-                <label data-cat="card"><input type="checkbox" id="mkCascade"> 続唱（コストを払って使ったとき、山札からコストが小さいカードを1枚タダで使える・コストデッキ用）<select id="mkCascT" aria-label="続唱でめくって使えるもの" style="margin-left:6px"><option value="all">モンスターと魔法（すべて）</option><option value="monster">モンスターだけ</option><option value="magic">魔法だけ</option></select></label>
-                <label data-cat="card" data-q="ゆうごう 融合 ふゅーじょん シャドバ"><input type="checkbox" id="mkHf"> フュージョン（シャドバの融合風・EXデッキの「融合モンスター」とは別・手札のこのカードに、ほかの手札をフュージョンできる・モンスターと魔法）<select id="mkHfM" aria-label="フュージョンできるカード" hidden><option value="tag">タグ</option><option value="part">名前に入る文字</option><option value="name">名前がぴったり</option><option value="monster">モンスターなら何でも</option><option value="magic">魔法なら何でも</option><option value="any">どのカードでも</option></select><input type="text" id="mkHfW" list="tagNames" maxlength="40" placeholder="タグ・名前" aria-label="フュージョンできるカードの名前・タグ" style="width:120px" hidden></label>
-                <label data-cat="card"><input type="checkbox" id="mkSly"> スライ／マッドネス（手札から捨てられたら、タダで使う・モンスターは特殊召喚）</label>
-              </div>
-              <h3 style="margin:0" id="absHead" hidden>能力</h3>
-              <div class="abs-list" id="mkAbs"></div>
-              <p class="note" id="absNone" hidden style="margin:0">見つかりませんでした</p>
             </div>
           </details>
           <details class="mk-sec" id="secEq">
@@ -349,8 +417,8 @@
             <summary><span class="mk-st">切り札の演出（カットイン）</span><span class="mk-sum" id="sumAce"></span></summary>
             <div class="fxform">
               <label class="row" style="gap:6px;font-weight:700;flex-wrap:wrap">演出が出るとき<select id="mkAceOn" aria-label="演出が出るとき"><option value="">なし</option><option value="use">使ったとき（召喚・発動）</option><option value="draw">引いたとき</option><option value="both">使ったときと引いたとき</option></select></label>
-              <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><input type="text" id="mkAceT" maxlength="40" placeholder="セリフ（空なら「切り札、登場！」）" style="min-width:220px" aria-label="演出のセリフ"><input type="color" id="mkAceCol" value="#ffd34d" aria-label="演出の色"><button type="button" class="small" id="mkAcePrev">ためしに見る</button></div>
-              <p class="note" style="margin:0">デュエプレみたいに、このカードを使ったときや引いたときにカットインが入る。引いたときの演出は引いた人にだけ見える（相手には何を引いたかわからない）</p>
+              <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><label>演出 <select id="mkAceStyle"><option value="slash">雷光一閃</option><option value="ring">星環召喚</option></select></label><input type="text" id="mkAceT" maxlength="40" placeholder="セリフ（空なら「切り札、登場！」）" style="min-width:220px" aria-label="演出のセリフ"><input type="color" id="mkAceCol" value="#ffd34d" aria-label="演出の色"><button type="button" class="small" id="mkAcePrev">ためしに見る</button></div><div class="row" style="flex-wrap:wrap;gap:6px"><span class="note">専用演出の試し再生</span><button type="button" class="small" data-ex-preview="2">融合</button><button type="button" class="small" data-ex-preview="3">エクシーズ</button><button type="button" class="small" data-ex-preview="4">シンクロ</button></div>
+              <p class="note" style="margin:0">融合・エクシーズ・シンクロ召喚時は専用演出が自動で入ります。引いたときの演出は引いた人にだけ見える（相手には何を引いたかわからない）</p>
             </div>
           </details>
           <details class="mk-sec pro-only" id="secSs">
@@ -382,15 +450,19 @@
           <label class="f" style="flex-direction:row;align-items:center;gap:10px">デッキに入れられる枚数<select id="mkLimit"><option value="1">1枚まで</option><option value="2">2枚まで</option><option value="3" selected>3枚まで</option><option value="0">制限なし</option></select></label>
         </div>
 
-        <div class="row mk-save"><button class="primary" id="btnSave">カードを保存</button><button id="btnTest" title="保存しないで、対戦画面でこのカードの効果を試す">🧪 この内容でテストする</button><button id="btnShot" title="いま作っているカードを画像（PNG）で保存">📷 画像で保存</button><button class="ghost" id="btnCopy" hidden title="いまの内容のまま、新しいカードとして保存できるようにする">コピーして新しく作る</button><button class="ghost" id="btnNew" hidden>新しく描く</button></div>
+        <div class="row mk-save"><button type="button" id="studioPreview" aria-label="完成を見る" title="完成を見る"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /> </svg></button><button class="primary" id="btnSave">カードを保存</button><button id="btnTest" title="保存しないで、対戦画面でこのカードの効果を試す"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /> </svg>テスト</button><button id="btnShot" title="いま作っているカードを画像（PNG）で保存"><svg aria-hidden="true" class="studio-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg>画像保存</button><button class="ghost" id="btnCopy" hidden title="いまの内容のまま、新しいカードとして保存できるようにする">コピーして新しく作る</button><button class="ghost" id="btnNew" hidden>新しく描く</button></div>
       </div>
     </div>
     <div id="galWrap" hidden>
-      <div class="row" style="justify-content:space-between;margin-bottom:12px">
-        <h2 style="margin:0">カード図鑑</h2>
-        <div class="seg" id="galFilter"><button aria-pressed="true" data-f="all">みんなのカード</button><button aria-pressed="false" data-f="mine">自分のカード</button></div>
+      <div class="ga-head"><div><small>CARD ARCHIVE</small><h2>カード図鑑</h2></div>
+        <div class="ga-view"><button data-ga-view="grid" aria-label="グリッド表示"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button data-ga-view="list" aria-label="リスト表示"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg></button></div>
       </div>
+      <div id="galFilter"><button data-f="all">みんな<b></b></button><button data-f="mine">自分<b></b></button><button data-f="stars">お気に入り<b></b></button></div>
       <div class="filters" id="galFilters"></div>
+      <dialog id="galDialog" aria-label="絞り込み">
+        <header><strong>絞り込み</strong><button id="gaClose" aria-label="閉じる">×</button></header>
+        <footer><button id="gaReset">リセット</button><button id="gaDone" class="primary">表示</button></footer>
+      </dialog>
       <details class="admin-tag" id="adminTagRow" hidden><summary>管理者：表示中のカードのタグを一括で変える</summary><div class="row" style="gap:8px;margin:8px 0 4px;align-items:center;flex-wrap:wrap"><input type="text" id="bulkTag" list="tagNames" maxlength="40" placeholder="タグ" style="width:160px"><button class="small" id="btnBulkTag" type="button">つける</button><button class="small danger" id="btnBulkUntag" type="button">外す</button><span class="note" id="bulkTagMsg">いま表示しているカード（自分のカードとはじめからのカード）だけが対象。押すと枚数を出すので、もう一度押すと実行します。絞り込みで「タグ」をえらんでおくと、そのタグのカードだけにできる</span></div></details>
       <details class="admin-tag" id="adminArtRow" hidden><summary>管理者：カードの絵を軽い形に移す</summary><div class="row" style="gap:8px;margin:8px 0 4px;align-items:center;flex-wrap:wrap"><button class="small" id="btnArtMig" type="button">まとめて移す</button><span class="note" id="artMigMsg">絵を別の場所（cardArt）に分けて、一覧ではサムネを使うようにします。絵の中身は変わりません。</span></div></details>
       <div class="gallery" id="gallery"></div>
